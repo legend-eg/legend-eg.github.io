@@ -248,7 +248,7 @@ button,.chip,.thumbs button{touch-action:manipulation;-webkit-tap-highlight-colo
 @media (prefers-reduced-motion: reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
-<body>
+<body><div style="background:#c8b06a;color:#2e3320;text-align:center;padding:10px 14px;font-weight:700;font-size:15px;position:relative;z-index:999">🚧 الموقع تحت الإنشاء — دي نسخة تجريبية للمراجعة، الموديلات والأسعار النهائية قريبًا</div>
 
 <div class="announce">شحن لكل المحافظات — والدفع عند الاستلام &nbsp;•&nbsp; <b>جلد طبيعي ١٠٠٪</b> من مصنعنا في مصر</div>
 
@@ -504,7 +504,12 @@ button,.chip,.thumbs button{touch-action:manipulation;-webkit-tap-highlight-colo
 var WA = "201027194235";
 /* كل موديل له لون واحد ثابت في بياناته — اللون التاني بيكون موديل مستقل بسعره وجلده */
 var PRODUCTS = [
-  {id:"MW1", en:"Odysseus", ar:"", cat:"wallet", price:250, old:null, badge:"الأكثر مبيعاً", color:"كحلي", colorHex:"#232f3e", img:"img/42e9cfac80.jpg", gallery:["img/42e9cfac80.jpg","img/b80f52e019.jpg","img/fac07359d4.jpg"], galAlt:["محفظة MW1 Odysseus من الجلد الطبيعي الكحلي — الواجهة بشريط مخطط ولوجو Legend محفور","محفظة MW1 مفتوحة من جوه — جيوب الكروت على الجانبين وقلاب بشبكة للبطاقة","محفظة MW1 من فوق وهي مفتوحة — الكروت في جيوبها الداخلية"], desc:"البايفولد الأصلي — ٨ جيوب كروت وجيبين كاش، التصميم اللي عمره ما بيقدم.", slots:"٨ جيوب كروت + ٢ جيب كاش", size:"١٢ × ٩.٥ سم", filt:""}
+  {id:"S1", en:"Soon", ar:"", cat:"wallet", price:0, old:null, badge:null, color:"", colorHex:"#2e3320", img:"img/soon.jpg", gallery:["img/soon.jpg"], galAlt:["قريبًا"], desc:"قريبًا — موديل جديد في الطريق.", slots:"", size:"", filt:"", soon:true},
+  {id:"S2", en:"Soon", ar:"", cat:"wallet", price:0, old:null, badge:null, color:"", colorHex:"#2e3320", img:"img/soon.jpg", gallery:["img/soon.jpg"], galAlt:["قريبًا"], desc:"قريبًا — موديل جديد في الطريق.", slots:"", size:"", filt:"", soon:true},
+  {id:"S3", en:"Soon", ar:"", cat:"wallet", price:0, old:null, badge:null, color:"", colorHex:"#2e3320", img:"img/soon.jpg", gallery:["img/soon.jpg"], galAlt:["قريبًا"], desc:"قريبًا — موديل جديد في الطريق.", slots:"", size:"", filt:"", soon:true},
+  {id:"S4", en:"Soon", ar:"", cat:"wallet", price:0, old:null, badge:null, color:"", colorHex:"#2e3320", img:"img/soon.jpg", gallery:["img/soon.jpg"], galAlt:["قريبًا"], desc:"قريبًا — موديل جديد في الطريق.", slots:"", size:"", filt:"", soon:true},
+  {id:"S5", en:"Soon", ar:"", cat:"card", price:0, old:null, badge:null, color:"", colorHex:"#2e3320", img:"img/soon.jpg", gallery:["img/soon.jpg"], galAlt:["قريبًا"], desc:"قريبًا — موديل جديد في الطريق.", slots:"", size:"", filt:"", soon:true},
+  {id:"S6", en:"Soon", ar:"", cat:"card", price:0, old:null, badge:null, color:"", colorHex:"#2e3320", img:"img/soon.jpg", gallery:["img/soon.jpg"], galAlt:["قريبًا"], desc:"قريبًا — موديل جديد في الطريق.", slots:"", size:"", filt:"", soon:true}
 ];
 var CATNAME = { card:"حافظة كروت", wallet:"محفظة" };
 var cart = {}; try{ cart = JSON.parse(localStorage.getItem("legend_cart")||"{}")||{}; }catch(e){ cart = {}; } // key: id -> {id,qty}
@@ -541,6 +546,7 @@ function render(){
   var grid = document.getElementById("grid");
   grid.innerHTML = list.map(function(p){
     var isSaved = !!saved[p.id];
+    if(p.soon){ return '<article class="card"><div class="card-img" style="cursor:default"><img src="img/soon.jpg" alt="Soon — قريبًا" loading="lazy"></div>' + '<div class="card-body"><span class="code">' + CATNAME[p.cat] + '</span><h3><span class="en">Soon</span></h3><p class="desc">قريبًا — موديل جديد في الطريق.</p></div></article>'; }
     return '<article class="card">'
       + '<div style="position:relative">'
       + '<button class="card-img" data-view="'+p.id+'" aria-label="عرض '+p.en+'"><img src="'+imgOf(p)+'" alt="'+p.en+' — محفظة من الجلد الطبيعي" loading="lazy">'
