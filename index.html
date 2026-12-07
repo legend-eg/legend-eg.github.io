@@ -174,12 +174,12 @@ footer a:hover{color:#fff}
 /* drawer + modal */
 .overlay{position:fixed;inset:0;background:rgba(20,22,14,.55);z-index:60;opacity:0;pointer-events:none;transition:opacity .2s}
 .overlay.show{opacity:1;pointer-events:auto}
-.drawer{position:fixed;top:0;bottom:0;inset-inline-end:0;width:min(420px,94vw);background:var(--bg);z-index:70;display:none;flex-direction:column;box-shadow:var(--shadow)}
+.drawer{position:fixed;top:0;bottom:0;inset-inline-end:0;width:min(420px,94vw);background:var(--bg);z-index:70;display:none;flex-direction:column;box-shadow:var(--shadow);overscroll-behavior:contain}
 .drawer.open{display:flex;animation:slideIn .22s ease}
 @keyframes slideIn{from{transform:translateX(-24px);opacity:.4}to{transform:translateX(0);opacity:1}}
 .drawer-head{padding:16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
 .drawer-head h3{margin:0;font-size:18px;font-weight:900}
-.drawer-items{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:12px}
+.drawer-items{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:12px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .cart-item{display:flex;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px}
 .cart-item img{width:72px;height:72px;object-fit:cover;border-radius:8px;flex:none}
 .cart-item h4{margin:0;font-size:14px;font-weight:800}
@@ -736,8 +736,8 @@ function updateCartUI(){ try{ localStorage.setItem("legend_cart", JSON.stringify
 document.getElementById("formToggle").addEventListener("click", function(){ window.location.href = "checkout.html"; });
 
 function orderNow(id){ addToCart(id, 1); window.location.href = "checkout.html"; }
-function openDrawer(){ document.getElementById("drawer").classList.add("open"); document.getElementById("overlay").classList.add("show"); }
-function closeDrawer(){ document.getElementById("drawer").classList.remove("open"); document.getElementById("overlay").classList.remove("show"); }
+function openDrawer(){ document.getElementById("drawer").classList.add("open"); document.getElementById("overlay").classList.add("show"); document.body.style.overflow = "hidden"; }
+function closeDrawer(){ document.getElementById("drawer").classList.remove("open"); document.getElementById("overlay").classList.remove("show"); document.body.style.overflow = ""; }
 
 function openModal(id){
   var p = byId(id); if(!p) return;
