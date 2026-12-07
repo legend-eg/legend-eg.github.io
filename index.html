@@ -201,6 +201,17 @@ footer a:hover{color:#fff}
 .oform label{font-size:13px;font-weight:800}
 .oform input,.oform select,.oform textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text);font:inherit;font-size:14px;box-sizing:border-box}
 .oform .err{color:#c0392b;font-size:12px;font-weight:700;display:none}
+.osuccess{display:none;flex-direction:column;align-items:center;text-align:center;padding:28px 20px;gap:8px;overflow:auto}
+.osuccess.show{display:flex}
+.os-check{width:72px;height:72px;border-radius:50%;background:#1e7d32;color:#fff;font-size:38px;font-weight:900;display:grid;place-items:center}
+.osuccess h4{margin:6px 0 0;font-size:20px;font-weight:900}
+.os-sub{margin:0;color:var(--muted);font-size:14px}
+.os-no{margin-top:10px;border:2px dashed var(--gold);border-radius:12px;padding:10px 22px;display:grid;gap:2px;background:var(--surface)}
+.os-no span{font-size:12px;color:var(--muted);font-weight:700}
+.os-no strong{font-size:24px;letter-spacing:1px;direction:ltr}
+.os-detail{margin:4px 0 0;font-size:14px;font-weight:800}
+.os-note{margin:0;color:var(--muted);font-size:12.5px;line-height:1.7}
+.os-wa{color:#128C4B;font-weight:800;font-size:13.5px;text-decoration:underline}
 .oform .ok{display:none;background:#eef7ee;border:1px solid #bfe3bf;color:#1e6b1e;border-radius:10px;padding:12px;font-size:14px;font-weight:800;text-align:center}
 .wa-order{margin-top:2px;background:transparent;color:#128C4B;border:0;border-radius:8px;padding:6px;font-weight:700;font-size:12.5px;display:flex;align-items:center;justify-content:center;gap:6px;width:100%;text-decoration:underline;min-height:34px}
 .wa-order:active{transform:scale(.98)}
@@ -473,6 +484,16 @@ button,.chip,.thumbs button{touch-action:manipulation;-webkit-tap-highlight-colo
       إتمام الطلب على واتساب
     </a>
   </div>
+  <div class="osuccess" id="orderSuccess">
+    <div class="os-check">✓</div>
+    <h4>تم استلام طلبك بنجاح! 🎉</h4>
+    <p class="os-sub">شكرًا لثقتك في Legend — طلبك اتسجل وهنكلمك قريب للتأكيد.</p>
+    <div class="os-no"><span>رقم الطلب</span><strong id="osNo">LG-000000-0000</strong></div>
+    <p class="os-detail" id="osDetail"></p>
+    <p class="os-note">احتفظ برقم الطلب ده — هتحتاجه في أي متابعة.<br>الشحن بيتحسب حسب المحافظة عند مكالمة التأكيد، والدفع عند الاستلام.</p>
+    <a class="os-wa" id="osWa" href="#" target="_blank" rel="noopener">لتأكيد أسرع: كلمنا واتساب واذكر رقم الطلب</a>
+    <button class="order-now" id="osClose" type="button" style="margin-top:12px">تمام، متابعة التسوق</button>
+  </div>
 </aside>
 
 <!-- PRODUCT PAGE (full screen) -->
@@ -737,6 +758,7 @@ var ORDER_ENDPOINT = "https://script.google.com/macros/s/AKfycbxa_QNrkcMjLxunqr3
   var form = document.getElementById("orderForm");
   if(!toggle || !form) return;
   toggle.addEventListener("click", function(){ form.classList.toggle("open"); });
+  document.getElementById("osClose").addEventListener("click", function(){ document.getElementById("orderSuccess").classList.remove("show"); document.getElementById("drawerItems").style.display = ""; closeDrawer(); });
   form.addEventListener("submit", function(ev){
     ev.preventDefault();
     var err = document.getElementById("ofErr"), ok = document.getElementById("ofOk");
@@ -754,13 +776,23 @@ var ORDER_ENDPOINT = "https://script.google.com/macros/s/AKfycbxa_QNrkcMjLxunqr3
     if(!gov) return fail("اختار المحافظة.");
     if(addr.length < 8) return fail("اكتب العنوان بالتفصيل.");
     var lines = items.map(function(i, idx){ var p = byId(i.id); return (idx+1) + ". " + p.id + " " + p.en + " — " + p.color + " × " + i.qty + " = " + (p.price*i.qty) + " جنيه"; });
+    var dNow = new Date();
+    var ymd = String(dNow.getFullYear()).slice(2) + String(dNow.getMonth()+1).padStart(2, "0") + String(dNow.getDate()).padStart(2, "0");
+    var orderNo = "LG-" + ymd + "-" + Math.floor(1000 + Math.random()*9000);
+    var totalNow = cartTotal();
     var btn = document.getElementById("ofSubmit");
     btn.disabled = true; btn.textContent = "بيتبعت…";
-    fetch(ORDER_ENDPOINT, { method: "POST", mode: "no-cors", headers: {"Content-Type": "text/plain;charset=utf-8"}, body: JSON.stringify({ name: name, phone: "'" + phone, gov: gov, address: addr, notes: notes, items: lines.join("\n"), total: cartTotal() + " جنيه" }) })
+    fetch(ORDER_ENDPOINT, { method: "POST", mode: "no-cors", headers: {"Content-Type": "text/plain;charset=utf-8"}, body: JSON.stringify({ name: name, phone: "'" + phone, gov: gov, address: addr, notes: notes, orderNo: orderNo, items: "رقم الطلب: " + orderNo + "\n" + lines.join("\n"), total: totalNow + " جنيه" }) })
     .then(function(){
-      ok.style.display = "block";
+      document.getElementById("osNo").textContent = orderNo;
+      document.getElementById("osDetail").textContent = name + " — الإجمالي " + totalNow + " جنيه (من غير الشحن) — هنكلمك على " + phone;
+      document.getElementById("osWa").href = "https://wa.me/201027194235?text=" + encodeURIComponent("أهلاً Legend، أنا " + name + "، لسه عامل طلب من الموقع ورقم الطلب " + orderNo);
+      try{ localStorage.setItem("legend_last_order", orderNo); }catch(e){}
       cart = {}; updateCartUI();
-      form.reset(); form.classList.add("open");
+      form.reset(); form.classList.remove("open");
+      document.getElementById("drawerItems").style.display = "none";
+      document.getElementById("drawerFoot").style.display = "none";
+      document.getElementById("orderSuccess").classList.add("show");
       if(window.goatcounter) window.goatcounter.count({ path: "order-form-submit", title: "Order form submit", event: true });
     })
     .catch(function(){ fail("حصلت مشكلة في الإرسال — جرب تاني أو اطلب على واتساب."); })
@@ -770,7 +802,7 @@ var ORDER_ENDPOINT = "https://script.google.com/macros/s/AKfycbxa_QNrkcMjLxunqr3
 
 function orderNow(id){ addToCart(id, 1); openDrawer(); var f = document.getElementById("orderForm"); if(f) f.classList.add("open"); }
 function openDrawer(){ document.getElementById("drawer").classList.add("open"); document.getElementById("overlay").classList.add("show"); }
-function closeDrawer(){ document.getElementById("drawer").classList.remove("open"); document.getElementById("overlay").classList.remove("show"); }
+function closeDrawer(){ document.getElementById("drawer").classList.remove("open"); document.getElementById("overlay").classList.remove("show"); var os = document.getElementById("orderSuccess"); if(os && os.classList.contains("show")){ os.classList.remove("show"); document.getElementById("drawerItems").style.display = ""; } }
 
 function openModal(id){
   var p = byId(id); if(!p) return;
