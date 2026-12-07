@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="img/d0d2095fe7.png">
+<title>إتمام الطلب — Legend Shop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Marcellus&display=swap" rel="stylesheet">
+<style>
+:root{
+  --olive:#2e3320; --olive2:#3a4029; --gold:#c8b06a;
+  --bg:#faf7f0; --surface:#ffffff; --surface2:#f1ebdb; --text:#23261a; --muted:#6b6f5e;
+  --line:#e3dcc8; --green:#25D366;
+  --shadow:0 10px 30px rgba(46,51,32,.12);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#171a12; --surface:#22261a; --surface2:#2b3020; --text:#f2ecd9; --muted:#b9bda6; --line:#3a402c; --shadow:0 10px 30px rgba(0,0,0,.4); }
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+button{font-family:inherit;cursor:pointer;min-height:44px}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:640px;margin:0 auto;padding:18px 16px 48px}
+.topbar{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.back-link{text-decoration:none;font-weight:800;font-size:14px;color:var(--muted)}
+h1{font-size:24px;font-weight:900;margin:10px 0 4px}
+.sub{color:var(--muted);font-size:14px;margin:0 0 18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--shadow);margin-bottom:16px}
+.card h2{margin:0 0 12px;font-size:17px;font-weight:900}
+.item{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:0}
+.item img{width:64px;height:64px;object-fit:cover;border-radius:10px;flex:none}
+.item .info{flex:1;min-width:0}
+.item .nm{font-weight:900;font-size:15px}
+.item .dt{color:var(--muted);font-size:12.5px}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:34px;height:34px;min-height:34px;border-radius:8px;border:1px solid var(--line);background:var(--surface2);font-size:17px;font-weight:900;line-height:1}
+.qty span{font-weight:900;min-width:18px;text-align:center}
+.del{background:none;border:0;color:#b3402a;font-weight:800;font-size:12.5px;min-height:34px}
+.line-total{font-weight:900;white-space:nowrap}
+.total-row{display:flex;justify-content:space-between;font-size:18px;font-weight:900;border-top:1px solid var(--line);padding-top:12px;margin-top:6px}
+.ship-note{color:var(--muted);font-size:12.5px;margin:8px 0 0}
+label{display:block;font-size:13px;font-weight:800;margin:12px 0 5px}
+input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text);font:inherit;font-size:14.5px}
+.err{display:none;color:#c0392b;font-size:13px;font-weight:700;margin:10px 0 0}
+.btn-order{margin-top:16px;background:var(--olive);color:#f5efdc;border:0;border-radius:12px;padding:15px;font-weight:900;font-size:16.5px;width:100%;min-height:56px}
+.btn-order:hover{background:var(--olive2)}
+@media (prefers-color-scheme: dark){.btn-order{background:var(--gold);color:#23261a}}
+.btn-order:disabled{opacity:.6}
+.divider{text-align:center;color:var(--muted);font-size:13px;margin:14px 0 4px}
+.wa-link{display:flex;align-items:center;justify-content:center;gap:6px;color:#128C4B;font-weight:800;font-size:14px;text-decoration:underline;padding:8px}
+.empty{text-align:center;color:var(--muted);padding:26px 10px}
+.empty a{color:var(--olive);font-weight:900}
+@media (prefers-color-scheme: dark){.empty a{color:var(--gold)}}
+.osuccess{display:none;flex-direction:column;align-items:center;text-align:center;padding:36px 20px;gap:8px}
+.osuccess.show{display:flex}
+.os-check{width:76px;height:76px;border-radius:50%;background:#1e7d32;color:#fff;font-size:40px;font-weight:900;display:grid;place-items:center}
+.osuccess h2{margin:8px 0 0;font-size:22px;font-weight:900}
+.os-sub{margin:0;color:var(--muted);font-size:14.5px}
+.os-no{margin-top:12px;border:2px dashed var(--gold);border-radius:12px;padding:12px 26px;display:grid;gap:2px;background:var(--surface)}
+.os-no span{font-size:12px;color:var(--muted);font-weight:700}
+.os-no strong{font-size:26px;letter-spacing:1px;direction:ltr}
+.os-detail{margin:6px 0 0;font-size:15px;font-weight:800}
+.os-note{margin:0;color:var(--muted);font-size:13px;line-height:1.8}
+.os-wa{color:#128C4B;font-weight:800;font-size:14px;text-decoration:underline}
+.btn-shop{margin-top:14px;background:var(--olive);color:#f5efdc;border:0;border-radius:12px;padding:14px 26px;font-weight:900;font-size:15.5px;text-decoration:none;display:inline-block}
+@media (prefers-color-scheme: dark){.btn-shop{background:var(--gold);color:#23261a}}
+.loading{color:var(--muted);text-align:center;padding:22px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="back-link" href="index.html">→ رجوع للمتجر</a>
+  </div>
+
+  <div id="checkoutMain">
+    <h1>إتمام الطلب</h1>
+    <p class="sub">راجع طلبك واكتب بياناتك — هنكلمك للتأكيد قبل الشحن، والدفع عند الاستلام.</p>
+
+    <div class="card">
+      <h2>طلبك</h2>
+      <div id="itemsBox"><p class="loading">بنحمّل طلبك…</p></div>
+      <div class="total-row" id="totalRow" style="display:none"><span>الإجمالي</span><span id="totalVal">٠ ج.م</span></div>
+      <p class="ship-note">الشحن يُحسب حسب المحافظة عند مكالمة التأكيد — الدفع عند الاستلام. الاسترجاع والاستبدال لعيوب الصناعة فقط خلال ١٠ أيام من الاستلام.</p>
+    </div>
+
+    <form class="card" id="orderForm" novalidate>
+      <h2>بياناتك</h2>
+      <label for="ofName">الاسم بالكامل *</label>
+      <input id="ofName" type="text" autocomplete="name" placeholder="اسمك">
+      <label for="ofPhone">رقم الموبايل (واتساب) *</label>
+      <input id="ofPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx">
+      <label for="ofGov">المحافظة *</label>
+      <select id="ofGov"><option value="">اختار المحافظة</option><option>القاهرة</option><option>الجيزة</option><option>الإسكندرية</option><option>الدقهلية</option><option>البحر الأحمر</option><option>البحيرة</option><option>الفيوم</option><option>الغربية</option><option>الإسماعيلية</option><option>المنوفية</option><option>المنيا</option><option>القليوبية</option><option>الوادي الجديد</option><option>السويس</option><option>أسوان</option><option>أسيوط</option><option>بني سويف</option><option>بورسعيد</option><option>دمياط</option><option>الشرقية</option><option>جنوب سيناء</option><option>كفر الشيخ</option><option>مطروح</option><option>الأقصر</option><option>قنا</option><option>شمال سيناء</option><option>سوهاج</option></select>
+      <label for="ofAddr">العنوان بالتفصيل *</label>
+      <textarea id="ofAddr" rows="2" placeholder="الشارع، العمارة، علامة مميزة"></textarea>
+      <label for="ofNotes">ملاحظات (اختياري)</label>
+      <input id="ofNotes" type="text" placeholder="أي حاجة عايز تقولها">
+      <p class="err" id="ofErr"></p>
+      <button class="btn-order" id="ofSubmit" type="submit">تأكيد الطلب</button>
+      <div class="divider">أو</div>
+      <a class="wa-link" id="waOrder" href="https://wa.me/201027194235" target="_blank" rel="noopener">إتمام الطلب على واتساب</a>
+    </form>
+  </div>
+
+  <div class="card osuccess" id="orderSuccess">
+    <div class="os-check">✓</div>
+    <h2>تم استلام طلبك بنجاح! 🎉</h2>
+    <p class="os-sub">شكرًا لثقتك في Legend — طلبك اتسجل وهنكلمك قريب للتأكيد.</p>
+    <div class="os-no"><span>رقم الطلب</span><strong id="osNo">LG-000000-0000</strong></div>
+    <p class="os-detail" id="osDetail"></p>
+    <p class="os-note">احتفظ برقم الطلب ده — هتحتاجه في أي متابعة.<br>الشحن بيتحسب حسب المحافظة عند مكالمة التأكيد، والدفع عند الاستلام.</p>
+    <a class="os-wa" id="osWa" href="#" target="_blank" rel="noopener">لتأكيد أسرع: كلمنا واتساب واذكر رقم الطلب</a>
+    <a class="btn-shop" href="index.html">متابعة التسوق</a>
+  </div>
+</div>
+
+<script>
+var WA = "201027194235";
+var SHEET_ID = "1yNg9n0snW4FYZBNtPRzGmB2o9SWc-RO0Jg2fEF4HlDk";
+var ORDER_ENDPOINT = "https://script.google.com/macros/s/AKfycbxa_QNrkcMjLxunqr3dfmwSxd6f29mScMGMpkNblVf30P346vNk9fUzMwsT6FHaKEyyyQ/exec";
+var PRODUCTS = {};
+var cart = {}; try{ cart = JSON.parse(localStorage.getItem("legend_cart")||"{}")||{}; }catch(e){ cart = {}; }
+
+function fmt(n){ return Number(n).toLocaleString("ar-EG") + " ج.م"; }
+function cellText(c){ return (c && (c.f != null ? c.f : c.v) != null) ? String((c.f != null ? c.f : c.v)) : ""; }
+function saveCart(){ try{ localStorage.setItem("legend_cart", JSON.stringify(cart)); }catch(e){} }
+function cartList(){ var out=[]; for(var k in cart) out.push(cart[k]); return out; }
+function cartTotal(){ return cartList().reduce(function(s,i){ var p = PRODUCTS[i.id]; return s + (p ? p.price*i.qty : 0); }, 0); }
+
+function renderItems(){
+  var box = document.getElementById("itemsBox");
+  var items = cartList().filter(function(i){ return PRODUCTS[i.id]; });
+  if(!items.length){
+    box.innerHTML = '<div class="empty">سلتك فاضية — <a href="index.html">ارجع للمتجر</a> واختار الموديل اللي يعجبك.</div>';
+    document.getElementById("totalRow").style.display = "none";
+    document.getElementById("orderForm").style.display = "none";
+    return;
+  }
+  box.innerHTML = items.map(function(i){
+    var p = PRODUCTS[i.id];
+    return '<div class="item"><img src="' + p.img + '" alt="' + p.en + '">'
+      + '<div class="info"><div class="nm">' + p.en + ' — ' + p.id + '</div><div class="dt">لون ' + p.color + ' • ' + fmt(p.price) + '</div>'
+      + '<button class="del" data-del="' + i.id + '">حذف</button></div>'
+      + '<div class="qty"><button data-dec="' + i.id + '" aria-label="تقليل">−</button><span>' + i.qty + '</span><button data-inc="' + i.id + '" aria-label="زيادة">+</button></div>'
+      + '<div class="line-total">' + fmt(p.price*i.qty) + '</div></div>';
+  }).join("");
+  document.getElementById("totalRow").style.display = "flex";
+  document.getElementById("totalVal").textContent = fmt(cartTotal());
+  document.getElementById("orderForm").style.display = "block";
+  var lines = items.map(function(i, idx){ var p = PRODUCTS[i.id]; return (idx+1) + ". " + p.id + " " + p.en + " — لون " + p.color + " × " + i.qty + " = " + (p.price*i.qty) + " جنيه"; });
+  lines.push("", "الإجمالي: " + cartTotal() + " جنيه (من غير الشحن)");
+  document.getElementById("waOrder").href = "https://wa.me/" + WA + "?text=" + encodeURIComponent("أهلاً Legend، عايز أطلب:\n" + lines.join("\n"));
+  box.querySelectorAll("[data-inc]").forEach(function(b){ b.addEventListener("click", function(){ cart[this.getAttribute("data-inc")].qty++; saveCart(); renderItems(); }); });
+  box.querySelectorAll("[data-dec]").forEach(function(b){ b.addEventListener("click", function(){ var id = this.getAttribute("data-dec"); cart[id].qty--; if(cart[id].qty < 1) delete cart[id]; saveCart(); renderItems(); }); });
+  box.querySelectorAll("[data-del]").forEach(function(b){ b.addEventListener("click", function(){ delete cart[this.getAttribute("data-del")]; saveCart(); renderItems(); }); });
+}
+
+function loadProducts(){
+  fetch("https://docs.google.com/spreadsheets/d/" + SHEET_ID + "/gviz/tq?tqx=out:json&sheet=products")
+  .then(function(r){ return r.text(); })
+  .then(function(t){
+    var json = JSON.parse(t.substring(t.indexOf("{"), t.lastIndexOf("}") + 1));
+    var rows = (json.table && json.table.rows) || [];
+    for(var i=0;i<rows.length;i++){
+      var c = rows[i].c || [];
+      var id = cellText(c[0]).trim();
+      if(!id || id === "id") continue;
+      if(cellText(c[12]).trim().toLowerCase() === "hidden") continue;
+      PRODUCTS[id] = { id: id, en: cellText(c[1]).trim(), price: parseFloat(cellText(c[3])) || 0, color: cellText(c[6]).trim(), img: cellText(c[8]).trim() || "img/soon.jpg" };
+    }
+    renderItems();
+  })
+  .catch(function(){ document.getElementById("itemsBox").innerHTML = '<div class="empty">حصلت مشكلة في تحميل طلبك — جرب تفتح الصفحة تاني.</div>'; });
+}
+loadProducts();
+
+document.getElementById("orderForm").addEventListener("submit", function(ev){
+  ev.preventDefault();
+  var err = document.getElementById("ofErr");
+  err.style.display = "none";
+  var name = document.getElementById("ofName").value.trim();
+  var phone = document.getElementById("ofPhone").value.trim();
+  var gov = document.getElementById("ofGov").value;
+  var addr = document.getElementById("ofAddr").value.trim();
+  var notes = document.getElementById("ofNotes").value.trim();
+  var items = cartList().filter(function(i){ return PRODUCTS[i.id]; });
+  function fail(msg){ err.textContent = msg; err.style.display = "block"; }
+  if(!items.length) return fail("سلتك فاضية — ضيف موديل الأول.");
+  if(name.length < 3) return fail("اكتب الاسم بالكامل.");
+  if(!/^01[0-9]{9}$/.test(phone.replace(/\s/g, ""))) return fail("اكتب رقم موبايل مصري صحيح (١١ رقم يبدأ بـ 01).");
+  if(!gov) return fail("اختار المحافظة.");
+  if(addr.length < 8) return fail("اكتب العنوان بالتفصيل.");
+  var lines = items.map(function(i, idx){ var p = PRODUCTS[i.id]; return (idx+1) + ". " + p.id + " " + p.en + " — " + p.color + " × " + i.qty + " = " + (p.price*i.qty) + " جنيه"; });
+  var dNow = new Date();
+  var ymd = String(dNow.getFullYear()).slice(2) + String(dNow.getMonth()+1).padStart(2, "0") + String(dNow.getDate()).padStart(2, "0");
+  var orderNo = "LG-" + ymd + "-" + Math.floor(1000 + Math.random()*9000);
+  var totalNow = cartTotal();
+  var btn = document.getElementById("ofSubmit");
+  btn.disabled = true; btn.textContent = "بيتبعت…";
+  fetch(ORDER_ENDPOINT, { method: "POST", mode: "no-cors", headers: {"Content-Type": "text/plain;charset=utf-8"}, body: JSON.stringify({ name: name, phone: "'" + phone, gov: gov, address: addr, notes: notes, orderNo: orderNo, items: "رقم الطلب: " + orderNo + "\n" + lines.join("\n"), total: totalNow + " جنيه" }) })
+  .then(function(){
+    document.getElementById("osNo").textContent = orderNo;
+    document.getElementById("osDetail").textContent = name + " — الإجمالي " + totalNow + " جنيه (من غير الشحن) — هنكلمك على " + phone;
+    document.getElementById("osWa").href = "https://wa.me/" + WA + "?text=" + encodeURIComponent("أهلاً Legend، أنا " + name + "، لسه عامل طلب من الموقع ورقم الطلب " + orderNo);
+    try{ localStorage.setItem("legend_last_order", orderNo); }catch(e){}
+    cart = {}; saveCart();
+    document.getElementById("checkoutMain").style.display = "none";
+    document.getElementById("orderSuccess").classList.add("show");
+    window.scrollTo(0, 0);
+    if(window.goatcounter) window.goatcounter.count({ path: "order-form-submit", title: "Order form submit", event: true });
+  })
+  .catch(function(){ fail("حصلت مشكلة في الإرسال — جرب تاني أو اطلب على واتساب."); })
+  .finally(function(){ btn.disabled = false; btn.textContent = "تأكيد الطلب"; });
+});
+</script>
+<script data-goatcounter="https://legend-eg.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
