@@ -191,6 +191,15 @@ footer a:hover{color:#fff}
 .total-row{display:flex;justify-content:space-between;font-weight:900;font-size:17px}
 .ship-note{font-size:12px;color:var(--muted);text-align:center}
 .btn-wa{background:var(--green);color:#fff;border:0;border-radius:12px;padding:14px;font-weight:900;font-size:16px;display:flex;gap:9px;align-items:center;justify-content:center;width:100%;text-decoration:none;min-height:52px}
+.order-divider{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12px;font-weight:700;margin:2px 0}
+.order-divider::before,.order-divider::after{content:"";flex:1;height:1px;background:var(--line)}
+.btn-form{background:var(--olive);color:#f5efdc;border:0;border-radius:12px;padding:14px;font-weight:900;font-size:16px;width:100%;min-height:52px;cursor:pointer}
+.oform{display:none;flex-direction:column;gap:9px}
+.oform.open{display:flex}
+.oform label{font-size:13px;font-weight:800}
+.oform input,.oform select,.oform textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text);font:inherit;font-size:14px;box-sizing:border-box}
+.oform .err{color:#c0392b;font-size:12px;font-weight:700;display:none}
+.oform .ok{display:none;background:#eef7ee;border:1px solid #bfe3bf;color:#1e6b1e;border-radius:10px;padding:12px;font-size:14px;font-weight:800;text-align:center}
 .wa-order{margin-top:8px;background:transparent;color:#128C4B;border:1px solid var(--green);border-radius:10px;padding:11px;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;text-decoration:none;min-height:48px}
 .wa-order:active{transform:scale(.98)}
 .cart-empty{text-align:center;color:var(--muted);padding:40px 10px;font-weight:700}
@@ -449,6 +458,18 @@ button,.chip,.thumbs button{touch-action:manipulation;-webkit-tap-highlight-colo
       <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
       إتمام الطلب على واتساب
     </a>
+    <div class="order-divider">أو اطلب من هنا على طول</div>
+    <button class="btn-form" id="formToggle" type="button">اطلب بفورم الموقع</button>
+    <form class="oform" id="orderForm" novalidate>
+      <div><label for="ofName">الاسم بالكامل *</label><input id="ofName" type="text" autocomplete="name" placeholder="اسمك"></div>
+      <div><label for="ofPhone">رقم الموبايل (واتساب) *</label><input id="ofPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx"></div>
+      <div><label for="ofGov">المحافظة *</label><select id="ofGov"><option value="">اختار المحافظة</option><option>القاهرة</option><option>الجيزة</option><option>الإسكندرية</option><option>الدقهلية</option><option>البحر الأحمر</option><option>البحيرة</option><option>الفيوم</option><option>الغربية</option><option>الإسماعيلية</option><option>المنوفية</option><option>المنيا</option><option>القليوبية</option><option>الوادي الجديد</option><option>السويس</option><option>أسوان</option><option>أسيوط</option><option>بني سويف</option><option>بورسعيد</option><option>دمياط</option><option>الشرقية</option><option>جنوب سيناء</option><option>كفر الشيخ</option><option>مطروح</option><option>الأقصر</option><option>قنا</option><option>شمال سيناء</option><option>سوهاج</option></select></div>
+      <div><label for="ofAddr">العنوان بالتفصيل *</label><textarea id="ofAddr" rows="2" placeholder="الشارع، العمارة، علامة مميزة"></textarea></div>
+      <div><label for="ofNotes">ملاحظات (اختياري)</label><input id="ofNotes" type="text" placeholder="أي حاجة عايز تقولها"></div>
+      <p class="err" id="ofErr"></p>
+      <div class="ok" id="ofOk">✅ استلمنا طلبك! هنكلمك على الموبايل للتأكيد ومعرفة تكلفة الشحن حسب محافظتك — الدفع عند الاستلام.</div>
+      <button class="btn-form" id="ofSubmit" type="submit">تأكيد الطلب</button>
+    </form>
   </div>
 </aside>
 
@@ -703,6 +724,43 @@ function updateCartUI(){ try{ localStorage.setItem("legend_cart", JSON.stringify
     co.href = "https://wa.me/"+WA+"?text=" + encodeURIComponent(lines.join("\n"));
   }
 }
+
+var ORDER_ENDPOINT = "https://script.google.com/macros/s/AKfycbxa_QNrkcMjLxunqr3dfmwSxd6f29mScMGMpkNblVf30P346vNk9fUzMwsT6FHaKEyyyQ/exec";
+(function(){
+  var toggle = document.getElementById("formToggle");
+  var form = document.getElementById("orderForm");
+  if(!toggle || !form) return;
+  toggle.addEventListener("click", function(){ form.classList.toggle("open"); });
+  form.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var err = document.getElementById("ofErr"), ok = document.getElementById("ofOk");
+    err.style.display = "none"; ok.style.display = "none";
+    var name = document.getElementById("ofName").value.trim();
+    var phone = document.getElementById("ofPhone").value.trim();
+    var gov = document.getElementById("ofGov").value;
+    var addr = document.getElementById("ofAddr").value.trim();
+    var notes = document.getElementById("ofNotes").value.trim();
+    var items = cartList();
+    function fail(msg){ err.textContent = msg; err.style.display = "block"; }
+    if(!items.length) return fail("سلتك فاضية — ضيف موديل الأول.");
+    if(name.length < 3) return fail("اكتب الاسم بالكامل.");
+    if(!/^01[0-9]{9}$/.test(phone.replace(/\s/g, ""))) return fail("اكتب رقم موبايل مصري صحيح (١١ رقم يبدأ بـ 01).");
+    if(!gov) return fail("اختار المحافظة.");
+    if(addr.length < 8) return fail("اكتب العنوان بالتفصيل.");
+    var lines = items.map(function(i, idx){ var p = byId(i.id); return (idx+1) + ". " + p.id + " " + p.en + " — " + p.color + " × " + i.qty + " = " + (p.price*i.qty) + " جنيه"; });
+    var btn = document.getElementById("ofSubmit");
+    btn.disabled = true; btn.textContent = "بيتبعت…";
+    fetch(ORDER_ENDPOINT, { method: "POST", mode: "no-cors", headers: {"Content-Type": "text/plain;charset=utf-8"}, body: JSON.stringify({ name: name, phone: "'" + phone, gov: gov, address: addr, notes: notes, items: lines.join("\n"), total: cartTotal() + " جنيه" }) })
+    .then(function(){
+      ok.style.display = "block";
+      cart = {}; updateCartUI();
+      form.reset(); form.classList.add("open");
+      if(window.goatcounter) window.goatcounter.count({ path: "order-form-submit", title: "Order form submit", event: true });
+    })
+    .catch(function(){ fail("حصلت مشكلة في الإرسال — جرب تاني أو اطلب على واتساب."); })
+    .finally(function(){ btn.disabled = false; btn.textContent = "تأكيد الطلب"; });
+  });
+})();
 
 function openDrawer(){ document.getElementById("drawer").classList.add("open"); document.getElementById("overlay").classList.add("show"); }
 function closeDrawer(){ document.getElementById("drawer").classList.remove("open"); document.getElementById("overlay").classList.remove("show"); }
