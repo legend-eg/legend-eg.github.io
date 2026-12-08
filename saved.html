@@ -372,7 +372,7 @@ var PRODUCTS = [
   {id:"S3", en:"Soon", ar:"", cat:"wallet", price:0, old:null, badge:null, color:"", colorHex:"#2e3320", img:"img/soon.jpg", gallery:["img/soon.jpg"], galAlt:["قريبًا"], desc:"قريبًا — موديل جديد في الطريق.", slots:"", size:"", filt:"", soon:true},
   {id:"S4", en:"Soon", ar:"", cat:"wallet", price:0, old:null, badge:null, color:"", colorHex:"#2e3320", img:"img/soon.jpg", gallery:["img/soon.jpg"], galAlt:["قريبًا"], desc:"قريبًا — موديل جديد في الطريق.", slots:"", size:"", filt:"", soon:true}
 ];
-var CATNAME = { wallet:"محفظة" };
+var CATNAME = { wallet:"محفظة", card:"كارد هولدر" };
 var SHEET_ID = "1yNg9n0snW4FYZBNtPRzGmB2o9SWc-RO0Jg2fEF4HlDk";
 function cellText(c){ return (c && (c.f != null ? c.f : c.v) != null) ? String((c.f != null ? c.f : c.v)) : ""; }
 function loadFromSheet(){
@@ -389,7 +389,7 @@ function loadFromSheet(){
       var status = cellText(c[12]).trim().toLowerCase();
       if(status === "hidden") continue;
       var cat = cellText(c[2]).trim().toLowerCase();
-      if(cat === "card" || cat === "cardholder" || cat === "holder" || cat.indexOf("card") !== -1) continue;
+      if(cat.indexOf("card") !== -1) cat = "card";
       var img = cellText(c[8]).trim() || "img/soon.jpg";
       var gal = cellText(c[13]).trim();
       var price = parseFloat(cellText(c[3])) || 0;

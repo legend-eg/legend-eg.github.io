@@ -7,17 +7,17 @@
 <link rel="icon" href="img/d0d2095fe7.png">
 <title>Legend Shop — جلد طبيعي مصري</title>
 <meta name="google-site-verification" content="A2ntgRhmLpBeyYLotwXUMUVQuTZHJSHt6ujrsVMTq_s">
-<meta name="description" content="Legend — مصنع مصري للمصنوعات الجلدية: محافظ من الجلد الطبيعي ١٠٠٪، وبنصنّع لأكتر من ١٠ براندات مصرية من أكبر الأسماء.">
+<meta name="description" content="Legend — مصنع مصري للمصنوعات الجلدية: محافظ وكارد هولدر من الجلد الطبيعي ١٠٠٪، وبنصنّع لأكتر من ١٠ براندات مصرية من أكبر الأسماء.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Legend">
 <meta property="og:locale" content="ar_EG">
 <meta property="og:title" content="Legend Shop — جلد طبيعي مصري 🐎">
-<meta property="og:description" content="محافظ جلد طبيعي ١٠٠٪ من مصنع بيصنّع لأكتر من ١٠ براندات كبيرة. الأسطورة بتتصنّع هنا.">
+<meta property="og:description" content="محافظ وكارد هولدر جلد طبيعي ١٠٠٪ من مصنع بيصنّع لأكتر من ١٠ براندات كبيرة. الأسطورة بتتصنّع هنا.">
 <meta property="og:url" content="https://legend-eg.github.io/">
 <meta property="og:image" content="https://legend-eg.github.io/img/e3a6c6de93.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Legend Shop — جلد طبيعي مصري 🐎">
-<meta name="twitter:description" content="محافظ جلد طبيعي ١٠٠٪ — الأسطورة بتتصنّع هنا.">
+<meta name="twitter:description" content="محافظ وكارد هولدر جلد طبيعي ١٠٠٪ — الأسطورة بتتصنّع هنا.">
 <meta name="twitter:image" content="https://legend-eg.github.io/img/e3a6c6de93.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -423,7 +423,7 @@ var PRODUCTS = [
   {id:"S3", en:"Soon", ar:"", cat:"wallet", price:0, old:null, badge:null, color:"", colorHex:"#2e3320", img:"img/soon.jpg", gallery:["img/soon.jpg"], galAlt:["قريبًا"], desc:"قريبًا — موديل جديد في الطريق.", slots:"", size:"", filt:"", soon:true},
   {id:"S4", en:"Soon", ar:"", cat:"wallet", price:0, old:null, badge:null, color:"", colorHex:"#2e3320", img:"img/soon.jpg", gallery:["img/soon.jpg"], galAlt:["قريبًا"], desc:"قريبًا — موديل جديد في الطريق.", slots:"", size:"", filt:"", soon:true}
 ];
-var CATNAME = { wallet:"محفظة" };
+var CATNAME = { wallet:"محفظة", card:"كارد هولدر" };
 var SHEET_ID = "1yNg9n0snW4FYZBNtPRzGmB2o9SWc-RO0Jg2fEF4HlDk";
 function cellText(c){ return (c && (c.f != null ? c.f : c.v) != null) ? String((c.f != null ? c.f : c.v)) : ""; }
 function loadFromSheet(){
@@ -440,7 +440,7 @@ function loadFromSheet(){
       var status = cellText(c[12]).trim().toLowerCase();
       if(status === "hidden") continue;
       var cat = cellText(c[2]).trim().toLowerCase();
-      if(cat === "card" || cat === "cardholder" || cat === "holder" || cat.indexOf("card") !== -1) continue;
+      if(cat.indexOf("card") !== -1) cat = "card";
       var img = cellText(c[8]).trim() || "img/soon.jpg";
       var gal = cellText(c[13]).trim();
       var price = parseFloat(cellText(c[3])) || 0;

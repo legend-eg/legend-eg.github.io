@@ -80,7 +80,7 @@ fetch("https://docs.google.com/spreadsheets/d/" + SHEET_ID + "/gviz/tq?tqx=out:j
     var st = ct(c[12]).trim().toLowerCase();
     var tr = document.createElement("tr");
     tr.innerHTML = "<td>" + id + "</td><td>" + (ct(c[1]).trim() || "—") + "</td><td>" +
-      (ct(c[2]).trim() === "card" ? "حافظة كروت" : "محفظة") + "</td><td>" +
+      (ct(c[2]).trim() === "card" ? "كارد هولدر" : "محفظة") + "</td><td>" +
       (ct(c[3]).trim() ? ct(c[3]).trim() + " ج.م" : "—") + "</td><td class='" +
       (st === "live" ? "live" : "soon") + "'>" + (st === "live" ? "جاهز للبيع" : st === "hidden" ? "مخفي" : "قريبًا") + "</td>";
     tb.appendChild(tr); n++;
