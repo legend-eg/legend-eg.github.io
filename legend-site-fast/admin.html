@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة تحكم Legend</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:#f4f1e8;color:#2e3320}
+  header{background:#2e3320;color:#f2ecd9;padding:22px 18px;text-align:center}
+  header h1{margin:0;font-size:24px}
+  header p{margin:6px 0 0;color:#c8b06a;font-size:14px}
+  main{max-width:860px;margin:0 auto;padding:18px 14px 40px}
+  .card{background:#fff;border:1px solid #e3dcc8;border-radius:14px;padding:16px;margin-bottom:16px;box-shadow:0 2px 8px rgba(46,51,32,.06)}
+  .card h2{margin:0 0 10px;font-size:18px}
+  .btn{display:inline-block;background:#2e3320;color:#fff;text-decoration:none;padding:11px 18px;border-radius:10px;font-weight:700;margin:4px 0 4px 8px;font-size:15px}
+  .btn.gold{background:#c8b06a;color:#2e3320}
+  .btn.light{background:#fff;color:#2e3320;border:1.5px solid #2e3320}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{border-bottom:1px solid #eee5cd;padding:8px 6px;text-align:right}
+  th{color:#8a7a3a}
+  .soon{color:#b08a1e;font-weight:700}
+  .live{color:#2e7d32;font-weight:700}
+  .note{font-size:13px;color:#6b6f5e;line-height:1.9}
+  #status{font-size:14px;color:#6b6f5e}
+</style>
+</head>
+<body>
+<header>
+  <h1>لوحة تحكم Legend 🐎</h1>
+  <p>التحكم في الشوب من مكان واحد — التعديل بيتم في جوجل شيت والموقع بيتحدث لوحده</p>
+</header>
+<main>
+  <div class="card">
+    <h2>روابط سريعة</h2>
+    <a class="btn gold" href="https://docs.google.com/spreadsheets/d/1yNg9n0snW4FYZBNtPRzGmB2o9SWc-RO0Jg2fEF4HlDk/edit" target="_blank" rel="noopener">✏️ تعديل الموديلات (جوجل شيت)</a>
+    <a class="btn" href="https://legend-eg.github.io/" target="_blank" rel="noopener">🌐 فتح الموقع</a>
+    <a class="btn" href="https://legend-eg.github.io/shop.html" target="_blank" rel="noopener">🛍️ صفحة المتجر</a>
+    <a class="btn light" href="https://legend-eg.github.io/saved.html" target="_blank" rel="noopener">🔖 صفحة المحفوظة</a>
+    <a class="btn light" href="https://legend-eg.github.io/policies.html" target="_blank" rel="noopener">📦 صفحة الشحن والاسترجاع</a>
+    <a class="btn" href="https://legend-eg.goatcounter.com" target="_blank" rel="noopener">📊 إحصائيات الزوار (GoatCounter)</a>
+    <a class="btn" href="https://docs.google.com/spreadsheets/d/1DSLm-RwzRtjJmjnMCyTlWpKnGKHzly32C3aLBuKGumE/edit" target="_blank" rel="noopener">🧾 طلبات الموقع (شيت الطلبات)</a>
+    <a class="btn light" href="https://github.com/legend-eg/legend-eg.github.io" target="_blank" rel="noopener">ملفات الموقع (GitHub)</a>
+    <a class="btn light" href="https://app.netlify.com" target="_blank" rel="noopener">النسخة الاحتياطية (Netlify)</a>
+  </div>
+
+  <div class="card">
+    <h2>الموديلات الحالية في الشيت</h2>
+    <p id="status">جاري التحميل من الشيت…</p>
+    <table id="tbl" style="display:none">
+      <thead><tr><th>الكود</th><th>الاسم</th><th>النوع</th><th>السعر</th><th>الحالة</th></tr></thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>إزاي تعدّل؟</h2>
+    <p class="note">
+      ١) افتح الشيت من الزرار اللي فوق وسجل دخول بحساب جوجل بتاع الشغل.<br>
+      ٢) كل صف = موديل. عدّل الاسم أو السعر أو اللون، والموقع هيتحدث لوحده في خلال دقايق.<br>
+      ٣) الحالة (status): اكتب <b>soon</b> لو الموديل لسه جاي، و<b>live</b> لو جاهز للبيع، و<b>hidden</b> لو عايز تخفيه.<br>
+      ٤) موديل جديد: زوّد صف جديد بنفس الأعمدة. صورة الموديل: ارفعها وابعتهالي وأنا أحط لينكها في الشيت.<br>
+      ٥) أسعار الكميات السرية مش بتتحط هنا — الشيت ده الموقع بيقراه، خليها في الشيت الخاص بيني وبينك.
+    </p>
+  </div>
+</main>
+<script>
+var SHEET_ID = "1yNg9n0snW4FYZBNtPRzGmB2o9SWc-RO0Jg2fEF4HlDk";
+function ct(c){ return (c && (c.f != null ? c.f : c.v) != null) ? String((c.f != null ? c.f : c.v)) : ""; }
+fetch("https://docs.google.com/spreadsheets/d/" + SHEET_ID + "/gviz/tq?tqx=out:json&sheet=products")
+.then(function(r){ return r.text(); })
+.then(function(t){
+  var json = JSON.parse(t.substring(t.indexOf("{"), t.lastIndexOf("}") + 1));
+  var rows = (json.table && json.table.rows) || [];
+  var tb = document.getElementById("tbody"), n = 0;
+  rows.forEach(function(r){
+    var c = r.c || [];
+    var id = ct(c[0]).trim();
+    if(!id || id === "id") return;
+    var st = ct(c[12]).trim().toLowerCase();
+    var tr = document.createElement("tr");
+    tr.innerHTML = "<td>" + id + "</td><td>" + (ct(c[1]).trim() || "—") + "</td><td>" +
+      (ct(c[2]).trim() === "card" ? "كارد هولدر" : "محفظة") + "</td><td>" +
+      (ct(c[3]).trim() ? ct(c[3]).trim() + " ج.م" : "—") + "</td><td class='" +
+      (st === "live" ? "live" : "soon") + "'>" + (st === "live" ? "جاهز للبيع" : st === "hidden" ? "مخفي" : "قريبًا") + "</td>";
+    tb.appendChild(tr); n++;
+  });
+  document.getElementById("status").textContent = n + " موديل في الشيت دلوقتي:";
+  document.getElementById("tbl").style.display = "table";
+})
+.catch(function(){ document.getElementById("status").textContent = "مش قادر أوصل للشيت دلوقتي — جرّب تفتح الصفحة تاني."; });
+</script>
+</body>
+</html>
