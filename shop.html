@@ -94,9 +94,11 @@ nav.main a:hover{background:var(--surface2)}
 .cat-head{margin:28px 0 12px}
 .cat-head h3{margin:0;font-size:21px;font-weight:900}
 .cat-head .count{color:var(--muted);font-size:13px;font-weight:700}
-.filters{display:flex;gap:4px;flex-wrap:nowrap;overflow-x:auto;margin:18px 0 12px;padding-bottom:4px;scrollbar-width:none}
+.filters{display:flex;gap:4px;flex-wrap:nowrap;margin:18px 0 12px}
 .filters::-webkit-scrollbar{display:none}
-.chip{border:0;background:transparent;color:var(--text);border-radius:10px;padding:9px 14px;font-weight:800;font-size:14px;min-height:44px;white-space:nowrap;box-shadow:none;cursor:pointer}
+.chip{border:0;background:transparent;color:var(--text);border-radius:10px;padding:9px 4px;font-weight:800;font-size:13px;min-height:44px;white-space:nowrap;box-shadow:none;cursor:pointer;flex:1 1 0;text-align:center}
+.chip{transition:flex-grow .22s ease,background .22s ease,font-size .22s ease}
+.chip.active{flex-grow:1.7;font-size:14.5px}
 .chip:hover{background:rgba(46,51,32,.08)}
 .chip.hot-new{background:rgba(200,176,106,.16)}
 .chip.hot-sale{background:rgba(179,64,42,.12)}
@@ -384,7 +386,6 @@ a.card-img{display:block;text-decoration:none}
     <button class="chip" data-filter="bag">هاند باج</button>
     <button class="chip hot-new" data-filter="new">✦ جديد</button>
     <button class="chip hot-sale" data-filter="sale">العروض</button>
-    <button class="chip" data-filter="saved" id="savedChip">المحفوظة</button>
   </div>
 
   <div class="toolbar">
