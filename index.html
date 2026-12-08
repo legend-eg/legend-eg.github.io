@@ -293,6 +293,26 @@ button,.chip,.thumbs button{touch-action:manipulation;-webkit-tap-highlight-colo
 .contact-panel[hidden]{display:none}
 .contact-act{display:flex;align-items:center;gap:8px;border:1.5px solid var(--gold);color:#f5efdc;border-radius:10px;padding:10px 14px;font-weight:800;font-size:14px;text-decoration:none;min-height:44px}
 .contact-act:hover{background:rgba(200,176,106,.16);color:#fff}
+
+/* ===== compact footer + contact FAB (review round 2) ===== */
+footer{margin-top:36px}
+.footer-in{max-width:1200px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.footer-slogan{font-weight:800;color:#e9e3cb;font-size:14px}
+.footer-icons{display:flex;gap:10px}
+.footer-icons a{width:38px;height:38px;border-radius:50%;border:1px solid rgba(200,176,106,.55);display:grid;place-items:center;color:#e9e3cb;padding:0}
+.footer-icons a:hover{background:rgba(200,176,106,.18);color:#fff}
+.footer-icons .tt-ic{font-size:19px;line-height:1}
+.fab-wrap{position:fixed;bottom:18px;inset-inline-end:18px;z-index:56;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.fab-menu{display:none;flex-direction:column;gap:10px;align-items:flex-end}
+.fab-wrap.open .fab-menu{display:flex}
+.fab-item{display:flex;align-items:center;gap:9px;background:var(--surface);border:1px solid var(--line);color:var(--text);border-radius:999px;padding:5px 14px 5px 5px;text-decoration:none;font-weight:800;font-size:13.5px;box-shadow:var(--shadow);animation:fadeUp .18s ease both}
+.fab-ic{width:36px;height:36px;border-radius:50%;background:var(--olive);color:#fff;display:grid;place-items:center;font-size:16px;flex:none}
+.fab-ic.fb{font-family:Georgia,serif;font-weight:900;font-size:20px}
+.fab-main{width:56px;height:56px;border-radius:50%;background:var(--olive);border:0;box-shadow:0 8px 24px rgba(0,0,0,.25);display:grid;place-items:center;cursor:pointer;color:#fff;padding:0}
+.fab-main .x{display:none;font-size:19px;font-weight:900}
+.fab-wrap.open .fab-main .bub{display:none}
+.fab-wrap.open .fab-main .x{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 </style>
 </head>
 <body><div style="background:#c8b06a;color:#2e3320;text-align:center;padding:10px 14px;font-weight:700;font-size:15px;position:relative;z-index:1">🚧 الموقع تحت الإنشاء — دي نسخة تجريبية للمراجعة، الموديلات والأسعار النهائية قريبًا</div>
@@ -379,27 +399,13 @@ button,.chip,.thumbs button{touch-action:manipulation;-webkit-tap-highlight-colo
 </section>
 <footer>
   <div class="footer-in">
-    <div>
-      <img class="footer-logo" src="img/bb5deb7674.png" alt="شعار Legend">
-      <p class="slogan">الأسطورة بتتصنّع هنا</p>
-      <p>Legend — مصنع مصري للمصنوعات الجلدية الطبيعية. محافظ بجودة تصدير.</p>
-    </div>
-    <div>
-      <h4>روابط مهمة</h4>
-      <a href="policies.html">سياسة الشحن والاسترجاع</a>
-      <a href="https://www.instagram.com/legend.factory.eg/" target="_blank" rel="noopener">إنستجرام: @legend.factory.eg</a>
-      <a href="https://www.tiktok.com/@legend.factory.eg" target="_blank" rel="noopener">تيك توك: @legend.factory.eg</a>
-      <a href="https://www.facebook.com/profile.php?id=61597439426279" target="_blank" rel="noopener">فيسبوك: Legend EG</a>
-    </div>
-    <div>
-      <h4>تواصل معنا</h4>
-      <button class="contact-toggle" id="contactToggle" type="button" aria-expanded="false" aria-controls="contactPanel">تواصل معنا</button>
-      <div class="contact-panel" id="contactPanel" hidden>
-        <a class="contact-act" href="https://wa.me/201027194235" target="_blank" rel="noopener">💬 واتساب</a>
-        <a class="contact-act" href="tel:+201027194235">📞 اتصال هاتفي</a>
-        <a class="contact-act" href="mailto:amgdlegend@gmail.com">✉️ بريد إلكتروني</a>
-      </div>
-    </div>
+    <span class="footer-slogan">الأسطورة بتتصنّع هنا 🐎</span>
+    <nav class="footer-icons" aria-label="روابط Legend">
+      <a href="https://www.instagram.com/legend.factory.eg/" target="_blank" rel="noopener" aria-label="إنستجرام" title="إنستجرام"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg></a>
+      <a href="https://www.tiktok.com/@legend.factory.eg" target="_blank" rel="noopener" aria-label="تيك توك" title="تيك توك"><span class="tt-ic" aria-hidden="true">♪</span></a>
+      <a href="https://www.facebook.com/profile.php?id=61597439426279" target="_blank" rel="noopener" aria-label="فيسبوك" title="فيسبوك"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5z"/></svg></a>
+      <a href="policies.html" aria-label="سياسة الشحن والاسترجاع" title="سياسة الشحن والاسترجاع"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/></svg></a>
+    </nav>
   </div>
   <div class="copyright">© ٢٠٢٦ Legend — كل الأسعار بالجنيه المصري.</div>
 </footer>
@@ -426,9 +432,15 @@ button,.chip,.thumbs button{touch-action:manipulation;-webkit-tap-highlight-colo
   </aside>
 
 <div class="toast" id="toast">اتضاف للسلة ✓</div>
-<a class="floating-wa" href="https://wa.me/201027194235?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D9%85%D9%88%D8%AF%D9%8A%D9%84%20%D9%85%D9%86%20Legend" target="_blank" rel="noopener" aria-label="كلمنا واتساب">
-  <svg width="28" height="28" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
-</a>
+<div class="fab-wrap" id="fabWrap">
+  <div class="fab-menu">
+    <a class="fab-item" href="https://wa.me/201027194235?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D9%85%D9%88%D8%AF%D9%8A%D9%84%20%D9%85%D9%86%20Legend" target="_blank" rel="noopener"><span class="fab-ic" aria-hidden="true">💬</span>واتساب</a>
+    <a class="fab-item" href="tel:+201027194235"><span class="fab-ic" aria-hidden="true">📞</span>اتصال هاتفي</a>
+    <a class="fab-item" href="mailto:amgdlegend@gmail.com"><span class="fab-ic" aria-hidden="true">✉️</span>بريد إلكتروني</a>
+    <a class="fab-item" href="https://www.facebook.com/profile.php?id=61597439426279" target="_blank" rel="noopener"><span class="fab-ic fb" aria-hidden="true">f</span>فيسبوك</a>
+  </div>
+  <button class="fab-main" id="fabMain" type="button" aria-label="تواصل معنا" aria-expanded="false"><svg class="bub" width="26" height="26" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M5 2h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-8l-6 5.5V4a2 2 0 0 1 2-2z" transform="translate(-1 1)"/></svg><span class="x" aria-hidden="true">✕</span></button>
+</div>
 
 <script>
 var WA = "201027194235";
@@ -543,7 +555,7 @@ function toggleSave(id){
 
 function badgeHas(p, words){ if(!p.badge) return false; var b = (""+p.badge).toLowerCase(); for(var i=0;i<words.length;i++) if(b.indexOf(words[i])!==-1) return true; return false; }
 function teaserCard(p){
-  return '<a class="card" href="shop.html">'
+  return '<a class="card" href="product.html?id=' + p.id + '">'
     + '<div style="position:relative"><div class="card-img" style="cursor:pointer"><img src="'+imgOf(p)+'" alt="'+p.en+' — '+catName(p.cat)+' من الجلد الطبيعي" loading="lazy">'
     + (p.badge ? '<span class="badge'+(p.old?' sale':'')+'">'+p.badge+'</span>' : '') + '</div></div>'
     + '<div class="card-body"><span class="code">'+p.id+' • '+catName(p.cat)+'</span>'
@@ -581,6 +593,14 @@ document.addEventListener("click", function(e){
     window.goatcounter.count({path: "whatsapp-click", title: "WhatsApp click", event: true});
   }
 });
+</script>
+
+<script>
+var fabMainEl = document.getElementById("fabMain"), fabWrapEl = document.getElementById("fabWrap");
+if(fabMainEl && fabWrapEl){
+  fabMainEl.addEventListener("click", function(){ var o = fabWrapEl.classList.toggle("open"); fabMainEl.setAttribute("aria-expanded", String(o)); });
+  document.addEventListener("click", function(e){ if(!fabWrapEl.contains(e.target)) fabWrapEl.classList.remove("open"); });
+}
 </script>
 </body>
 </html>
