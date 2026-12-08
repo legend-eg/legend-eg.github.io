@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="img/d0d2095fe7.png">
 <title>المحفوظة — Legend Shop</title>
-<meta name="description" content="Legend — مصنع مصري للمصنوعات الجلدية: محافظ وحافظات كروت من الجلد الطبيعي ١٠٠٪، وبنصنّع لأكتر من ١٠ براندات مصرية من أكبر الأسماء.">
+<meta name="description" content="Legend — مصنع مصري للمصنوعات الجلدية: محافظ من الجلد الطبيعي ١٠٠٪، وبنصنّع لأكتر من ١٠ براندات مصرية من أكبر الأسماء.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Marcellus&display=swap" rel="stylesheet">
@@ -317,7 +317,7 @@ a.card{text-decoration:none;color:inherit}
     <div>
       <img class="footer-logo" src="img/bb5deb7674.png" alt="شعار Legend">
       <p class="slogan">الأسطورة بتتصنّع هنا</p>
-      <p>Legend — مصنع مصري للمصنوعات الجلدية الطبيعية. محافظ وحافظات كروت بجودة تصدير.</p>
+      <p>Legend — مصنع مصري للمصنوعات الجلدية الطبيعية. محافظ بجودة تصدير.</p>
     </div>
     <div>
       <h4>روابط مهمة</h4>
@@ -370,11 +370,9 @@ var PRODUCTS = [
   {id:"S1", en:"Soon", ar:"", cat:"wallet", price:0, old:null, badge:null, color:"", colorHex:"#2e3320", img:"img/soon.jpg", gallery:["img/soon.jpg"], galAlt:["قريبًا"], desc:"قريبًا — موديل جديد في الطريق.", slots:"", size:"", filt:"", soon:true},
   {id:"S2", en:"Soon", ar:"", cat:"wallet", price:0, old:null, badge:null, color:"", colorHex:"#2e3320", img:"img/soon.jpg", gallery:["img/soon.jpg"], galAlt:["قريبًا"], desc:"قريبًا — موديل جديد في الطريق.", slots:"", size:"", filt:"", soon:true},
   {id:"S3", en:"Soon", ar:"", cat:"wallet", price:0, old:null, badge:null, color:"", colorHex:"#2e3320", img:"img/soon.jpg", gallery:["img/soon.jpg"], galAlt:["قريبًا"], desc:"قريبًا — موديل جديد في الطريق.", slots:"", size:"", filt:"", soon:true},
-  {id:"S4", en:"Soon", ar:"", cat:"wallet", price:0, old:null, badge:null, color:"", colorHex:"#2e3320", img:"img/soon.jpg", gallery:["img/soon.jpg"], galAlt:["قريبًا"], desc:"قريبًا — موديل جديد في الطريق.", slots:"", size:"", filt:"", soon:true},
-  {id:"S5", en:"Soon", ar:"", cat:"card", price:0, old:null, badge:null, color:"", colorHex:"#2e3320", img:"img/soon.jpg", gallery:["img/soon.jpg"], galAlt:["قريبًا"], desc:"قريبًا — موديل جديد في الطريق.", slots:"", size:"", filt:"", soon:true},
-  {id:"S6", en:"Soon", ar:"", cat:"card", price:0, old:null, badge:null, color:"", colorHex:"#2e3320", img:"img/soon.jpg", gallery:["img/soon.jpg"], galAlt:["قريبًا"], desc:"قريبًا — موديل جديد في الطريق.", slots:"", size:"", filt:"", soon:true}
+  {id:"S4", en:"Soon", ar:"", cat:"wallet", price:0, old:null, badge:null, color:"", colorHex:"#2e3320", img:"img/soon.jpg", gallery:["img/soon.jpg"], galAlt:["قريبًا"], desc:"قريبًا — موديل جديد في الطريق.", slots:"", size:"", filt:"", soon:true}
 ];
-var CATNAME = { card:"حافظة كروت", wallet:"محفظة" };
+var CATNAME = { wallet:"محفظة" };
 var SHEET_ID = "1yNg9n0snW4FYZBNtPRzGmB2o9SWc-RO0Jg2fEF4HlDk";
 function cellText(c){ return (c && (c.f != null ? c.f : c.v) != null) ? String((c.f != null ? c.f : c.v)) : ""; }
 function loadFromSheet(){
@@ -390,14 +388,16 @@ function loadFromSheet(){
       if(!id || id === "id") continue;
       var status = cellText(c[12]).trim().toLowerCase();
       if(status === "hidden") continue;
+      var cat = cellText(c[2]).trim().toLowerCase();
+      if(cat === "card" || cat === "cardholder" || cat === "holder" || cat.indexOf("card") !== -1) continue;
       var img = cellText(c[8]).trim() || "img/soon.jpg";
       var gal = cellText(c[13]).trim();
       var price = parseFloat(cellText(c[3])) || 0;
       var old = parseFloat(cellText(c[4])) || null;
       if(status === "soon"){
-        out.push({id:id, en:"Soon", ar:"", cat:cellText(c[2]).trim() || "wallet", price:0, old:null, badge:null, color:"", colorHex:"#2e3320", img:"img/soon.jpg", gallery:["img/soon.jpg"], galAlt:["قريبًا"], desc:cellText(c[9]).trim() || "قريبًا — موديل جديد في الطريق.", slots:"", size:"", filt:"", soon:true});
+        out.push({id:id, en:"Soon", ar:"", cat:cat || "wallet", price:0, old:null, badge:null, color:"", colorHex:"#2e3320", img:"img/soon.jpg", gallery:["img/soon.jpg"], galAlt:["قريبًا"], desc:cellText(c[9]).trim() || "قريبًا — موديل جديد في الطريق.", slots:"", size:"", filt:"", soon:true});
       } else {
-        out.push({id:id, en:cellText(c[1]).trim() || id, ar:"", cat:cellText(c[2]).trim() || "wallet", price:price, old:old, badge:cellText(c[5]).trim() || null, color:cellText(c[6]).trim(), colorHex:cellText(c[7]).trim() || "#333333", img:img, gallery: gal ? gal.split(",").map(function(s){return s.trim();}) : [img], galAlt:[], desc:cellText(c[9]).trim(), slots:cellText(c[10]).trim(), size:cellText(c[11]).trim(), filt:""});
+        out.push({id:id, en:cellText(c[1]).trim() || id, ar:"", cat:cat || "wallet", price:price, old:old, badge:cellText(c[5]).trim() || null, color:cellText(c[6]).trim(), colorHex:cellText(c[7]).trim() || "#333333", img:img, gallery: gal ? gal.split(",").map(function(s){return s.trim();}) : [img], galAlt:[], desc:cellText(c[9]).trim(), slots:cellText(c[10]).trim(), size:cellText(c[11]).trim(), filt:""});
       }
     }
     if(out.length){ PRODUCTS = out; onProducts(); }
