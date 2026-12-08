@@ -11,7 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Marcellus&display=swap" rel="stylesheet">
 <style>
 :root{
-  --olive:#2e3320; --olive2:#3a4029; --gold:#c8b06a;
+  --olive:#2e3320; --olive2:#3a4029; --gold:#c8b06a; --gold2:#a98f4a;
   --bg:#faf7f0; --surface:#ffffff; --surface2:#f1ebdb; --text:#23261a; --muted:#6b6f5e;
   --line:#e3dcc8; --green:#25D366;
   --shadow:0 10px 30px rgba(46,51,32,.12);
@@ -47,12 +47,12 @@ h1{font-size:24px;font-weight:900;margin:10px 0 4px}
 label{display:block;font-size:13px;font-weight:800;margin:12px 0 5px}
 input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text);font:inherit;font-size:14.5px}
 .err{display:none;color:#c0392b;font-size:13px;font-weight:700;margin:10px 0 0}
-.btn-order{margin-top:16px;background:var(--olive);color:#f5efdc;border:0;border-radius:12px;padding:15px;font-weight:900;font-size:16.5px;width:100%;min-height:56px}
-.btn-order:hover{background:var(--olive2)}
-@media (prefers-color-scheme: dark){.btn-order{background:var(--gold);color:#23261a}}
+.btn-order{margin-top:16px;background:var(--gold);color:#23261a;border:0;border-radius:12px;padding:15px;font-weight:900;font-size:16.5px;width:100%;min-height:56px}
+.btn-order:hover{background:#d6c07c}
+
 .btn-order:disabled{opacity:.6}
 .divider{text-align:center;color:var(--muted);font-size:13px;margin:14px 0 4px}
-.wa-link{display:flex;align-items:center;justify-content:center;gap:6px;color:#128C4B;font-weight:800;font-size:14px;text-decoration:underline;padding:8px}
+.wa-link{display:flex;align-items:center;justify-content:center;gap:6px;color:var(--gold2);font-weight:800;font-size:14px;text-decoration:underline;padding:8px}
 .empty{text-align:center;color:var(--muted);padding:26px 10px}
 .empty a{color:var(--olive);font-weight:900}
 @media (prefers-color-scheme: dark){.empty a{color:var(--gold)}}
@@ -66,16 +66,16 @@ input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);borde
 .os-no strong{font-size:26px;letter-spacing:1px;direction:ltr}
 .os-detail{margin:6px 0 0;font-size:15px;font-weight:800}
 .os-note{margin:0;color:var(--muted);font-size:13px;line-height:1.8}
-.os-wa{color:#128C4B;font-weight:800;font-size:14px;text-decoration:underline}
-.btn-shop{margin-top:14px;background:var(--olive);color:#f5efdc;border:0;border-radius:12px;padding:14px 26px;font-weight:900;font-size:15.5px;text-decoration:none;display:inline-block}
-@media (prefers-color-scheme: dark){.btn-shop{background:var(--gold);color:#23261a}}
+.os-wa{color:var(--gold2);font-weight:800;font-size:14px;text-decoration:underline}
+.btn-shop{margin-top:14px;background:var(--gold);color:#23261a;border:0;border-radius:12px;padding:14px 26px;font-weight:900;font-size:15.5px;text-decoration:none;display:inline-block}
+
 .loading{color:var(--muted);text-align:center;padding:22px}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="topbar">
-    <a class="back-link" href="index.html">→ رجوع للمتجر</a>
+    <a class="back-link" href="shop.html">→ رجوع للمتجر</a>
   </div>
 
   <div id="checkoutMain">
@@ -116,7 +116,7 @@ input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);borde
     <p class="os-detail" id="osDetail"></p>
     <p class="os-note">احتفظ برقم الطلب ده — هتحتاجه في أي متابعة.<br>الشحن بيتحسب حسب المحافظة عند مكالمة التأكيد، والدفع عند الاستلام.</p>
     <a class="os-wa" id="osWa" href="#" target="_blank" rel="noopener">لتأكيد أسرع: كلمنا واتساب واذكر رقم الطلب</a>
-    <a class="btn-shop" href="index.html">متابعة التسوق</a>
+    <a class="btn-shop" href="shop.html">متابعة التسوق</a>
   </div>
 </div>
 
@@ -137,7 +137,7 @@ function renderItems(){
   var box = document.getElementById("itemsBox");
   var items = cartList().filter(function(i){ return PRODUCTS[i.id]; });
   if(!items.length){
-    box.innerHTML = '<div class="empty">سلتك فاضية — <a href="index.html">ارجع للمتجر</a> واختار الموديل اللي يعجبك.</div>';
+    box.innerHTML = '<div class="empty">سلتك فاضية — <a href="shop.html">ارجع للمتجر</a> واختار الموديل اللي يعجبك.</div>';
     document.getElementById("totalRow").style.display = "none";
     document.getElementById("orderForm").style.display = "none";
     return;
