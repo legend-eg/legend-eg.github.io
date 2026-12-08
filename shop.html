@@ -96,6 +96,10 @@ nav.main a:hover{background:var(--surface2)}
 .cat-head .count{color:var(--muted);font-size:13px;font-weight:700}
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 12px}
 .chip{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:999px;padding:9px 18px;font-weight:800;font-size:14px;min-height:44px}
+.chip.hot-new{border-color:var(--gold);color:var(--gold);background:rgba(200,176,106,.14);box-shadow:0 0 0 1px rgba(200,176,106,.35) inset}
+.chip.hot-new.active{background:var(--gold);color:#23261a}
+.chip.hot-sale{border-color:var(--red);color:#e88a76;background:rgba(179,64,42,.14);box-shadow:0 0 0 1px rgba(179,64,42,.35) inset}
+.chip.hot-sale.active{background:var(--red);color:#fff}
 .chip.active{background:var(--gold);color:#23261a;border-color:var(--gold)}
 
 .toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
@@ -337,7 +341,10 @@ a.card{text-decoration:none;color:inherit}
   <div class="filters" id="filters">
     <button class="chip active" data-filter="all">الكل</button>
     <button class="chip" data-filter="wallet" id="wallets">المحافظ</button>
-    <button class="chip" data-filter="sale">العروض</button>
+    <button class="chip" data-filter="card">كارد هولدر</button>
+    <button class="chip" data-filter="bag">هاند باج</button>
+    <button class="chip hot-new" data-filter="new">✦ جديد</button>
+    <button class="chip hot-sale" data-filter="sale">العروض</button>
     <button class="chip" data-filter="saved" id="savedChip">المحفوظة</button>
   </div>
 
@@ -577,11 +584,13 @@ function cardHTML(p){
       + '<a class="wa-order" href="https://wa.me/'+WA+'?text=' + encodeURIComponent("أهلاً، عايز أطلب موديل " + p.id + " " + p.en + " — لون " + p.color + " بسعر " + p.price + " جنيه") + '" target="_blank" rel="noopener">' + WA_ICON + 'أو اطلبه على واتساب</a>'
       + '</div></article>';
 }
+function badgeHas(p, words){ if(!p.badge) return false; var b = (""+p.badge).toLowerCase(); for(var i=0;i<words.length;i++) if(b.indexOf(words[i])!==-1) return true; return false; }
 function render(){
   var list = PRODUCTS.filter(function(p){
     if(activeFilter==="sale" && !p.old) return false;
     if(activeFilter==="saved" && !saved[p.id]) return false;
-    if(activeFilter!=="all" && activeFilter!=="sale" && activeFilter!=="saved" && p.cat!==activeFilter) return false;
+    if(activeFilter==="new" && !badgeHas(p, ["جديد","new"])) return false;
+    if(activeFilter!=="all" && activeFilter!=="sale" && activeFilter!=="saved" && activeFilter!=="new" && p.cat!==activeFilter) return false;
     if(searchTerm){
       var t = searchTerm.toLowerCase();
       if((p.id+" "+p.en+" "+p.ar+" "+p.color+" "+catName(p.cat)).toLowerCase().indexOf(t)===-1) return false;
