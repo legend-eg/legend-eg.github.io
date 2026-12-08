@@ -135,6 +135,9 @@ nav.main a:hover{background:var(--surface2)}
 .add-btn{margin-top:8px;background:transparent;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px;font-weight:800;font-size:13.5px;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;cursor:pointer}
 .empty{display:none;text-align:center;padding:50px 20px;color:var(--muted);font-weight:700}
 
+.teaser{max-width:1200px;margin:30px auto 0;padding:0 16px}
+.teaser .section-head{margin-bottom:14px}
+.teaser a.card{text-decoration:none;color:inherit;cursor:pointer}
 /* policies */
 .policies{max-width:1200px;margin:34px auto 0;padding:0 16px}
 .policies .section-head h2{font-size:26px}
@@ -340,6 +343,17 @@ button,.chip,.thumbs button{touch-action:manipulation;-webkit-tap-highlight-colo
   <div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10a8 8 0 0 1 14-4l2 2M20 14a8 8 0 0 1-14 4l-2-2"/><path d="M20 4v4h-4M4 20v-4h4"/></svg> استبدال سهل لو فيه عيب صناعة</div>
 </section>
 
+
+<!-- TEASERS: badged products -->
+<section class="teaser" id="secNew" style="display:none">
+  <div class="section-head"><div><h2>جديد</h2></div><a href="shop.html" style="font-weight:800;color:var(--gold2)">شوف الكل ←</a></div>
+  <div class="grid" id="gridNew"></div>
+</section>
+<section class="teaser" id="secBest" style="display:none">
+  <div class="section-head"><div><h2>الأكثر مبيعًا</h2></div><a href="shop.html" style="font-weight:800;color:var(--gold2)">شوف الكل ←</a></div>
+  <div class="grid" id="gridBest"></div>
+</section>
+
 <!-- FEATURES -->
 <section class="features" id="custom">
   <div class="feature dark">
@@ -424,7 +438,8 @@ var PRODUCTS = [
   {id:"S3", en:"Soon", ar:"", cat:"wallet", price:0, old:null, badge:null, color:"", colorHex:"#2e3320", img:"img/soon.jpg", gallery:["img/soon.jpg"], galAlt:["قريبًا"], desc:"قريبًا — موديل جديد في الطريق.", slots:"", size:"", filt:"", soon:true},
   {id:"S4", en:"Soon", ar:"", cat:"wallet", price:0, old:null, badge:null, color:"", colorHex:"#2e3320", img:"img/soon.jpg", gallery:["img/soon.jpg"], galAlt:["قريبًا"], desc:"قريبًا — موديل جديد في الطريق.", slots:"", size:"", filt:"", soon:true}
 ];
-var CATNAME = { wallet:"محفظة", card:"كارد هولدر" };
+var CATNAME = { wallet:"محفظة", card:"كارد هولدر", bag:"هاند باج" };
+function catName(c){ return CATNAME[c] || c; }
 var SHEET_ID = "1yNg9n0snW4FYZBNtPRzGmB2o9SWc-RO0Jg2fEF4HlDk";
 function cellText(c){ return (c && (c.f != null ? c.f : c.v) != null) ? String((c.f != null ? c.f : c.v)) : ""; }
 function loadFromSheet(){
@@ -441,7 +456,9 @@ function loadFromSheet(){
       var status = cellText(c[12]).trim().toLowerCase();
       if(status === "hidden") continue;
       var cat = cellText(c[2]).trim().toLowerCase();
-      if(cat.indexOf("card") !== -1) cat = "card";
+      if(cat.indexOf("card") !== -1 || cat.indexOf("كارد") !== -1) cat = "card";
+      else if(cat.indexOf("bag") !== -1 || cat.indexOf("هاند") !== -1 || cat.indexOf("شنط") !== -1) cat = "bag";
+      else if(cat.indexOf("wallet") !== -1 || cat.indexOf("محفظ") !== -1) cat = "wallet";
       var img = cellText(c[8]).trim() || "img/soon.jpg";
       var gal = cellText(c[13]).trim();
       var price = parseFloat(cellText(c[3])) || 0;
@@ -523,7 +540,25 @@ function toggleSave(id){
   setTimeout(function(){ t.classList.remove("show"); }, 2200);
 }
 
-function onProducts(){ updateCartUI(); updateSavedUI(); }
+
+function badgeHas(p, words){ if(!p.badge) return false; var b = (""+p.badge).toLowerCase(); for(var i=0;i<words.length;i++) if(b.indexOf(words[i])!==-1) return true; return false; }
+function teaserCard(p){
+  return '<a class="card" href="shop.html">'
+    + '<div style="position:relative"><div class="card-img" style="cursor:pointer"><img src="'+imgOf(p)+'" alt="'+p.en+' — '+catName(p.cat)+' من الجلد الطبيعي" loading="lazy">'
+    + (p.badge ? '<span class="badge'+(p.old?' sale':'')+'">'+p.badge+'</span>' : '') + '</div></div>'
+    + '<div class="card-body"><span class="code">'+p.id+' • '+catName(p.cat)+'</span>'
+    + '<h3><span class="en">'+p.en+'</span></h3>'
+    + '<div class="price-row"><span class="price">'+fmt(p.price)+'</span>' + (p.old ? '<span class="old">'+fmt(p.old)+'</span>' : '') + '</div>'
+    + '</div></a>';
+}
+function renderTeasers(){
+  var news = PRODUCTS.filter(function(p){ return !p.soon && badgeHas(p, ["جديد","new"]); }).slice(0,4);
+  var best = PRODUCTS.filter(function(p){ return !p.soon && badgeHas(p, ["مبيع","best","seller","الأكثر"]); }).slice(0,4);
+  var sn = document.getElementById("secNew"), sb = document.getElementById("secBest");
+  if(sn){ document.getElementById("gridNew").innerHTML = news.map(teaserCard).join(""); sn.style.display = news.length ? "" : "none"; }
+  if(sb){ document.getElementById("gridBest").innerHTML = best.map(teaserCard).join(""); sb.style.display = best.length ? "" : "none"; }
+}
+function onProducts(){ updateCartUI(); updateSavedUI(); renderTeasers(); }
 
 document.getElementById("cartBtn").addEventListener("click", openDrawer);
 document.getElementById("closeDrawer").addEventListener("click", closeDrawer);
