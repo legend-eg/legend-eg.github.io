@@ -250,8 +250,8 @@ footer a:hover{color:#fff}
 button,.chip,.thumbs button{touch-action:manipulation;-webkit-tap-highlight-color:rgba(200,176,106,.35)}
 .opt-label{font-size:13px;font-weight:800}
 .specs{font-size:13px;color:var(--muted);display:grid;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px}
-.toast{position:fixed;bottom:22px;inset-inline-start:50%;transform:translate(50%,80px);background:var(--olive);color:#f5efdc;padding:12px 22px;border-radius:999px;font-weight:800;font-size:14px;z-index:300;transition:transform .3s;box-shadow:var(--shadow)}
-.toast.show{transform:translate(50%,0)}
+.toast{position:fixed;bottom:22px;inset-inline-start:50%;transform:translate(50%,calc(100% + 40px));opacity:0;visibility:hidden;background:var(--olive);color:#f5efdc;padding:12px 22px;border-radius:999px;font-weight:800;font-size:14px;z-index:300;transition:transform .3s,opacity .3s,visibility .3s;box-shadow:var(--shadow)}
+.toast.show{transform:translate(50%,0);opacity:1;visibility:visible}
 .floating-wa{position:fixed;bottom:18px;inset-inline-end:18px;z-index:50;width:56px;height:56px;border-radius:50%;background:var(--olive);display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.25);text-decoration:none}
 
 /* lightbox — fullscreen image viewer */
@@ -288,8 +288,6 @@ button,.chip,.thumbs button{touch-action:manipulation;-webkit-tap-highlight-colo
   .modal-media img.main{height:36dvh;max-height:340px;flex:none}
   .modal-body{padding:18px 16px 8px;height:auto}
   .qty button{width:48px;height:48px;min-height:48px;font-size:20px}
-  .header-in{flex-wrap:wrap}
-  .header-actions{flex:1 1 100%;order:5;margin-inline-start:0}
   .search-box{display:flex;flex:1;min-width:0}
   .card-body{padding:10px}
   .card-body h3{font-size:14px}
@@ -297,6 +295,10 @@ button,.chip,.thumbs button{touch-action:manipulation;-webkit-tap-highlight-colo
 }
 @media (prefers-reduced-motion: reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
+.shop-tools{background:var(--surface);border-bottom:1px solid var(--line)}
+.shop-tools .tools-in{max-width:1200px;margin:0 auto;padding:10px 16px}
+.shop-tools .header-actions{display:flex;align-items:center;gap:10px;margin-inline-start:0}
+.shop-tools .search-box{flex:1;min-width:0}
 /* drawer close (prominent) + contact panel + teaser cards */
 .drawer-close{width:48px;height:48px;min-height:48px;font-size:20px;font-weight:900;border:2px solid var(--gold2);background:var(--surface);color:var(--text);flex:none}
 .contact-toggle{background:var(--gold);color:#23261a;border:0;border-radius:10px;padding:11px 22px;font-weight:900;font-size:14.5px;cursor:pointer;min-height:44px}
@@ -318,7 +320,7 @@ footer{margin-top:36px}
 .fab-wrap{position:fixed;bottom:18px;inset-inline-end:18px;z-index:56;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
 .fab-menu{display:none;flex-direction:column;gap:10px;align-items:flex-end}
 .fab-wrap.open .fab-menu{display:flex}
-.fab-item{display:flex;align-items:center;gap:9px;background:var(--surface);border:1px solid var(--line);color:var(--text);border-radius:999px;padding:5px 14px 5px 5px;text-decoration:none;font-weight:800;font-size:13.5px;box-shadow:var(--shadow);animation:fadeUp .18s ease both}
+.fab-item{display:grid;place-items:center;width:48px;height:48px;background:var(--surface);border:1px solid var(--line);color:var(--text);border-radius:50%;padding:0;text-decoration:none;box-shadow:var(--shadow);animation:fadeUp .18s ease both}
 .fab-ic{width:36px;height:36px;border-radius:50%;background:var(--olive);color:#fff;display:grid;place-items:center;font-size:16px;flex:none}
 .fab-ic.fb{font-family:Georgia,serif;font-weight:900;font-size:20px}
 .fab-main{width:56px;height:56px;border-radius:50%;background:var(--olive);border:0;box-shadow:0 8px 24px rgba(0,0,0,.25);display:grid;place-items:center;cursor:pointer;color:#fff;padding:0}
@@ -358,7 +360,10 @@ a.card-img{display:block;text-decoration:none}
       <a href="brand.html">تصنيع خاص</a>
       <a href="policies.html">الشحن والاسترجاع</a>
     </nav>
-    <div class="header-actions">
+  </div>
+</header>
+<div class="shop-tools"><div class="tools-in">
+<div class="header-actions">
       <label class="search-box">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         <input id="searchInput" type="search" placeholder="دوّر على موديل… محفظة، كارد هولدر">
@@ -369,8 +374,7 @@ a.card-img{display:block;text-decoration:none}
         <span class="cart-count" id="cartCount" role="status" aria-label="عدد المنتجات في السلة" style="display:none">0</span>
       </button>
     </div>
-  </div>
-</header>
+</div></div>
 
 
 
@@ -528,10 +532,10 @@ a.card-img{display:block;text-decoration:none}
 <div class="toast" id="toast">اتضاف للسلة ✓</div>
 <div class="fab-wrap" id="fabWrap">
   <div class="fab-menu">
-    <a class="fab-item" href="https://wa.me/201027194235?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D9%85%D9%88%D8%AF%D9%8A%D9%84%20%D9%85%D9%86%20Legend" target="_blank" rel="noopener"><span class="fab-ic" aria-hidden="true">💬</span>واتساب</a>
-    <a class="fab-item" href="tel:+201027194235"><span class="fab-ic" aria-hidden="true">📞</span>اتصال هاتفي</a>
-    <a class="fab-item" href="mailto:amgdlegend@gmail.com"><span class="fab-ic" aria-hidden="true">✉️</span>بريد إلكتروني</a>
-    <a class="fab-item" href="https://www.facebook.com/profile.php?id=61597439426279" target="_blank" rel="noopener"><span class="fab-ic fb" aria-hidden="true">f</span>فيسبوك</a>
+    <a class="fab-item" href="https://wa.me/201027194235?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D9%85%D9%88%D8%AF%D9%8A%D9%84%20%D9%85%D9%86%20Legend" target="_blank" rel="noopener" aria-label="واتساب"><span class="fab-ic" aria-hidden="true">💬</span></a>
+    <a class="fab-item" href="tel:+201027194235" aria-label="اتصال هاتفي"><span class="fab-ic" aria-hidden="true">📞</span></a>
+    <a class="fab-item" href="mailto:amgdlegend@gmail.com" aria-label="بريد إلكتروني"><span class="fab-ic" aria-hidden="true">✉️</span></a>
+    <a class="fab-item" href="https://www.facebook.com/profile.php?id=61597439426279" target="_blank" rel="noopener" aria-label="فيسبوك"><span class="fab-ic fb" aria-hidden="true">f</span></a>
   </div>
   <button class="fab-main" id="fabMain" type="button" aria-label="تواصل معنا" aria-expanded="false"><svg class="bub" width="26" height="26" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M5 2h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-8l-6 5.5V4a2 2 0 0 1 2-2z" transform="translate(-1 1)"/></svg><span class="x" aria-hidden="true">✕</span></button>
 </div>
@@ -617,7 +621,7 @@ function cardHTML(p){
       ? '<div class="oos-note">نفذت الكمية — غير متاح حاليًا</div>' + '<a class="b2b-btn" href="brand.html?model=' + p.id + '&name=' + encodeURIComponent(p.en) + '">متاح تصنيعه بإسم البراند بتاعك</a>'
       : '<button class="order-now" data-ordernow="'+p.id+'">اطلب الآن</button>'
       + '<button class="add-btn" data-add="'+p.id+'">أضف للسلة</button>'
-      + '<a class="wa-order" href="https://wa.me/'+WA+'?text=' + encodeURIComponent("أهلاً، عايز أطلب موديل " + p.id + " " + p.en + " — لون " + p.color + " بسعر " + p.price + " جنيه") + '" target="_blank" rel="noopener">' + WA_ICON + 'أو اطلبه على واتساب</a>'
+      + '<a class="wa-order" href="https://wa.me/'+WA+'?text=' + encodeURIComponent("أهلاً، عايز أطلب موديل " + p.id + " " + p.en + " — لون " + p.color + " بسعر " + p.price + " جنيه" + "\n" + prodUrl(p.id)) + '" target="_blank" rel="noopener">' + WA_ICON + 'أو اطلبه على واتساب</a>'
       + '<a class="b2b-btn" href="brand.html?model=' + p.id + '&name=' + encodeURIComponent(p.en) + '">متاح تصنيعه بإسم البراند بتاعك</a>';
     if(p.soon){ return '<article class="card"><div class="card-img" style="cursor:default"><img src="img/soon.jpg" alt="Soon — قريبًا" loading="lazy"></div>' + '<div class="card-body"><span class="code">' + catName(p.cat) + '</span><h3><span class="en">Soon</span></h3><p class="desc">قريبًا — موديل جديد في الطريق.</p></div></article>'; }
     return '<article class="card">'
@@ -711,8 +715,9 @@ function toggleSave(id){
   render();
   if(modalId===id) renderModalSave();
   t.classList.add("show");
-  setTimeout(function(){ t.classList.remove("show"); }, 2200);
+  clearTimeout(window.__tt); window.__tt = setTimeout(function(){ t.classList.remove("show"); }, 2200);
 }
+function prodUrl(id){ return new URL("product.html?id=" + encodeURIComponent(id), window.location.href).href; }
 function shareProduct(id){
   var p = byId(id); if(!p) return;
   var url = new URL("product.html?id=" + encodeURIComponent(id), window.location.href).href;
@@ -734,7 +739,7 @@ function addToCart(id, qty){
   var t = document.getElementById("toast");
   t.textContent = "اتضاف للسلة: " + byId(id).en + " ✓";
   t.classList.add("show");
-  setTimeout(function(){ t.classList.remove("show"); }, 2200);
+  clearTimeout(window.__tt); window.__tt = setTimeout(function(){ t.classList.remove("show"); }, 2200);
 }
 
 function updateCartUI(){ try{ localStorage.setItem("legend_cart", JSON.stringify(cart)); }catch(e){}
@@ -829,7 +834,7 @@ function renderGallery(p, active){
 function closeModal(){ document.getElementById("modal").classList.remove("show"); document.body.style.overflow = ""; }
 function syncWaLink(){
   var p = byId(modalId); if(!p) return;
-  var msg = "أهلاً، عايز أطلب موديل " + p.id + " " + p.en + " — لون " + p.color + " × " + modalQty + " = " + (p.price*modalQty) + " جنيه";
+  var msg = "أهلاً، عايز أطلب موديل " + p.id + " " + p.en + " — لون " + p.color + " × " + modalQty + " = " + (p.price*modalQty) + " جنيه" + "\n" + prodUrl(p.id);
   document.getElementById("mWa").href = "https://wa.me/"+WA+"?text=" + encodeURIComponent(msg);
 }
 
@@ -869,7 +874,12 @@ document.getElementById("filters").addEventListener("click", function(e){
   activeFilter = f;
   render();
 });
-document.getElementById("searchInput").addEventListener("input", function(){ searchTerm = this.value.trim(); render(); });
+var __searchT = null;
+document.getElementById("searchInput").addEventListener("input", function(){
+  var v = this.value;
+  clearTimeout(__searchT);
+  __searchT = setTimeout(function(){ searchTerm = v.trim(); render(); }, 350);
+});
 document.getElementById("sortSel").addEventListener("change", function(){ sortBy = this.value; render(); });
 document.getElementById("cartBtn").addEventListener("click", openDrawer);
 document.getElementById("closeDrawer").addEventListener("click", closeDrawer);

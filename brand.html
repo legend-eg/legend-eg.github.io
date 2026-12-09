@@ -293,7 +293,7 @@ footer{margin-top:36px}
 .fab-wrap{position:fixed;bottom:18px;inset-inline-end:18px;z-index:56;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
 .fab-menu{display:none;flex-direction:column;gap:10px;align-items:flex-end}
 .fab-wrap.open .fab-menu{display:flex}
-.fab-item{display:flex;align-items:center;gap:9px;background:var(--surface);border:1px solid var(--line);color:var(--text);border-radius:999px;padding:5px 14px 5px 5px;text-decoration:none;font-weight:800;font-size:13.5px;box-shadow:var(--shadow);animation:fadeUp .18s ease both}
+.fab-item{display:grid;place-items:center;width:48px;height:48px;background:var(--surface);border:1px solid var(--line);color:var(--text);border-radius:50%;padding:0;text-decoration:none;box-shadow:var(--shadow);animation:fadeUp .18s ease both}
 .fab-ic{width:36px;height:36px;border-radius:50%;background:var(--olive);color:#fff;display:grid;place-items:center;font-size:16px;flex:none}
 .fab-ic.fb{font-family:Georgia,serif;font-weight:900;font-size:20px}
 .fab-main{width:56px;height:56px;border-radius:50%;background:var(--olive);border:0;box-shadow:0 8px 24px rgba(0,0,0,.25);display:grid;place-items:center;cursor:pointer;color:#fff;padding:0}
@@ -413,10 +413,10 @@ footer{margin-top:36px}
 <div class="toast" id="toast">اتضاف للسلة ✓</div>
 <div class="fab-wrap" id="fabWrap">
   <div class="fab-menu">
-    <a class="fab-item" href="https://wa.me/201027194235?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D9%85%D9%88%D8%AF%D9%8A%D9%84%20%D9%85%D9%86%20Legend" target="_blank" rel="noopener"><span class="fab-ic" aria-hidden="true">💬</span>واتساب</a>
-    <a class="fab-item" href="tel:+201027194235"><span class="fab-ic" aria-hidden="true">📞</span>اتصال هاتفي</a>
-    <a class="fab-item" href="mailto:amgdlegend@gmail.com"><span class="fab-ic" aria-hidden="true">✉️</span>بريد إلكتروني</a>
-    <a class="fab-item" href="https://www.facebook.com/profile.php?id=61597439426279" target="_blank" rel="noopener"><span class="fab-ic fb" aria-hidden="true">f</span>فيسبوك</a>
+    <a class="fab-item" href="https://wa.me/201027194235?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D9%85%D9%88%D8%AF%D9%8A%D9%84%20%D9%85%D9%86%20Legend" target="_blank" rel="noopener" aria-label="واتساب"><span class="fab-ic" aria-hidden="true">💬</span></a>
+    <a class="fab-item" href="tel:+201027194235" aria-label="اتصال هاتفي"><span class="fab-ic" aria-hidden="true">📞</span></a>
+    <a class="fab-item" href="mailto:amgdlegend@gmail.com" aria-label="بريد إلكتروني"><span class="fab-ic" aria-hidden="true">✉️</span></a>
+    <a class="fab-item" href="https://www.facebook.com/profile.php?id=61597439426279" target="_blank" rel="noopener" aria-label="فيسبوك"><span class="fab-ic fb" aria-hidden="true">f</span></a>
   </div>
   <button class="fab-main" id="fabMain" type="button" aria-label="تواصل معنا" aria-expanded="false"><svg class="bub" width="26" height="26" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M5 2h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-8l-6 5.5V4a2 2 0 0 1 2-2z" transform="translate(-1 1)"/></svg><span class="x" aria-hidden="true">✕</span></button>
 </div>
