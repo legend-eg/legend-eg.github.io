@@ -690,10 +690,11 @@ function toggleSave(id){
 function shareProduct(id){
   var p = byId(id); if(!p) return;
   var text = "شوف موديل " + p.id + " " + p.en + " من Legend — " + catName(p.cat) + " جلد طبيعي ١٠٠٪، لون " + p.color + "، بسعر " + p.price + " جنيه. " + p.desc;
+  var url = new URL("product.html?id=" + encodeURIComponent(id), window.location.href).href;
   if(navigator.share){
-    navigator.share({title:"Legend — " + p.id + " " + p.en, text:text}).catch(function(){});
+    navigator.share({title:"Legend — " + p.id + " " + p.en, text:text, url:url}).catch(function(){});
   } else {
-    window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank", "noopener");
+    window.open("https://wa.me/?text=" + encodeURIComponent(text + "\n" + url), "_blank", "noopener");
   }
 }
 
