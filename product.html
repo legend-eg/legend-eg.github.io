@@ -142,6 +142,7 @@ nav.main a:hover{background:var(--surface2)}
 .order-now:hover{background:#d6c07c}
 
 .add-btn{margin-top:8px;background:transparent;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px;font-weight:800;font-size:13.5px;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;cursor:pointer}
+.b2b-btn{margin-top:8px;background:transparent;color:#7d6414;border:1.5px solid var(--gold);border-radius:12px;padding:13px;font-weight:900;font-size:14.5px;display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;text-align:center;text-decoration:none;cursor:pointer}
 .empty{display:none;text-align:center;padding:50px 20px;color:var(--muted);font-weight:700}
 
 /* policies */
@@ -419,6 +420,7 @@ a.card-img{display:block;text-decoration:none}
         </div>
         <p class="desc" id="pSoon" style="display:none;font-weight:800">قريبًا — الموديل ده لسه هيتوفر.</p>
         <p class="desc" id="pOos" style="display:none;font-weight:800">نفدت الكمية — الموديل ده غير متاح حاليًا.</p>
+        <a class="b2b-btn" id="pB2b" href="#" target="_blank" rel="noopener" style="display:none">متاح تصنيعه بكميات للبراندات</a>
         <div class="p-tools">
           <button class="p-tool" id="pSave" type="button" aria-label="حفظ الموديل" title="حفظ الموديل"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
           <button class="p-tool" id="pShare" type="button" aria-label="مشاركة الموديل" title="مشاركة الموديل"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg></button>
@@ -530,7 +532,7 @@ var saved = {}; try{ saved = JSON.parse(localStorage.getItem("legend_saved")||"{
 function fmt(n){ return n.toLocaleString("ar-EG") + " ج.م"; }
 function badgeText(p){ if(p.old && p.price && p.old>p.price){ var pct = Math.round((p.old-p.price)/p.old*100); if(pct>0) return "خصم " + pct.toLocaleString("ar-EG") + "٪"; } return p.badge; }
 function byId(id){ for(var i=0;i<PRODUCTS.length;i++) if(PRODUCTS[i].id===id) return PRODUCTS[i]; return null; }
-var IMG_V = "3";
+var IMG_V = "4";
 function imgOf(p){ return p.img ? p.img + "?v=" + IMG_V : p.img; }
 function galleryOf(p){ var g = p.gallery && p.gallery.length ? p.gallery : [p.img]; return g.map(function(u){ return u ? u + "?v=" + IMG_V : u; }); }
 function galleryAlt(p, i){ return (p.galAlt && p.galAlt[i]) ? p.galAlt[i] : (p.en + " — " + catName(p.cat) + " من الجلد الطبيعي"); }
@@ -630,6 +632,7 @@ function renderProduct(){
     document.getElementById("buyArea").style.display = "none";
     document.getElementById("pSoon").style.display = "";
     document.getElementById("pOos").style.display = "none";
+    document.getElementById("pB2b").style.display = "none";
   } else if(p.oos){
     document.getElementById("buyArea").style.display = "";
     document.getElementById("pSoon").style.display = "none";
@@ -641,10 +644,14 @@ function renderProduct(){
     document.getElementById("pOrder").style.display = "none";
     document.getElementById("pAdd").style.display = "none";
     document.getElementById("pWa").style.display = "none";
+    var b2bEl = document.getElementById("pB2b");
+    b2bEl.style.display = "";
+    b2bEl.href = "https://wa.me/" + WA + "?text=" + encodeURIComponent("أهلاً، عايز استفسر عن تصنيع موديل " + p.id + " " + p.en + " بكميات لبراند");
   } else {
     document.getElementById("buyArea").style.display = "";
     document.getElementById("pSoon").style.display = "none";
     document.getElementById("pOos").style.display = "none";
+    document.getElementById("pB2b").style.display = "none";
     document.getElementById("qtyRow").style.display = "";
     document.getElementById("pOrder").style.display = "";
     document.getElementById("pAdd").style.display = "";

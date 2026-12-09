@@ -119,6 +119,7 @@ nav.main a:hover{background:var(--surface2)}
 .old{color:var(--muted);text-decoration:line-through;font-size:14px;font-weight:700}
 .order-now{margin-top:10px;background:var(--gold);color:#23261a;border:0;border-radius:12px;padding:15px;font-weight:900;font-size:16px;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;cursor:pointer}
 .oos-note{margin-top:10px;background:#e9e2d0;color:#71685a;border:1px dashed #b7ab8d;border-radius:12px;padding:15px;font-weight:900;font-size:15px;display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;text-align:center}
+.b2b-btn{margin-top:8px;background:transparent;color:#7d6414;border:1.5px solid var(--gold);border-radius:12px;padding:13px;font-weight:900;font-size:14.5px;display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;text-align:center;text-decoration:none;cursor:pointer}
 .order-now:hover{background:#d6c07c}
 
 .add-btn{margin-top:8px;background:transparent;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px;font-weight:800;font-size:13.5px;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;cursor:pointer}
@@ -431,7 +432,7 @@ var cart = {}; try{ cart = JSON.parse(localStorage.getItem("legend_cart")||"{}")
 var saved = {}; try{ saved = JSON.parse(localStorage.getItem("legend_saved")||"{}")||{}; }catch(e){ saved = {}; }
 function fmt(n){ return n.toLocaleString("ar-EG") + " ج.م"; }
 function byId(id){ for(var i=0;i<PRODUCTS.length;i++) if(PRODUCTS[i].id===id) return PRODUCTS[i]; return null; }
-var IMG_V = "3";
+var IMG_V = "4";
 function imgOf(p){ return p.img ? p.img + "?v=" + IMG_V : p.img; }
 function cartList(){ var out=[]; for(var k in cart) out.push(cart[k]); return out; }
 function cartQty(){ return cartList().reduce(function(s,i){return s+i.qty},0); }
@@ -519,7 +520,7 @@ function renderSaved(){
       + '<p class="desc">'+p.desc+'</p>'
       + '<div class="colors"><span class="dot" style="background:'+p.colorHex+'"></span><span>لون '+p.color+'</span></div>'
       + '<div class="price-row"><span class="price">'+fmt(p.price)+'</span>'+(p.old?'<span class="old">'+fmt(p.old)+'</span>':'')+'</div>'
-      + (p.oos ? '<div class="oos-note">نفدت الكمية — غير متاح حاليًا</div>' : '<button class="order-now" data-add="'+p.id+'">أضف للسلة</button>')
+      + (p.oos ? '<div class="oos-note">نفدت الكمية — غير متاح حاليًا</div><a class="b2b-btn" href="https://wa.me/'+WA+'?text=' + encodeURIComponent("أهلاً، عايز استفسر عن تصنيع موديل " + p.id + " " + p.en + " بكميات لبراند") + '" target="_blank" rel="noopener">متاح تصنيعه بكميات للبراندات</a>' : '<button class="order-now" data-add="'+p.id+'">أضف للسلة</button>')
       + '<button class="add-btn" data-unsave="'+p.id+'">إزالة من المحفوظة</button>'
       + '<a class="wa-order" href="product.html?id='+p.id+'">عرض صفحة الموديل</a>'
       + '</div></article>';
