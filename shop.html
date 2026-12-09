@@ -349,7 +349,7 @@ a.card-img{display:block;text-decoration:none}
 
 <header>
   <div class="header-in">
-    <a class="logo" href="index.html" aria-label="Legend — الرئيسية"><img class="logo-img on-light" src="img/d1d695a202.png" alt="شعار Legend"><img class="logo-img on-dark" src="img/bb5deb7674.png" alt="شعار Legend"></a>
+    <a class="logo" href="index.html" aria-label="Legend — الرئيسية"><img class="logo-img on-light" src="img/d1d695a202.png" alt="شعار Legend"><img class="logo-img on-dark" src="img/bb5deb7674.png" alt="" aria-hidden="true"></a>
     <nav class="main">
       <a href="shop.html">المتجر</a>
       <a href="#wallets">المحافظ</a>
@@ -361,10 +361,10 @@ a.card-img{display:block;text-decoration:none}
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         <input id="searchInput" type="search" placeholder="دوّر على موديل… محفظة، كارد هولدر">
       </label>
-      <a class="icon-btn" href="saved.html" aria-label="الموديلات المحفوظة"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg><span class="cart-count" id="savedCount" style="display:none">0</span></a>
+      <a class="icon-btn" href="saved.html" aria-label="الموديلات المحفوظة"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg><span class="cart-count" id="savedCount" role="status" aria-label="عدد الموديلات المحفوظة" style="display:none">0</span></a>
       <button class="icon-btn" id="cartBtn" aria-label="سلة التسوق">
         <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 7h15l-1.5 9h-12z"/><path d="M6 7L5 3H2"/><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/></svg>
-        <span class="cart-count" id="cartCount" style="display:none">0</span>
+        <span class="cart-count" id="cartCount" role="status" aria-label="عدد المنتجات في السلة" style="display:none">0</span>
       </button>
     </div>
   </div>
@@ -625,7 +625,7 @@ function cardHTML(p){
       + '<button class="tool-btn'+(isSaved?' saved':'')+'" data-save="'+p.id+'" aria-label="'+(isSaved?'إلغاء حفظ':'حفظ')+' '+p.en+'" title="'+(isSaved?'محفوظ — دوس لإلغاء الحفظ':'حفظ الموديل')+'">'+HEART+'</button>'
       + '<button class="tool-btn" data-share="'+p.id+'" aria-label="مشاركة '+p.en+'" title="ابعته لحد">'+SHARE_ICON+'</button>'
       + '</div></div>'
-      + '<div class="card-body"><span class="code">'+p.id+' • '+catName(p.cat)+'</span>'
+      + '<div class="card-body"><span class="code">'+catName(p.cat)+'</span>'
       + '<h3><a href="product.html?id='+p.id+'"><span class="en">'+p.en+'</span></a></h3>'
       + '<p class="desc">'+(p.short || p.desc)+'</p>'
       + '<div class="colors"><span class="dot" style="background:'+p.colorHex+'"></span><span>لون '+p.color+'</span></div>'
@@ -781,7 +781,7 @@ function openModal(id){
   var p = byId(id); if(!p) return;
   modalId = id; modalQty = 1;
   renderGallery(p, 0);
-  document.getElementById("mCode").textContent = p.id + " • " + catName(p.cat) + " • جلد طبيعي ١٠٠٪";
+  document.getElementById("mCode").textContent = catName(p.cat) + " • جلد طبيعي ١٠٠٪";
   document.getElementById("mName").innerHTML = '<span class="en">'+p.en+'</span>';
   document.getElementById("mPrice").textContent = fmt(p.price);
   document.getElementById("mOld").textContent = p.old ? fmt(p.old) : "";
