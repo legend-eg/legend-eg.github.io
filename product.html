@@ -651,7 +651,9 @@ function renderProduct(){
     document.getElementById("buyArea").style.display = "";
     document.getElementById("pSoon").style.display = "none";
     document.getElementById("pOos").style.display = "none";
-    document.getElementById("pB2b").style.display = "none";
+    var b2bLive = document.getElementById("pB2b");
+    b2bLive.style.display = "";
+    b2bLive.href = "brand.html?model=" + p.id + "&name=" + encodeURIComponent(p.en);
     document.getElementById("qtyRow").style.display = "";
     document.getElementById("pOrder").style.display = "";
     document.getElementById("pAdd").style.display = "";

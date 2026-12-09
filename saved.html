@@ -520,7 +520,7 @@ function renderSaved(){
       + '<p class="desc">'+p.desc+'</p>'
       + '<div class="colors"><span class="dot" style="background:'+p.colorHex+'"></span><span>لون '+p.color+'</span></div>'
       + '<div class="price-row"><span class="price">'+fmt(p.price)+'</span>'+(p.old?'<span class="old">'+fmt(p.old)+'</span>':'')+'</div>'
-      + (p.oos ? '<div class="oos-note">نفدت الكمية — غير متاح حاليًا</div><a class="b2b-btn" href="brand.html?model=' + p.id + '&name=' + encodeURIComponent(p.en) + '">متاح تصنيعه بإسم البراند بتاعك</a>' : '<button class="order-now" data-add="'+p.id+'">أضف للسلة</button>')
+      + (p.oos ? '<div class="oos-note">نفدت الكمية — غير متاح حاليًا</div><a class="b2b-btn" href="brand.html?model=' + p.id + '&name=' + encodeURIComponent(p.en) + '">متاح تصنيعه بإسم البراند بتاعك</a>' : '<button class="order-now" data-add="'+p.id+'">أضف للسلة</button><a class="b2b-btn" href="brand.html?model=' + p.id + '&name=' + encodeURIComponent(p.en) + '">متاح تصنيعه بإسم البراند بتاعك</a>')
       + '<button class="add-btn" data-unsave="'+p.id+'">إزالة من المحفوظة</button>'
       + '<a class="wa-order" href="product.html?id='+p.id+'">عرض صفحة الموديل</a>'
       + '</div></article>';

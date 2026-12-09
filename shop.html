@@ -614,7 +614,8 @@ function cardHTML(p){
       ? '<div class="oos-note">نفدت الكمية — غير متاح حاليًا</div>' + '<a class="b2b-btn" href="brand.html?model=' + p.id + '&name=' + encodeURIComponent(p.en) + '">متاح تصنيعه بإسم البراند بتاعك</a>'
       : '<button class="order-now" data-ordernow="'+p.id+'">اطلب الآن</button>'
       + '<button class="add-btn" data-add="'+p.id+'">أضف للسلة</button>'
-      + '<a class="wa-order" href="https://wa.me/'+WA+'?text=' + encodeURIComponent("أهلاً، عايز أطلب موديل " + p.id + " " + p.en + " — لون " + p.color + " بسعر " + p.price + " جنيه") + '" target="_blank" rel="noopener">' + WA_ICON + 'أو اطلبه على واتساب</a>';
+      + '<a class="wa-order" href="https://wa.me/'+WA+'?text=' + encodeURIComponent("أهلاً، عايز أطلب موديل " + p.id + " " + p.en + " — لون " + p.color + " بسعر " + p.price + " جنيه") + '" target="_blank" rel="noopener">' + WA_ICON + 'أو اطلبه على واتساب</a>'
+      + '<a class="b2b-btn" href="brand.html?model=' + p.id + '&name=' + encodeURIComponent(p.en) + '">متاح تصنيعه بإسم البراند بتاعك</a>';
     if(p.soon){ return '<article class="card"><div class="card-img" style="cursor:default"><img src="img/soon.jpg" alt="Soon — قريبًا" loading="lazy"></div>' + '<div class="card-body"><span class="code">' + catName(p.cat) + '</span><h3><span class="en">Soon</span></h3><p class="desc">قريبًا — موديل جديد في الطريق.</p></div></article>'; }
     return '<article class="card">'
       + '<div style="position:relative">'
@@ -795,8 +796,8 @@ function openModal(id){
   document.getElementById("mWa").style.display = oos ? "none" : "";
   document.getElementById("mQtyRow").style.display = oos ? "none" : "";
   document.getElementById("mOos").style.display = oos ? "" : "none";
-  document.getElementById("mB2b").style.display = oos ? "" : "none";
-  if(oos){ document.getElementById("mB2b").href = "brand.html?model=" + p.id + "&name=" + encodeURIComponent(p.en); }
+  document.getElementById("mB2b").style.display = "";
+  document.getElementById("mB2b").href = "brand.html?model=" + p.id + "&name=" + encodeURIComponent(p.en);
   syncWaLink();
   document.getElementById("modal").classList.add("show");
   document.body.style.overflow = "hidden";
