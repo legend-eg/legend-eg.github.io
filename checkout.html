@@ -44,6 +44,13 @@ h1{font-size:24px;font-weight:900;margin:10px 0 4px}
 .line-total{font-weight:900;white-space:nowrap}
 .total-row{display:flex;justify-content:space-between;font-size:18px;font-weight:900;border-top:1px solid var(--line);padding-top:12px;margin-top:6px}
 .ship-note{color:var(--muted);font-size:12.5px;margin:8px 0 0}
+.promo-row{display:flex;gap:8px;margin-top:12px}
+.promo-row input{flex:1;text-transform:uppercase;min-width:0}
+.promo-row button{background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:0 20px;font-weight:900;color:var(--text)}
+.promo-msg{display:none;font-size:13px;font-weight:800;margin:8px 0 0}
+.promo-msg.ok{display:block;color:#1e7d32}
+.promo-msg.bad{display:block;color:#c0392b}
+@media (prefers-color-scheme: dark){.promo-msg.ok{color:#7dd87d}}
 label{display:block;font-size:13px;font-weight:800;margin:12px 0 5px}
 input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text);font:inherit;font-size:14.5px}
 .err{display:none;color:#c0392b;font-size:13px;font-weight:700;margin:10px 0 0}
@@ -86,6 +93,11 @@ input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);borde
       <h2>طلبك</h2>
       <div id="itemsBox"><p class="loading">بنحمّل طلبك…</p></div>
       <div class="total-row" id="totalRow" style="display:none"><span>الإجمالي</span><span id="totalVal">٠ ج.م</span></div>
+      <div class="promo-row" id="promoRow" style="display:none">
+        <input id="promoInput" type="text" placeholder="عندك بروموكود؟ اكتبه هنا" autocomplete="off">
+        <button type="button" id="promoBtn">تفعيل</button>
+      </div>
+      <p class="promo-msg" id="promoMsg"></p>
       <p class="ship-note">الشحن يُحسب حسب المحافظة عند مكالمة التأكيد — الدفع عند الاستلام. الاسترجاع والاستبدال لعيوب الصناعة فقط خلال ١٠ أيام من الاستلام.</p>
     </div>
 
@@ -140,6 +152,7 @@ function renderItems(){
     box.innerHTML = '<div class="empty">سلتك فاضية — <a href="shop.html">ارجع للمتجر</a> واختار الموديل اللي يعجبك.</div>';
     document.getElementById("totalRow").style.display = "none";
     document.getElementById("orderForm").style.display = "none";
+    document.getElementById("promoRow").style.display = "none";
     return;
   }
   box.innerHTML = items.map(function(i){
@@ -153,6 +166,7 @@ function renderItems(){
   document.getElementById("totalRow").style.display = "flex";
   document.getElementById("totalVal").textContent = fmt(cartTotal());
   document.getElementById("orderForm").style.display = "block";
+  document.getElementById("promoRow").style.display = "flex";
   var lines = items.map(function(i, idx){ var p = PRODUCTS[i.id]; return (idx+1) + ". " + p.id + " " + p.en + " — لون " + p.color + " × " + i.qty + " = " + (p.price*i.qty) + " جنيه"; });
   lines.push("", "الإجمالي: " + cartTotal() + " جنيه (من غير الشحن)");
   document.getElementById("waOrder").href = "https://wa.me/" + WA + "?text=" + encodeURIComponent("أهلاً Legend، عايز أطلب:\n" + lines.join("\n"));
@@ -160,6 +174,48 @@ function renderItems(){
   box.querySelectorAll("[data-dec]").forEach(function(b){ b.addEventListener("click", function(){ var id = this.getAttribute("data-dec"); cart[id].qty--; if(cart[id].qty < 1) delete cart[id]; saveCart(); renderItems(); }); });
   box.querySelectorAll("[data-del]").forEach(function(b){ b.addEventListener("click", function(){ delete cart[this.getAttribute("data-del")]; saveCart(); renderItems(); }); });
 }
+
+var APPLIED_PROMO = "";
+var PROMO_GOVS = [];
+function promoMsg(txt, ok){
+  var m = document.getElementById("promoMsg");
+  m.textContent = txt; m.className = "promo-msg " + (ok ? "ok" : "bad");
+}
+document.getElementById("promoBtn").addEventListener("click", function(){
+  var code = document.getElementById("promoInput").value.trim().toUpperCase();
+  if(!code) return promoMsg("اكتب الكود الأول.", false);
+  var btn = this; btn.disabled = true; btn.textContent = "بنتحقق…";
+  fetch("https://docs.google.com/spreadsheets/d/" + SHEET_ID + "/gviz/tq?tqx=out:json&sheet=promos&_=" + Date.now(), {cache:"no-store"})
+  .then(function(r){ return r.text(); })
+  .then(function(t){
+    var json = JSON.parse(t.substring(t.indexOf("{"), t.lastIndexOf("}") + 1));
+    var rows = (json.table && json.table.rows) || [];
+    var found = null;
+    for(var i=0;i<rows.length;i++){
+      var c = rows[i].c || [];
+      if(cellText(c[0]).trim().toUpperCase() === code && cellText(c[3]).trim().toLowerCase() === "yes") found = c;
+    }
+    if(!found) return promoMsg("الكود ده مش متاح دلوقتي.", false);
+    if(cellText(found[1]).trim().toLowerCase() !== "freeship") return promoMsg("الكود ده مش متاح دلوقتي.", false);
+    PROMO_GOVS = cellText(found[5]).split(",").map(function(x){ return x.trim(); }).filter(Boolean);
+    var gov = document.getElementById("ofGov").value;
+    if(gov && PROMO_GOVS.length && PROMO_GOVS.indexOf(gov) < 0) return promoMsg("الكود ساري داخل " + PROMO_GOVS.join(" و") + " بس.", false);
+    APPLIED_PROMO = code;
+    document.getElementById("promoInput").disabled = true;
+    btn.textContent = "اتفعّل ✓"; 
+    promoMsg("مبروك! الشحن مجاني مع الكود ده داخل " + (PROMO_GOVS.join(" و") || "محافظتك") + " — هيتأكد معاك في مكالمة التأكيد 🎉", true);
+  })
+  .catch(function(){ promoMsg("حصلت مشكلة في التحقق — جرب تاني.", false); })
+  .finally(function(){ if(!APPLIED_PROMO){ btn.disabled = false; btn.textContent = "تفعيل"; } });
+});
+document.getElementById("ofGov").addEventListener("change", function(){
+  if(APPLIED_PROMO && PROMO_GOVS.length && PROMO_GOVS.indexOf(this.value) < 0){
+    APPLIED_PROMO = "";
+    var inp = document.getElementById("promoInput"); inp.disabled = false;
+    var b = document.getElementById("promoBtn"); b.disabled = false; b.textContent = "تفعيل";
+    promoMsg("الكود ساري داخل " + PROMO_GOVS.join(" و") + " بس — اتشال من الطلب.", false);
+  }
+});
 
 function loadProducts(){
   fetch("https://docs.google.com/spreadsheets/d/" + SHEET_ID + "/gviz/tq?tqx=out:json&sheet=products&_=" + Date.now(), {cache:"no-store"})
@@ -196,6 +252,7 @@ document.getElementById("orderForm").addEventListener("submit", function(ev){
   if(!/^01[0-9]{9}$/.test(phone.replace(/\s/g, ""))) return fail("اكتب رقم موبايل مصري صحيح (١١ رقم يبدأ بـ 01).");
   if(!gov) return fail("اختار المحافظة.");
   if(addr.length < 8) return fail("اكتب العنوان بالتفصيل.");
+  if(APPLIED_PROMO && PROMO_GOVS.length && PROMO_GOVS.indexOf(gov) < 0) return fail("بروموكود الشحن المجاني ساري داخل " + PROMO_GOVS.join(" و") + " بس.");
   var lines = items.map(function(i, idx){ var p = PRODUCTS[i.id]; return (idx+1) + ". " + p.id + " " + p.en + " — " + p.color + " × " + i.qty + " = " + (p.price*i.qty) + " جنيه"; });
   var dNow = new Date();
   var ymd = String(dNow.getFullYear()).slice(2) + String(dNow.getMonth()+1).padStart(2, "0") + String(dNow.getDate()).padStart(2, "0");
@@ -203,10 +260,10 @@ document.getElementById("orderForm").addEventListener("submit", function(ev){
   var totalNow = cartTotal();
   var btn = document.getElementById("ofSubmit");
   btn.disabled = true; btn.textContent = "بيتبعت…";
-  fetch(ORDER_ENDPOINT, { method: "POST", mode: "no-cors", headers: {"Content-Type": "text/plain;charset=utf-8"}, body: JSON.stringify({ name: name, phone: "'" + phone, gov: gov, address: addr, notes: notes, orderNo: orderNo, items: "رقم الطلب: " + orderNo + "\n" + lines.join("\n"), total: totalNow + " جنيه" }) })
+  fetch(ORDER_ENDPOINT, { method: "POST", mode: "no-cors", headers: {"Content-Type": "text/plain;charset=utf-8"}, body: JSON.stringify({ name: name, phone: "'" + phone, gov: gov, address: addr, notes: notes, orderNo: orderNo, items: "رقم الطلب: " + orderNo + "\n" + lines.join("\n") + (APPLIED_PROMO ? "\nبروموكود: " + APPLIED_PROMO + " — شحن مجاني (" + gov + ")" : ""), total: totalNow + " جنيه" }) })
   .then(function(){
     document.getElementById("osNo").textContent = orderNo;
-    document.getElementById("osDetail").textContent = name + " — الإجمالي " + totalNow + " جنيه (من غير الشحن) — هنكلمك على " + phone;
+    document.getElementById("osDetail").textContent = name + " — الإجمالي " + totalNow + " جنيه" + (APPLIED_PROMO ? " — وشحنك مجاني بكود " + APPLIED_PROMO + " 🎉" : " (من غير الشحن)") + " — هنكلمك على " + phone;
     document.getElementById("osWa").href = "https://wa.me/" + WA + "?text=" + encodeURIComponent("أهلاً Legend، أنا " + name + "، لسه عامل طلب من الموقع ورقم الطلب " + orderNo);
     try{ localStorage.setItem("legend_last_order", orderNo); }catch(e){}
     cart = {}; saveCart();
