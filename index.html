@@ -484,7 +484,7 @@ function loadFromSheet(){
       if(status === "soon"){
         out.push({id:id, en:"Soon", ar:"", cat:cat || "wallet", price:0, old:null, badge:null, color:"", colorHex:"#2e3320", img:"img/soon.jpg", gallery:["img/soon.jpg"], galAlt:["قريبًا"], desc:cellText(c[9]).trim() || "قريبًا — موديل جديد في الطريق.", slots:"", size:"", filt:"", soon:true});
       } else {
-        out.push({id:id, en:cellText(c[1]).trim() || id, ar:"", cat:cat || "wallet", price:price, old:old, badge:cellText(c[5]).trim() || null, color:cellText(c[6]).trim(), colorHex:cellText(c[7]).trim() || "#333333", img:img, gallery: gal ? gal.split(",").map(function(s){return s.trim();}) : [img], galAlt:[], desc:cellText(c[9]).trim(), slots:cellText(c[10]).trim(), size:cellText(c[11]).trim(), filt:""});
+        out.push({id:id, en:cellText(c[1]).trim() || id, ar:"", cat:cat || "wallet", price:price, old:old, badge:cellText(c[5]).trim() || null, color:cellText(c[6]).trim(), colorHex:cellText(c[7]).trim() || "#333333", img:img, gallery: gal ? gal.split(",").map(function(s){return s.trim();}) : [img], galAlt:[], desc:cellText(c[9]).trim(), slots:cellText(c[10]).trim(), size:cellText(c[11]).trim(), filt:"", oos:(status === "oos")});
       }
     }
     if(out.length){ PRODUCTS = out; onProducts(); }

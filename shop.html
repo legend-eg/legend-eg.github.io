@@ -141,6 +141,7 @@ nav.main a:hover{background:var(--surface2)}
 .price small{font-size:12px;font-weight:700;color:var(--muted)}
 .old{color:var(--muted);text-decoration:line-through;font-size:14px;font-weight:700}
 .order-now{margin-top:10px;background:var(--gold);color:#23261a;border:0;border-radius:12px;padding:15px;font-weight:900;font-size:16px;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;cursor:pointer}
+.oos-note{margin-top:10px;background:#e9e2d0;color:#71685a;border:1px dashed #b7ab8d;border-radius:12px;padding:15px;font-weight:900;font-size:15px;display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;text-align:center}
 .order-now:hover{background:#d6c07c}
 
 .add-btn{margin-top:8px;background:transparent;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px;font-weight:800;font-size:13.5px;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;cursor:pointer}
@@ -477,7 +478,7 @@ a.card-img{display:block;text-decoration:none}
         <div style="margin-top:8px"><span class="fixed-color" id="mColor"></span></div>
         
       </div>
-      <div>
+      <div id="mQtyRow">
         <div class="opt-label">الكمية</div>
         <div class="qty" style="margin-top:8px">
           <button id="mMinus" aria-label="تقليل الكمية">−</button><span id="mQty">1</span><button id="mPlus" aria-label="زيادة الكمية">+</button>
@@ -486,6 +487,7 @@ a.card-img{display:block;text-decoration:none}
       <div class="specs" id="mSpecs"></div>
       <p style="margin:0;font-size:12px;color:var(--muted)">الشحن يُحسب حسب المحافظة عند التأكيد، والدفع عند الاستلام — <a href="policies.html" id="mPolicyLink" style="font-weight:800;text-decoration:underline">سياسات الشحن والاسترجاع</a></p>
       <div class="modal-actions">
+        <div class="oos-note" id="mOos" style="display:none;margin-top:0">نفدت الكمية — غير متاح حاليًا</div>
         <button class="order-now" id="mOrderNow" style="margin-top:0">اطلب الآن</button>
         <button class="add-btn" id="mAdd" style="padding:12px;font-size:14.5px;min-height:48px">أضف للسلة</button>
         <a class="btn" id="mWa" href="https://wa.me/201027194235?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%88%D8%AF%D9%8A%D9%84%20MW1%20Odysseus%20%E2%80%94%20%D9%84%D9%88%D9%86%20%D9%83%D8%AD%D9%84%D9%8A%20%C3%97%201%20%3D%20250%20%D8%AC%D9%86%D9%8A%D9%87" target="_blank" rel="noopener" style="border:1px solid var(--line);color:var(--text);min-height:44px;font-size:13.5px;font-weight:800"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg> أو اطلبه على واتساب</a>
@@ -573,7 +575,7 @@ function loadFromSheet(){
       if(status === "soon"){
         out.push({id:id, en:"Soon", ar:"", cat:cat || "wallet", price:0, old:null, badge:null, color:"", colorHex:"#2e3320", img:"img/soon.jpg", gallery:["img/soon.jpg"], galAlt:["قريبًا"], desc:cellText(c[9]).trim() || "قريبًا — موديل جديد في الطريق.", slots:"", size:"", filt:"", soon:true});
       } else {
-        out.push({id:id, en:cellText(c[1]).trim() || id, ar:"", cat:cat || "wallet", price:price, old:old, badge:cellText(c[5]).trim() || null, color:cellText(c[6]).trim(), colorHex:cellText(c[7]).trim() || "#333333", img:img, gallery: gal ? gal.split(",").map(function(s){return s.trim();}) : [img], galAlt:[], desc:cellText(c[9]).trim(), short:cellText(c[14]).trim(), slots:cellText(c[10]).trim(), size:cellText(c[11]).trim(), filt:""});
+        out.push({id:id, en:cellText(c[1]).trim() || id, ar:"", cat:cat || "wallet", price:price, old:old, badge:cellText(c[5]).trim() || null, color:cellText(c[6]).trim(), colorHex:cellText(c[7]).trim() || "#333333", img:img, gallery: gal ? gal.split(",").map(function(s){return s.trim();}) : [img], galAlt:[], desc:cellText(c[9]).trim(), short:cellText(c[14]).trim(), slots:cellText(c[10]).trim(), size:cellText(c[11]).trim(), filt:"", oos:(status === "oos")});
       }
     }
     if(out.length){ try{ sessionStorage.setItem(PRODUCTS_CACHE_KEY, JSON.stringify({ts: Date.now(), items: out})); }catch(e){} applySheetProducts(out); }
@@ -603,6 +605,11 @@ var WA_ICON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColo
 function isCard(p){ return p.cat === "card"; }
 function cardHTML(p){
     var isSaved = !!saved[p.id];
+    var buyHtml = p.oos
+      ? '<div class="oos-note">نفدت الكمية — غير متاح حاليًا</div>'
+      : '<button class="order-now" data-ordernow="'+p.id+'">اطلب الآن</button>'
+      + '<button class="add-btn" data-add="'+p.id+'">أضف للسلة</button>'
+      + '<a class="wa-order" href="https://wa.me/'+WA+'?text=' + encodeURIComponent("أهلاً، عايز أطلب موديل " + p.id + " " + p.en + " — لون " + p.color + " بسعر " + p.price + " جنيه") + '" target="_blank" rel="noopener">' + WA_ICON + 'أو اطلبه على واتساب</a>';
     if(p.soon){ return '<article class="card"><div class="card-img" style="cursor:default"><img src="img/soon.jpg" alt="Soon — قريبًا" loading="lazy"></div>' + '<div class="card-body"><span class="code">' + catName(p.cat) + '</span><h3><span class="en">Soon</span></h3><p class="desc">قريبًا — موديل جديد في الطريق.</p></div></article>'; }
     return '<article class="card">'
       + '<div style="position:relative">'
@@ -617,9 +624,7 @@ function cardHTML(p){
       + '<p class="desc">'+(p.short || p.desc)+'</p>'
       + '<div class="colors"><span class="dot" style="background:'+p.colorHex+'"></span><span>لون '+p.color+'</span></div>'
       + '<div class="price-row"><span class="price">'+fmt(p.price)+'</span>'+(p.old?'<span class="old">'+fmt(p.old)+'</span>':'')+'</div>'
-      + '<button class="order-now" data-ordernow="'+p.id+'">اطلب الآن</button>'
-      + '<button class="add-btn" data-add="'+p.id+'">أضف للسلة</button>'
-      + '<a class="wa-order" href="https://wa.me/'+WA+'?text=' + encodeURIComponent("أهلاً، عايز أطلب موديل " + p.id + " " + p.en + " — لون " + p.color + " بسعر " + p.price + " جنيه") + '" target="_blank" rel="noopener">' + WA_ICON + 'أو اطلبه على واتساب</a>'
+      + buyHtml
       + '</div></article>';
 }
 function badgeHas(p, words){ if(!p.badge) return false; var b = (""+p.badge).toLowerCase(); for(var i=0;i<words.length;i++) if(b.indexOf(words[i])!==-1) return true; return false; }
@@ -770,6 +775,12 @@ function openModal(id){
   document.getElementById("mColor").innerHTML = '<span class="dot" style="background:'+p.colorHex+'"></span>' + p.color;
   document.getElementById("mSpecs").innerHTML = "<span>اللون: "+p.color+" (لون الموديل الوحيد)</span><span>التقسيمة: "+p.slots+"</span><span>المقاس: "+p.size+"</span><span>الخامة: جلد طبيعي ١٠٠٪ — تغليف هدايا من المصنع</span>";
   renderModalSave();
+  var oos = !!p.oos;
+  document.getElementById("mOrderNow").style.display = oos ? "none" : "";
+  document.getElementById("mAdd").style.display = oos ? "none" : "";
+  document.getElementById("mWa").style.display = oos ? "none" : "";
+  document.getElementById("mQtyRow").style.display = oos ? "none" : "";
+  document.getElementById("mOos").style.display = oos ? "" : "none";
   syncWaLink();
   document.getElementById("modal").classList.add("show");
   document.body.style.overflow = "hidden";

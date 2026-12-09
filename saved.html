@@ -118,6 +118,7 @@ nav.main a:hover{background:var(--surface2)}
 .price small{font-size:12px;font-weight:700;color:var(--muted)}
 .old{color:var(--muted);text-decoration:line-through;font-size:14px;font-weight:700}
 .order-now{margin-top:10px;background:var(--gold);color:#23261a;border:0;border-radius:12px;padding:15px;font-weight:900;font-size:16px;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;cursor:pointer}
+.oos-note{margin-top:10px;background:#e9e2d0;color:#71685a;border:1px dashed #b7ab8d;border-radius:12px;padding:15px;font-weight:900;font-size:15px;display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;text-align:center}
 .order-now:hover{background:#d6c07c}
 
 .add-btn{margin-top:8px;background:transparent;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px;font-weight:800;font-size:13.5px;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;cursor:pointer}
@@ -418,7 +419,7 @@ function loadFromSheet(){
       if(status === "soon"){
         out.push({id:id, en:"Soon", ar:"", cat:cat || "wallet", price:0, old:null, badge:null, color:"", colorHex:"#2e3320", img:"img/soon.jpg", gallery:["img/soon.jpg"], galAlt:["قريبًا"], desc:cellText(c[9]).trim() || "قريبًا — موديل جديد في الطريق.", slots:"", size:"", filt:"", soon:true});
       } else {
-        out.push({id:id, en:cellText(c[1]).trim() || id, ar:"", cat:cat || "wallet", price:price, old:old, badge:cellText(c[5]).trim() || null, color:cellText(c[6]).trim(), colorHex:cellText(c[7]).trim() || "#333333", img:img, gallery: gal ? gal.split(",").map(function(s){return s.trim();}) : [img], galAlt:[], desc:cellText(c[9]).trim(), slots:cellText(c[10]).trim(), size:cellText(c[11]).trim(), filt:""});
+        out.push({id:id, en:cellText(c[1]).trim() || id, ar:"", cat:cat || "wallet", price:price, old:old, badge:cellText(c[5]).trim() || null, color:cellText(c[6]).trim(), colorHex:cellText(c[7]).trim() || "#333333", img:img, gallery: gal ? gal.split(",").map(function(s){return s.trim();}) : [img], galAlt:[], desc:cellText(c[9]).trim(), slots:cellText(c[10]).trim(), size:cellText(c[11]).trim(), filt:"", oos:(status === "oos")});
       }
     }
     if(out.length){ PRODUCTS = out; onProducts(); }
@@ -518,7 +519,7 @@ function renderSaved(){
       + '<p class="desc">'+p.desc+'</p>'
       + '<div class="colors"><span class="dot" style="background:'+p.colorHex+'"></span><span>لون '+p.color+'</span></div>'
       + '<div class="price-row"><span class="price">'+fmt(p.price)+'</span>'+(p.old?'<span class="old">'+fmt(p.old)+'</span>':'')+'</div>'
-      + '<button class="order-now" data-add="'+p.id+'">أضف للسلة</button>'
+      + (p.oos ? '<div class="oos-note">نفدت الكمية — غير متاح حاليًا</div>' : '<button class="order-now" data-add="'+p.id+'">أضف للسلة</button>')
       + '<button class="add-btn" data-unsave="'+p.id+'">إزالة من المحفوظة</button>'
       + '<a class="wa-order" href="product.html?id='+p.id+'">عرض صفحة الموديل</a>'
       + '</div></article>';
