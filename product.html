@@ -532,7 +532,7 @@ var saved = {}; try{ saved = JSON.parse(localStorage.getItem("legend_saved")||"{
 function fmt(n){ return n.toLocaleString("ar-EG") + " ج.م"; }
 function badgeText(p){ if(p.old && p.price && p.old>p.price){ var pct = Math.round((p.old-p.price)/p.old*100); if(pct>0) return "خصم " + pct.toLocaleString("ar-EG") + "٪"; } return p.badge; }
 function byId(id){ for(var i=0;i<PRODUCTS.length;i++) if(PRODUCTS[i].id===id) return PRODUCTS[i]; return null; }
-var IMG_V = "9";
+var IMG_V = "10";
 function imgOf(p){ return p.img ? p.img + "?v=" + IMG_V : p.img; }
 function galleryOf(p){ var g = p.gallery && p.gallery.length ? p.gallery : [p.img]; return g.map(function(u){ return u ? u + "?v=" + IMG_V : u; }); }
 function galleryAlt(p, i){ return (p.galAlt && p.galAlt[i]) ? p.galAlt[i] : (p.en + " — " + catName(p.cat) + " من الجلد الطبيعي"); }
