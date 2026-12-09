@@ -400,6 +400,9 @@ a.card-img{display:block;text-decoration:none}
     </select>
   </div>
 
+  <div id="secAll" style="display:none">
+    <div class="grid" id="gridAll"></div>
+  </div>
   <div id="secWallet">
     <div class="section-head cat-head">
       <div><h3>المحافظ</h3></div>
@@ -594,7 +597,7 @@ var lbList = [], lbIdx = 0, lbAlts = [];
 
 function fmt(n){ return n.toLocaleString("ar-EG") + " ج.م"; }
 function byId(id){ for(var i=0;i<PRODUCTS.length;i++) if(PRODUCTS[i].id===id) return PRODUCTS[i]; return null; }
-var IMG_V = "7";
+var IMG_V = "8";
 function imgOf(p){ return p.img ? p.img + "?v=" + IMG_V : p.img; }
 function galleryOf(p){ var g = p.gallery && p.gallery.length ? p.gallery : [p.img]; return g.map(function(u){ return u ? u + "?v=" + IMG_V : u; }); }
 function galleryAlt(p, i){ return (p.galAlt && p.galAlt[i]) ? p.galAlt[i] : (p.en + " — " + catName(p.cat) + " من الجلد الطبيعي"); }
@@ -646,6 +649,14 @@ function render(){
   if(sortBy==="low") list.sort(function(a,b){return a.price-b.price});
   if(sortBy==="high") list.sort(function(a,b){return b.price-a.price});
   if(sortBy==="name") list.sort(function(a,b){return a.en.localeCompare(b.en)});
+  var mixed = (activeFilter==="all" || activeFilter==="new" || activeFilter==="sale");
+  document.getElementById("secAll").style.display = mixed && list.length ? "" : "none";
+  if(mixed){
+    document.getElementById("gridAll").innerHTML = list.map(cardHTML).join("");
+    document.getElementById("secWallet").style.display = "none";
+    document.getElementById("secCard").style.display = "none";
+    document.getElementById("secBag").style.display = "none";
+  } else {
   var bags = list.filter(function(p){ return p.cat==="bag"; });
   var wallets = list.filter(function(p){ return !isCard(p) && p.cat!=="bag"; });
   var cards = list.filter(function(p){ return isCard(p); });
@@ -659,6 +670,7 @@ function render(){
     document.getElementById("countWallet").textContent = wallets.length + " موديل";
     document.getElementById("countCard").textContent = cards.length + " موديل";
     document.getElementById("countBag").textContent = bags.length + " موديل";
+  }
   }
   var empty = document.getElementById("emptyState");
   empty.style.display = list.length ? "none" : "block";
