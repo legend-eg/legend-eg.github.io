@@ -340,8 +340,23 @@ a.card-img{display:block;text-decoration:none}
 </style>
 <style>
 .p-back{display:inline-flex;align-items:center;gap:8px;margin:16px 0 4px;font-weight:800;color:var(--text);text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:9px 16px;min-height:44px}
-  .p-back:hover{background:var(--surface2)}
-  .p-back svg{flex:none}
+.p-back:hover{background:var(--surface2)}
+.p-back svg{flex:none}
+.p-tools{display:flex;gap:10px;margin-top:12px}
+.p-tool{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;color:var(--text);cursor:pointer;padding:0}
+.p-tool:hover{background:var(--surface2)}
+.p-tool.saved{color:var(--red);border-color:var(--red)}
+.p-similar{margin-top:36px}
+.p-desc-title{font-size:16px;font-weight:800;margin:16px 0 4px}
+.p-sim-title{font-size:20px;font-weight:800;margin:0 0 14px}
+.p-sim-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.p-sim-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-decoration:none;color:var(--text);display:block}
+.p-sim-card img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block}
+.p-sim-body{padding:10px 12px}
+.p-sim-body .code{font-size:11px;color:var(--muted)}
+.p-sim-name{font-weight:800;font-size:14.5px;margin:2px 0}
+.p-sim-price{color:var(--gold);font-weight:800;font-size:14px}
+.p-sim-price .old{color:var(--muted);text-decoration:line-through;font-weight:400;font-size:12px;margin-inline-start:6px}
 .p-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:10px}
 @media(max-width:760px){.p-grid{grid-template-columns:1fr}}
 .p-main{position:relative;background:#efe9d8;border-radius:var(--radius);overflow:hidden;aspect-ratio:4/3}
@@ -356,7 +371,7 @@ a.card-img{display:block;text-decoration:none}
 .qty-row{display:flex;align-items:center;gap:12px;margin:14px 0;font-weight:800}
 </style>
 </head>
-<body><div style="background:#c8b06a;color:#2e3320;text-align:center;padding:10px 14px;font-weight:700;font-size:15px;position:relative;z-index:1">🚧 الموقع تحت الإنشاء — دي نسخة تجريبية للمراجعة، الموديلات والأسعار النهائية قريبًا</div>
+<body>
 <header>
   <div class="header-in">
     <a class="logo" href="index.html" aria-label="Legend — الرئيسية"><img class="logo-img on-light" src="img/d1d695a202.png" alt="شعار Legend"><img class="logo-img on-dark" src="img/bb5deb7674.png" alt="شعار Legend"></a>
@@ -390,6 +405,7 @@ a.card-img{display:block;text-decoration:none}
       <div class="p-info">
         <span class="code" id="pCode"></span>
         <h1><span class="en" id="pName"></span></h1>
+        <h2 class="p-desc-title" id="pDescTitle" style="display:none">وصف المنتج</h2>
         <p class="desc" id="pDesc"></p>
         <div class="colors"><span class="dot" id="pDot"></span><span id="pColor"></span></div>
         <div class="p-specs" id="pSpecs"></div>
@@ -397,13 +413,20 @@ a.card-img{display:block;text-decoration:none}
           <div class="price-row"><span class="price" id="pPrice"></span><span class="old" id="pOld"></span></div>
           <div class="qty-row"><span>الكمية:</span><div class="qty"><button id="qMinus" type="button" aria-label="تقليل">−</button><span id="qVal">1</span><button id="qPlus" type="button" aria-label="زيادة">+</button></div></div>
           <button class="order-now" id="pOrder" type="button">اطلب الآن</button>
-          <button class="add-btn" id="pAdd" type="button">أضف للسلة</button>
+          <button class="add-btn" id="pAdd" type="button">أضف للسلة وتابع التسوق</button>
           <a class="wa-order" id="pWa" href="#" target="_blank" rel="noopener">أو اطلبه على واتساب</a>
         </div>
         <p class="desc" id="pSoon" style="display:none;font-weight:800">قريبًا — الموديل ده لسه هيتوفر.</p>
-        <button class="add-btn" id="pSave" type="button">حفظ الموديل</button>
+        <div class="p-tools">
+          <button class="p-tool" id="pSave" type="button" aria-label="حفظ الموديل" title="حفظ الموديل"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
+          <button class="p-tool" id="pShare" type="button" aria-label="مشاركة الموديل" title="مشاركة الموديل"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg></button>
+        </div>
       </div>
     </div>
+    <section class="p-similar" id="pSimilar" style="display:none">
+      <h2 class="p-sim-title">منتجات تانية</h2>
+      <div class="p-sim-grid" id="pSimGrid"></div>
+    </section>
   </div>
   <div class="empty" id="pEmpty">بنحمّل الموديل…</div>
 </main>
@@ -503,6 +526,7 @@ function loadFromSheet(){
 var cart = {}; try{ cart = JSON.parse(localStorage.getItem("legend_cart")||"{}")||{}; }catch(e){ cart = {}; }
 var saved = {}; try{ saved = JSON.parse(localStorage.getItem("legend_saved")||"{}")||{}; }catch(e){ saved = {}; }
 function fmt(n){ return n.toLocaleString("ar-EG") + " ج.م"; }
+function badgeText(p){ if(p.old && p.price && p.old>p.price){ var pct = Math.round((p.old-p.price)/p.old*100); if(pct>0) return "خصم " + pct.toLocaleString("ar-EG") + "٪"; } return p.badge; }
 function byId(id){ for(var i=0;i<PRODUCTS.length;i++) if(PRODUCTS[i].id===id) return PRODUCTS[i]; return null; }
 function imgOf(p){ return p.img; }
 function galleryOf(p){ return p.gallery && p.gallery.length ? p.gallery : [imgOf(p)]; }
@@ -554,9 +578,14 @@ var pid = null, qty = 1, cur = null;
 try{ pid = new URLSearchParams(location.search).get("id"); }catch(e){}
 function renderSaveBtn(){
   var b = document.getElementById("pSave");
-  if(!cur){ b.style.display = "none"; return; }
+  var s = document.getElementById("pShare");
+  if(!cur){ b.style.display = "none"; if(s) s.style.display = "none"; return; }
   b.style.display = "";
-  b.textContent = saved[cur.id] ? "✓ محفوظ — دوس لإلغاء الحفظ" : "حفظ الموديل";
+  if(s) s.style.display = "";
+  var on = !!saved[cur.id];
+  b.classList.toggle("saved", on);
+  b.title = on ? "محفوظ — دوس لإلغاء الحفظ" : "حفظ الموديل";
+  b.setAttribute("aria-label", b.title);
 }
 function renderProduct(){
   var empty = document.getElementById("pEmpty"), wrap = document.getElementById("pWrap");
@@ -572,7 +601,7 @@ function renderProduct(){
   var main = document.getElementById("pImg");
   main.src = gal[0]; main.alt = galleryAlt(p, 0);
   var badge = document.getElementById("pBadge");
-  if(p.badge){ badge.textContent = p.badge; badge.style.display = ""; if(p.old) badge.classList.add("sale"); } else badge.style.display = "none";
+  if(p.badge){ badge.textContent = badgeText(p); badge.style.display = ""; if(p.old) badge.classList.add("sale"); } else badge.style.display = "none";
   var th = document.getElementById("pThumbs");
   th.innerHTML = gal.map(function(g, i){ return '<button type="button" data-th="'+i+'" class="'+(i===0?'on':'')+'" aria-label="صورة '+(i+1)+'"><img src="'+g+'" alt="'+galleryAlt(p, i)+'" loading="lazy"></button>'; }).join("");
   var tb = th.querySelectorAll("[data-th]");
@@ -584,6 +613,7 @@ function renderProduct(){
   document.getElementById("pCode").textContent = p.id + " • " + catName(p.cat);
   document.getElementById("pName").textContent = p.en;
   document.getElementById("pDesc").textContent = p.desc || "";
+  document.getElementById("pDescTitle").style.display = p.desc ? "" : "none";
   document.getElementById("pDot").style.background = p.colorHex || "#333";
   document.getElementById("pColor").textContent = p.color ? ("لون " + p.color) : "";
   var specs = "";
@@ -602,17 +632,44 @@ function renderProduct(){
     document.getElementById("pWa").href = "https://wa.me/" + WA + "?text=" + encodeURIComponent("أهلاً، عايز أطلب موديل " + p.id + " " + p.en + " — لون " + p.color + " بسعر " + p.price + " جنيه");
   }
   renderSaveBtn();
+  renderSimilar(p);
+}
+
+function renderSimilar(p){
+  var sec = document.getElementById("pSimilar"), grid = document.getElementById("pSimGrid");
+  var others = PRODUCTS.filter(function(x){ return !x.soon && x.id !== p.id; });
+  others.sort(function(a, b){ return (b.cat === p.cat) - (a.cat === p.cat); });
+  others = others.slice(0, 4);
+  if(!others.length){ sec.style.display = "none"; return; }
+  grid.innerHTML = others.map(function(x){
+    return '<a class="p-sim-card" href="product.html?id=' + x.id + '">'
+      + '<img src="' + imgOf(x) + '" alt="' + x.en + '" loading="lazy">'
+      + '<div class="p-sim-body"><span class="code">' + x.id + ' • ' + catName(x.cat) + '</span>'
+      + '<div class="p-sim-name"><span class="en">' + x.en + '</span></div>'
+      + '<div class="p-sim-price">' + fmt(x.price) + (x.old ? '<span class="old">' + fmt(x.old) + '</span>' : '') + '</div></div></a>';
+  }).join("");
+  sec.style.display = "";
 }
 
 document.getElementById("qPlus").addEventListener("click", function(){ qty = Math.min(99, qty + 1); document.getElementById("qVal").textContent = qty; });
 document.getElementById("qMinus").addEventListener("click", function(){ qty = Math.max(1, qty - 1); document.getElementById("qVal").textContent = qty; });
 document.getElementById("pOrder").addEventListener("click", function(){ if(!cur) return; addToCart(cur.id, qty, true); window.location.href = "checkout.html"; });
-document.getElementById("pAdd").addEventListener("click", function(){ if(!cur) return; addToCart(cur.id, qty); openDrawer(); });
+document.getElementById("pAdd").addEventListener("click", function(){ if(!cur) return; addToCart(cur.id, qty); setTimeout(function(){ window.location.href = "shop.html"; }, 900); });
 document.getElementById("pSave").addEventListener("click", function(){
   if(!cur) return;
   if(saved[cur.id]){ delete saved[cur.id]; toast("اتشال من المحفوظة: " + cur.en); }
   else { saved[cur.id] = true; toast("اتحفظ الموديل: " + cur.en + " ✓"); }
   updateSavedUI(); renderSaveBtn();
+});
+document.getElementById("pShare").addEventListener("click", function(){
+  if(!cur) return;
+  var url = window.location.href;
+  var text = "شوف موديل " + cur.id + " " + cur.en + " من Legend — " + catName(cur.cat) + " جلد طبيعي ١٠٠٪، لون " + cur.color + "، بسعر " + cur.price + " جنيه. " + (cur.desc || "");
+  if(navigator.share){
+    navigator.share({title:"Legend — " + cur.id + " " + cur.en, text:text, url:url}).catch(function(){});
+  } else {
+    window.open("https://wa.me/?text=" + encodeURIComponent(text + "\n" + url), "_blank", "noopener");
+  }
 });
 document.getElementById("cartBtn").addEventListener("click", openDrawer);
 document.getElementById("closeDrawer").addEventListener("click", closeDrawer);
