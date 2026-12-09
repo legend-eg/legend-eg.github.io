@@ -405,8 +405,7 @@ a.card-img{display:block;text-decoration:none}
       <div class="p-info">
         <span class="code" id="pCode"></span>
         <h1><span class="en" id="pName"></span></h1>
-        <h2 class="p-desc-title" id="pDescTitle" style="display:none">وصف المنتج</h2>
-        <p class="desc" id="pDesc"></p>
+        <p class="desc" id="pShort"></p>
         <div class="colors"><span class="dot" id="pDot"></span><span id="pColor"></span></div>
         <div class="p-specs" id="pSpecs"></div>
         <div id="buyArea">
@@ -421,6 +420,8 @@ a.card-img{display:block;text-decoration:none}
           <button class="p-tool" id="pSave" type="button" aria-label="حفظ الموديل" title="حفظ الموديل"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
           <button class="p-tool" id="pShare" type="button" aria-label="مشاركة الموديل" title="مشاركة الموديل"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg></button>
         </div>
+        <h2 class="p-desc-title" id="pDescTitle" style="display:none">وصف المنتج</h2>
+        <p class="desc" id="pDesc"></p>
       </div>
     </div>
     <section class="p-similar" id="pSimilar" style="display:none">
@@ -492,7 +493,7 @@ function loadFromSheet(){
     var rawCache = sessionStorage.getItem(PRODUCTS_CACHE_KEY);
     if(rawCache){ var cj = JSON.parse(rawCache); if(cj && cj.ts && (Date.now() - cj.ts) < 900000 && cj.items && cj.items.length){ PRODUCTS = cj.items; sheetLoaded = true; renderProduct(); updateCartUI(); updateSavedUI(); } }
   }catch(e){}
-  fetch("https://docs.google.com/spreadsheets/d/" + SHEET_ID + "/gviz/tq?tqx=out:json&sheet=products")
+  fetch("https://docs.google.com/spreadsheets/d/" + SHEET_ID + "/gviz/tq?tqx=out:json&sheet=products&_=" + Date.now(), {cache:"no-store"})
   .then(function(r){ return r.text(); })
   .then(function(t){
     var json = JSON.parse(t.substring(t.indexOf("{"), t.lastIndexOf("}") + 1));
@@ -515,7 +516,7 @@ function loadFromSheet(){
       if(status === "soon"){
         out.push({id:id, en:"Soon", ar:"", cat:cat || "wallet", price:0, old:null, badge:null, color:"", colorHex:"#2e3320", img:"img/soon.jpg", gallery:["img/soon.jpg"], galAlt:["قريبًا"], desc:cellText(c[9]).trim() || "قريبًا — موديل جديد في الطريق.", slots:"", size:"", filt:"", soon:true});
       } else {
-        out.push({id:id, en:cellText(c[1]).trim() || id, ar:"", cat:cat || "wallet", price:price, old:old, badge:cellText(c[5]).trim() || null, color:cellText(c[6]).trim(), colorHex:cellText(c[7]).trim() || "#333333", img:img, gallery: gal ? gal.split(",").map(function(s){return s.trim();}) : [img], galAlt:[], desc:cellText(c[9]).trim(), slots:cellText(c[10]).trim(), size:cellText(c[11]).trim(), filt:""});
+        out.push({id:id, en:cellText(c[1]).trim() || id, ar:"", cat:cat || "wallet", price:price, old:old, badge:cellText(c[5]).trim() || null, color:cellText(c[6]).trim(), colorHex:cellText(c[7]).trim() || "#333333", img:img, gallery: gal ? gal.split(",").map(function(s){return s.trim();}) : [img], galAlt:[], desc:cellText(c[9]).trim(), short:cellText(c[14]).trim(), slots:cellText(c[10]).trim(), size:cellText(c[11]).trim(), filt:""});
       }
     }
     if(out.length){ try{ sessionStorage.setItem(PRODUCTS_CACHE_KEY, JSON.stringify({ts: Date.now(), items: out})); }catch(e){} applySheetProducts(out); }
@@ -612,6 +613,7 @@ function renderProduct(){
   });
   document.getElementById("pCode").textContent = p.id + " • " + catName(p.cat);
   document.getElementById("pName").textContent = p.en;
+  document.getElementById("pShort").textContent = p.short || "";
   document.getElementById("pDesc").textContent = p.desc || "";
   document.getElementById("pDescTitle").style.display = p.desc ? "" : "none";
   document.getElementById("pDot").style.background = p.colorHex || "#333";

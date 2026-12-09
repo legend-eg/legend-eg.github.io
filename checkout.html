@@ -162,7 +162,7 @@ function renderItems(){
 }
 
 function loadProducts(){
-  fetch("https://docs.google.com/spreadsheets/d/" + SHEET_ID + "/gviz/tq?tqx=out:json&sheet=products")
+  fetch("https://docs.google.com/spreadsheets/d/" + SHEET_ID + "/gviz/tq?tqx=out:json&sheet=products&_=" + Date.now(), {cache:"no-store"})
   .then(function(r){ return r.text(); })
   .then(function(t){
     var json = JSON.parse(t.substring(t.indexOf("{"), t.lastIndexOf("}") + 1));

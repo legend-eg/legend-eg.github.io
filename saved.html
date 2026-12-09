@@ -396,7 +396,7 @@ function catName(c){ return CATNAME[c] || c; }
 var SHEET_ID = "1yNg9n0snW4FYZBNtPRzGmB2o9SWc-RO0Jg2fEF4HlDk";
 function cellText(c){ return (c && (c.f != null ? c.f : c.v) != null) ? String((c.f != null ? c.f : c.v)) : ""; }
 function loadFromSheet(){
-  fetch("https://docs.google.com/spreadsheets/d/" + SHEET_ID + "/gviz/tq?tqx=out:json&sheet=products")
+  fetch("https://docs.google.com/spreadsheets/d/" + SHEET_ID + "/gviz/tq?tqx=out:json&sheet=products&_=" + Date.now(), {cache:"no-store"})
   .then(function(r){ return r.text(); })
   .then(function(t){
     var json = JSON.parse(t.substring(t.indexOf("{"), t.lastIndexOf("}") + 1));
