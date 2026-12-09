@@ -127,6 +127,8 @@ nav.main a:hover{background:var(--surface2)}
 .policies{max-width:1200px;margin:34px auto 0;padding:0 16px}
 .policies .section-head h2{font-size:26px}
 .policy-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.brand-photos{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.brand-photos img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:16px;display:block}
 .policy{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px}
 .policy h3{margin:0 0 6px;font-size:19px;font-weight:900;display:flex;align-items:center;gap:9px}
 .policy h3 svg{color:var(--gold2);flex:none}
@@ -136,7 +138,7 @@ nav.main a:hover{background:var(--surface2)}
 .policy ul li svg{color:var(--gold2);flex:none;margin-top:3px}
 .policy ul li b{font-weight:800}
 .policy .policy-cta{margin-top:16px}
-@media (max-width:680px){.policy-grid{grid-template-columns:1fr}}
+@media (max-width:680px){.policy-grid{grid-template-columns:1fr}.brand-photos{gap:10px}}
 
 /* features / custom */
 .features{max-width:1200px;margin:34px auto 0;padding:0 16px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
@@ -335,6 +337,10 @@ footer{margin-top:36px}
       <h2>بنصنّع لبراندك كمان</h2>
       <p>Legend مش بس متجر — إحنا مصنع بينفّذ طلبات تصنيع خاصة للبراندات والمحلات، من العينة لحد التسليم.</p>
     </div>
+  </div>
+  <div class="brand-photos">
+    <img src="img/made-in-egypt.jpg" alt="ختم صنع في مصر محفور على الجلد الطبيعي داخل محفظة Legend" loading="lazy">
+    <img src="img/legend-emboss.jpg" alt="شعار Legend محفور على الجلد الطبيعي" loading="lazy">
   </div>
   <div class="policy-grid" style="grid-template-columns:1fr">
     <div class="policy">
