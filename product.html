@@ -399,7 +399,7 @@ a.card-img{display:block;text-decoration:none}
   <div id="pWrap" style="display:none">
     <div class="p-grid">
       <div>
-        <div class="p-main"><img id="pImg" src="" alt=""><span class="badge" id="pBadge" style="display:none"></span></div>
+        <div class="p-main" id="pMain"><img id="pImg" src="" alt=""><span class="badge" id="pBadge" style="display:none"></span></div>
         <div class="p-thumbs" id="pThumbs"></div>
       </div>
       <div class="p-info">
@@ -601,6 +601,8 @@ function renderProduct(){
   document.title = p.en + " — " + catName(p.cat) + " جلد طبيعي | Legend Shop";
   var gal = galleryOf(p);
   var main = document.getElementById("pImg");
+  var pMain = document.getElementById("pMain");
+  main.onload = function(){ if(main.naturalWidth){ var r = main.naturalWidth / main.naturalHeight; if(r < 0.75) r = 0.75; if(r > 1.9) r = 1.9; pMain.style.aspectRatio = r + " / 1"; } };
   main.src = gal[0]; main.alt = galleryAlt(p, 0);
   var badge = document.getElementById("pBadge");
   if(p.badge){ badge.textContent = badgeText(p); badge.style.display = ""; if(p.old) badge.classList.add("sale"); } else badge.style.display = "none";
