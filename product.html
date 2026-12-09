@@ -339,7 +339,9 @@ a.card-img{display:block;text-decoration:none}
 .copyright{font-size:13px;padding-top:10px;padding-bottom:12px}
 </style>
 <style>
-.p-back{display:inline-block;margin:16px 0 4px;font-weight:800;color:var(--gold2);text-decoration:none}
+.p-back{display:inline-flex;align-items:center;gap:8px;margin:16px 0 4px;font-weight:800;color:var(--text);text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:9px 16px;min-height:44px}
+  .p-back:hover{background:var(--surface2)}
+  .p-back svg{flex:none}
 .p-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:10px}
 @media(max-width:760px){.p-grid{grid-template-columns:1fr}}
 .p-main{position:relative;background:#efe9d8;border-radius:var(--radius);overflow:hidden;aspect-ratio:4/3}
@@ -378,7 +380,7 @@ a.card-img{display:block;text-decoration:none}
   </div>
 </header>
 <main class="wrap">
-  <a class="p-back" href="shop.html">رجوع للمتجر</a>
+  <a class="p-back" href="shop.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>رجوع للمتجر</a>
   <div id="pWrap" style="display:none">
     <div class="p-grid">
       <div>
