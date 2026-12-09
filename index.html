@@ -496,7 +496,7 @@ var cart = {}; try{ cart = JSON.parse(localStorage.getItem("legend_cart")||"{}")
 var saved = {}; try{ saved = JSON.parse(localStorage.getItem("legend_saved")||"{}")||{}; }catch(e){ saved = {}; }
 function fmt(n){ return n.toLocaleString("ar-EG") + " ج.م"; }
 function byId(id){ for(var i=0;i<PRODUCTS.length;i++) if(PRODUCTS[i].id===id) return PRODUCTS[i]; return null; }
-var IMG_V = "6";
+var IMG_V = "7";
 function imgOf(p){ return p.img ? p.img + "?v=" + IMG_V : p.img; }
 function cartList(){ var out=[]; for(var k in cart) out.push(cart[k]); return out; }
 function cartQty(){ return cartList().reduce(function(s,i){return s+i.qty},0); }
