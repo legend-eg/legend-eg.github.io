@@ -613,9 +613,9 @@ function renderProduct(){
   });
   document.getElementById("pCode").textContent = p.id + " • " + catName(p.cat);
   document.getElementById("pName").textContent = p.en;
-  document.getElementById("pShort").textContent = p.short || "";
-  document.getElementById("pDesc").textContent = p.desc || "";
-  document.getElementById("pDescTitle").style.display = p.desc ? "" : "none";
+  document.getElementById("pShort").textContent = p.short || p.desc || "";
+  document.getElementById("pDesc").textContent = (p.short && p.desc) ? p.desc : "";
+  document.getElementById("pDescTitle").style.display = (p.short && p.desc) ? "" : "none";
   document.getElementById("pDot").style.background = p.colorHex || "#333";
   document.getElementById("pColor").textContent = p.color ? ("لون " + p.color) : "";
   var specs = "";
