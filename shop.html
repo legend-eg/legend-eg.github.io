@@ -721,7 +721,7 @@ function prodUrl(id){ return new URL("product.html?id=" + encodeURIComponent(id)
 function shareProduct(id){
   var p = byId(id); if(!p) return;
   var url = new URL("product.html?id=" + encodeURIComponent(id), window.location.href).href;
-  var text = "شوف موديل " + p.id + " " + p.en + " من Legend — " + catName(p.cat) + " جلد طبيعي ١٠٠٪، لون " + p.color + "، بسعر " + p.price + " جنيه. " + p.desc;
+  var text = "شوف موديل " + p.id + " " + p.en + " من Legend — " + catName(p.cat) + " جلد طبيعي ١٠٠٪، لون " + p.color + "، بسعر " + p.price + " جنيه. " + (p.short || "");
   if(navigator.share){
     navigator.share({title:"Legend — " + p.id + " " + p.en, text:text, url:url}).catch(function(){});
   } else {

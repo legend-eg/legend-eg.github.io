@@ -698,7 +698,7 @@ document.getElementById("pSave").addEventListener("click", function(){
 document.getElementById("pShare").addEventListener("click", function(){
   if(!cur) return;
   var url = window.location.href;
-  var text = "شوف موديل " + cur.id + " " + cur.en + " من Legend — " + catName(cur.cat) + " جلد طبيعي ١٠٠٪، لون " + cur.color + "، بسعر " + cur.price + " جنيه. " + (cur.desc || "");
+  var text = "شوف موديل " + cur.id + " " + cur.en + " من Legend — " + catName(cur.cat) + " جلد طبيعي ١٠٠٪، لون " + cur.color + "، بسعر " + cur.price + " جنيه. " + (cur.short || "");
   if(navigator.share){
     navigator.share({title:"Legend — " + cur.id + " " + cur.en, text:text, url:url}).catch(function(){});
   } else {
