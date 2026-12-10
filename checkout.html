@@ -142,8 +142,32 @@ var cart = {}; try{ cart = JSON.parse(localStorage.getItem("legend_cart")||"{}")
 function fmt(n){ return Number(n).toLocaleString("ar-EG") + " ج.م"; }
 function cellText(c){ return (c && (c.f != null ? c.f : c.v) != null) ? String((c.f != null ? c.f : c.v)) : ""; }
 function saveCart(){ try{ localStorage.setItem("legend_cart", JSON.stringify(cart)); }catch(e){} }
-function cartList(){ var out=[]; for(var k in cart) out.push(cart[k]); return out; }
-function cartTotal(){ return cartList().reduce(function(s,i){ var p = PRODUCTS[i.id]; return s + (p ? p.price*i.qty : 0); }, 0); }
+function cartList(){ var out=[]; for(var k in cart){ cart[k]._key = k; out.push(cart[k]); } return out; }
+function parseVariants(t){
+  var json = JSON.parse(t.substring(t.indexOf("{"), t.lastIndexOf("}") + 1));
+  var rows = (json.table && json.table.rows) || [];
+  var map = {};
+  for(var i=0;i<rows.length;i++){
+    var c = rows[i].c || [];
+    var mid = cellText(c[0]).trim();
+    if(!mid || mid === "model_id") continue;
+    var st = cellText(c[5]).trim().toLowerCase();
+    if(st === "hidden") continue;
+    var vimg = cellText(c[6]).trim();
+    if(!vimg) continue;
+    var vgal = cellText(c[7]).trim();
+    (map[mid] = map[mid] || []).push({ color: cellText(c[1]).trim(), hex: cellText(c[2]).trim() || "#333333", price: parseFloat(cellText(c[3])) || 0, old: parseFloat(cellText(c[4])) || null, oos: (st === "oos"), img: vimg, gallery: vgal ? vgal.split(",").map(function(x){return x.trim();}) : [vimg] });
+  }
+  return map;
+}
+function varOf(p, color){
+  var vs = p.variants;
+  if(!vs || !vs.length) return { color:p.color, price:p.price, img:p.img };
+  for(var i=0;i<vs.length;i++) if(vs[i].color === color) return vs[i];
+  for(var j=0;j<vs.length;j++) if(!vs[j].oos) return vs[j];
+  return vs[0];
+}
+function cartTotal(){ return cartList().reduce(function(s,i){ var p = PRODUCTS[i.id]; return s + (p ? varOf(p, i.color).price*i.qty : 0); }, 0); }
 
 function renderItems(){
   var box = document.getElementById("itemsBox");
@@ -156,18 +180,18 @@ function renderItems(){
     return;
   }
   box.innerHTML = items.map(function(i){
-    var p = PRODUCTS[i.id];
-    return '<div class="item"><img src="' + p.img + '" alt="' + p.en + '">'
-      + '<div class="info"><div class="nm">' + p.en + ' — ' + p.id + '</div><div class="dt">لون ' + p.color + ' • ' + fmt(p.price) + '</div>'
-      + '<button class="del" data-del="' + i.id + '">حذف</button></div>'
-      + '<div class="qty"><button data-dec="' + i.id + '" aria-label="تقليل">−</button><span>' + i.qty + '</span><button data-inc="' + i.id + '" aria-label="زيادة">+</button></div>'
-      + '<div class="line-total">' + fmt(p.price*i.qty) + '</div></div>';
+    var p = PRODUCTS[i.id], v = varOf(p, i.color), key = i._key;
+    return '<div class="item"><img src="' + v.img + '" alt="' + p.en + '">'
+      + '<div class="info"><div class="nm">' + p.en + ' — ' + p.id + '</div><div class="dt">لون ' + v.color + ' • ' + fmt(v.price) + '</div>'
+      + '<button class="del" data-del="' + key + '">حذف</button></div>'
+      + '<div class="qty"><button data-dec="' + key + '" aria-label="تقليل">−</button><span>' + i.qty + '</span><button data-inc="' + key + '" aria-label="زيادة">+</button></div>'
+      + '<div class="line-total">' + fmt(v.price*i.qty) + '</div></div>';
   }).join("");
   document.getElementById("totalRow").style.display = "flex";
   document.getElementById("totalVal").textContent = fmt(cartTotal());
   document.getElementById("orderForm").style.display = "block";
   document.getElementById("promoRow").style.display = "flex";
-  var lines = items.map(function(i, idx){ var p = PRODUCTS[i.id]; return (idx+1) + ". " + p.id + " " + p.en + " — لون " + p.color + " × " + i.qty + " = " + (p.price*i.qty) + " جنيه"; });
+  var lines = items.map(function(i, idx){ var p = PRODUCTS[i.id], v = varOf(p, i.color); return (idx+1) + ". " + p.id + " " + p.en + " — لون " + v.color + " × " + i.qty + " = " + (v.price*i.qty) + " جنيه"; });
   lines.push("", "الإجمالي: " + cartTotal() + " جنيه (من غير الشحن)");
   document.getElementById("waOrder").href = "https://wa.me/" + WA + "?text=" + encodeURIComponent("أهلاً Legend، عايز أطلب:\n" + lines.join("\n"));
   box.querySelectorAll("[data-inc]").forEach(function(b){ b.addEventListener("click", function(){ cart[this.getAttribute("data-inc")].qty++; saveCart(); renderItems(); }); });
@@ -230,7 +254,25 @@ function loadProducts(){
       if(cellText(c[12]).trim().toLowerCase() === "hidden") continue;
       PRODUCTS[id] = { id: id, en: cellText(c[1]).trim(), price: parseFloat(cellText(c[3])) || 0, color: cellText(c[6]).trim(), img: cellText(c[8]).trim() || "img/soon.jpg" };
     }
-    renderItems();
+    fetch("https://docs.google.com/spreadsheets/d/" + SHEET_ID + "/gviz/tq?tqx=out:json&sheet=variants&_=" + Date.now(), {cache:"no-store"})
+    .then(function(r2){ return r2.text(); })
+    .then(function(t2){
+      try{
+        var map = parseVariants(t2);
+        for(var pid2 in PRODUCTS){
+          var vs = map[pid2];
+          if(vs && vs.length){
+            PRODUCTS[pid2].variants = vs;
+            var d = null;
+            for(var j=0;j<vs.length;j++) if(!vs[j].oos){ d = vs[j]; break; }
+            if(!d) d = vs[0];
+            PRODUCTS[pid2].color = d.color; PRODUCTS[pid2].price = d.price; PRODUCTS[pid2].img = d.img;
+          }
+        }
+      }catch(e){}
+      renderItems();
+    })
+    .catch(function(){ renderItems(); });
   })
   .catch(function(){ document.getElementById("itemsBox").innerHTML = '<div class="empty">حصلت مشكلة في تحميل طلبك — جرب تفتح الصفحة تاني.</div>'; });
 }
@@ -253,7 +295,7 @@ document.getElementById("orderForm").addEventListener("submit", function(ev){
   if(!gov) return fail("اختار المحافظة.");
   if(addr.length < 8) return fail("اكتب العنوان بالتفصيل.");
   if(APPLIED_PROMO && PROMO_GOVS.length && PROMO_GOVS.indexOf(gov) < 0) return fail("بروموكود الشحن المجاني ساري داخل " + PROMO_GOVS.join(" و") + " بس.");
-  var lines = items.map(function(i, idx){ var p = PRODUCTS[i.id]; return (idx+1) + ". " + p.id + " " + p.en + " — " + p.color + " × " + i.qty + " = " + (p.price*i.qty) + " جنيه"; });
+  var lines = items.map(function(i, idx){ var p = PRODUCTS[i.id], v = varOf(p, i.color); return (idx+1) + ". " + p.id + " " + p.en + " — " + v.color + " × " + i.qty + " = " + (v.price*i.qty) + " جنيه"; });
   var dNow = new Date();
   var ymd = String(dNow.getFullYear()).slice(2) + String(dNow.getMonth()+1).padStart(2, "0") + String(dNow.getDate()).padStart(2, "0");
   var orderNo = "LG-" + ymd + "-" + Math.floor(1000 + Math.random()*9000);

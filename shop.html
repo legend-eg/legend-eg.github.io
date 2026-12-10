@@ -129,6 +129,10 @@ nav.main a:hover{background:var(--surface2)}
 .tool-btn:active{transform:scale(.93)}
 .tool-btn.saved{color:var(--red);border-color:var(--red)}
 .tool-btn.saved svg{fill:currentColor}
+.color-picker{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.color-opt{display:flex;align-items:center;gap:7px;border:1.5px solid var(--line);background:var(--surface);color:var(--text);border-radius:999px;padding:7px 13px;font-weight:800;font-size:13px;cursor:pointer;min-height:40px}
+.color-opt.sel{border-color:var(--gold2);box-shadow:0 0 0 2px var(--gold)}
+.color-opt.oos{opacity:.55}
 .fixed-color{display:inline-flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-weight:800;font-size:14px}
 .one-color-note{font-size:12px;color:var(--muted);margin:6px 0 0}
 .modal-tools{display:flex;gap:10px}
@@ -484,7 +488,8 @@ a.card-img{display:block;text-decoration:none}
       <div class="price-row"><span class="price" id="mPrice"></span><span class="old" id="mOld"></span></div>
       <p id="mDesc" style="margin:0;color:var(--muted);font-size:14px"></p>
       <div>
-        <div class="opt-label">لون الموديل</div>
+        <div class="opt-label">اللون</div>
+        <div class="color-picker" id="mColors" style="display:none"></div>
         <div style="margin-top:8px"><span class="fixed-color" id="mColor"></span></div>
         
       </div>
@@ -556,8 +561,9 @@ function catName(c){ return CATNAME[c] || c; }
 var SHEET_ID = "1yNg9n0snW4FYZBNtPRzGmB2o9SWc-RO0Jg2fEF4HlDk";
 var sheetLoaded = false; /* counts stay blank until live Sheet data arrives, so they never flicker from fallback values */
 function cellText(c){ return (c && (c.f != null ? c.f : c.v) != null) ? String((c.f != null ? c.f : c.v)) : ""; }
-var PRODUCTS_CACHE_KEY = "legend_products_v2";
-function applySheetProducts(out){ PRODUCTS = out; sheetLoaded = true; render(); updateCartUI(); updateSavedUI(); }
+var PRODUCTS_CACHE_KEY = "legend_products_v3";
+function finishLoad(out){ try{ sessionStorage.setItem(PRODUCTS_CACHE_KEY, JSON.stringify({ts: Date.now(), items: out})); }catch(e){} applySheetProducts(out); }
+function applySheetProducts(out){ PRODUCTS = out; sheetLoaded = true; normalizeCart(); render(); updateCartUI(); updateSavedUI(); }
 function loadFromSheet(){
   try{
     var rawCache = sessionStorage.getItem(PRODUCTS_CACHE_KEY);
@@ -589,7 +595,12 @@ function loadFromSheet(){
         out.push({id:id, en:cellText(c[1]).trim() || id, ar:"", cat:cat || "wallet", price:price, old:old, badge:cellText(c[5]).trim() || null, color:cellText(c[6]).trim(), colorHex:cellText(c[7]).trim() || "#333333", img:img, gallery: gal ? gal.split(",").map(function(s){return s.trim();}) : [img], galAlt:[], desc:cellText(c[9]).trim(), short:cellText(c[14]).trim(), slots:cellText(c[10]).trim(), size:cellText(c[11]).trim(), tags:cellText(c[15]).trim(), filt:"", oos:(status === "oos")});
       }
     }
-    if(out.length){ try{ sessionStorage.setItem(PRODUCTS_CACHE_KEY, JSON.stringify({ts: Date.now(), items: out})); }catch(e){} applySheetProducts(out); }
+    if(out.length){
+      fetch("https://docs.google.com/spreadsheets/d/" + SHEET_ID + "/gviz/tq?tqx=out:json&sheet=variants&_=" + Date.now(), {cache:"no-store"})
+      .then(function(r2){ return r2.text(); })
+      .then(function(t2){ try{ attachVariants(out, parseVariants(t2)); }catch(e){} finishLoad(out); })
+      .catch(function(){ finishLoad(out); });
+    }
   })
   .catch(function(){});
 }
@@ -597,12 +608,52 @@ var cart = {}; try{ cart = JSON.parse(localStorage.getItem("legend_cart")||"{}")
 var saved = {}; try{ saved = JSON.parse(localStorage.getItem("legend_saved")||"{}")||{}; }catch(e){ saved = {}; } // الموديلات المحفوظة في الجلسة دي: id -> true
 loadFromSheet();
 var activeFilter = "all", searchTerm = "", sortBy = "featured";
-var modalId = null, modalQty = 1, modalGal = 0;
+var modalId = null, modalQty = 1, modalGal = 0, modalVar = 0, modalGalList = [];
 var lbList = [], lbIdx = 0, lbAlts = [];
 
 function fmt(n){ return n.toLocaleString("ar-EG") + " ج.م"; }
 function normAr(x){ return (""+x).toLowerCase().replace(/ة/g,"ه").replace(/[إأآ]/g,"ا").replace(/ى/g,"ي").replace(/ؤ/g,"و").replace(/ئ/g,"ي"); }
 function byId(id){ for(var i=0;i<PRODUCTS.length;i++) if(PRODUCTS[i].id===id) return PRODUCTS[i]; return null; }
+function parseVariants(t){
+  var json = JSON.parse(t.substring(t.indexOf("{"), t.lastIndexOf("}") + 1));
+  var rows = (json.table && json.table.rows) || [];
+  var map = {};
+  for(var i=0;i<rows.length;i++){
+    var c = rows[i].c || [];
+    var mid = cellText(c[0]).trim();
+    if(!mid || mid === "model_id") continue;
+    var st = cellText(c[5]).trim().toLowerCase();
+    if(st === "hidden") continue;
+    var vimg = cellText(c[6]).trim();
+    if(!vimg) continue;
+    var vgal = cellText(c[7]).trim();
+    (map[mid] = map[mid] || []).push({ color: cellText(c[1]).trim(), hex: cellText(c[2]).trim() || "#333333", price: parseFloat(cellText(c[3])) || 0, old: parseFloat(cellText(c[4])) || null, oos: (st === "oos"), img: vimg, gallery: vgal ? vgal.split(",").map(function(x){return x.trim();}) : [vimg] });
+  }
+  return map;
+}
+function attachVariants(list, map){
+  for(var i=0;i<list.length;i++){
+    var p = list[i], vs = map[p.id];
+    if(!vs || !vs.length) continue;
+    p.variants = vs;
+    var d = null;
+    for(var j=0;j<vs.length;j++) if(!vs[j].oos){ d = vs[j]; break; }
+    if(!d) d = vs[0];
+    p.defColor = d.color;
+    p.color = d.color; p.colorHex = d.hex; p.price = d.price; p.old = d.old; p.img = d.img; p.gallery = d.gallery;
+    p.oos = vs.every(function(v){ return v.oos; });
+  }
+}
+function varsOf(p){ return (p && p.variants && p.variants.length) ? p.variants : null; }
+function varOf(p, color){
+  var vs = varsOf(p);
+  if(!vs) return { color:p.color, hex:p.colorHex, price:p.price, old:p.old, img:p.img, gallery:p.gallery, oos:!!p.oos };
+  for(var i=0;i<vs.length;i++) if(vs[i].color === color) return vs[i];
+  for(var j=0;j<vs.length;j++) if(!vs[j].oos) return vs[j];
+  return vs[0];
+}
+function imgOfV(v){ return v.img ? v.img + "?v=" + IMG_V : v.img; }
+function galleryOfV(v){ var g = v.gallery && v.gallery.length ? v.gallery : [v.img]; return g.map(function(u){ return u ? u + "?v=" + IMG_V : u; }); }
 var IMG_V = "13";
 function imgOf(p){ return p.img ? p.img + "?v=" + IMG_V : p.img; }
 function galleryOf(p){ var g = p.gallery && p.gallery.length ? p.gallery : [p.img]; return g.map(function(u){ return u ? u + "?v=" + IMG_V : u; }); }
@@ -634,10 +685,17 @@ function cardHTML(p){
       + '<div class="card-body"><span class="code">'+catName(p.cat)+'</span>'
       + '<h3><a href="product.html?id='+p.id+'"><span class="en">'+p.en+'</span></a></h3>'
       + '<p class="desc">'+(p.short || p.desc)+'</p>'
-      + '<div class="colors"><span class="dot" style="background:'+p.colorHex+'"></span><span>لون '+p.color+'</span></div>'
+      + '<div class="colors">' + colorDotsHTML(p) + '</div>'
       + '<div class="price-row"><span class="price">'+fmt(p.price)+'</span>'+(p.old?'<span class="old">'+fmt(p.old)+'</span>':'')+'</div>'
       + buyHtml
       + '</div></article>';
+}
+function colorDotsHTML(p){
+  var vs = varsOf(p);
+  if(vs && vs.length > 1){
+    return vs.map(function(v){ return '<span class="dot" style="background:'+v.hex+'"></span>'; }).join("") + '<span>متاح بـ' + vs.length.toLocaleString("ar-EG") + ' ألوان</span>';
+  }
+  return '<span class="dot" style="background:'+p.colorHex+'"></span><span>لون '+p.color+'</span>';
 }
 function badgeHas(p, words){ if(!p.badge) return false; var b = (""+p.badge).toLowerCase(); for(var i=0;i<words.length;i++) if(b.indexOf(words[i])!==-1) return true; return false; }
 function badgeText(p){ if(p.old && p.price && p.old>p.price){ var pct = Math.round((p.old-p.price)/p.old*100); if(pct>0) return "خصم " + pct.toLocaleString("ar-EG") + "٪"; } return p.badge; }
@@ -728,12 +786,26 @@ function shareProduct(id){
   }
 }
 
-function cartList(){ var out=[]; for(var k in cart) out.push(cart[k]); return out; }
+function cartList(){ var out=[]; for(var k in cart){ cart[k]._key = k; out.push(cart[k]); } return out; }
+function normalizeCart(){
+  var nc = {};
+  for(var k in cart){
+    var e = cart[k]; if(!e || !e.id) continue;
+    var p = byId(e.id);
+    if(p && varsOf(p) && !e.color) e.color = p.color;
+    var nk = (p && varsOf(p)) ? e.id + "|" + (e.color || p.color) : e.id;
+    if(nc[nk]) nc[nk].qty += e.qty; else nc[nk] = e;
+  }
+  cart = nc;
+}
 function cartQty(){ return cartList().reduce(function(s,i){return s+i.qty},0); }
-function cartTotal(){ return cartList().reduce(function(s,i){ var p = byId(i.id); return s + (p ? p.price*i.qty : 0); },0); }
+function cartTotal(){ return cartList().reduce(function(s,i){ var p = byId(i.id); return s + (p ? varOf(p, i.color).price*i.qty : 0); },0); }
 
-function addToCart(id, qty){
-  if(cart[id]) cart[id].qty += qty; else cart[id] = {id:id, qty:qty};
+function addToCart(id, qty, color){
+  var p0 = byId(id);
+  if(p0 && varsOf(p0) && !color) color = p0.color;
+  var key = (p0 && varsOf(p0)) ? id + "|" + color : id;
+  if(cart[key]) cart[key].qty += qty; else cart[key] = {id:id, color: color || (p0 ? p0.color : ""), qty:qty};
   updateCartUI();
   var t = document.getElementById("toast");
   t.textContent = "اتضاف للسلة: " + byId(id).en + " ✓";
@@ -753,9 +825,9 @@ function updateCartUI(){ try{ localStorage.setItem("legend_cart", JSON.stringify
     box.innerHTML = '<div class="cart-empty">سلتك فاضية لسه.<br>شوف الموديلات واختار اللي يعجبك.</div>';
   } else {
     box.innerHTML = items.map(function(i){
-      var p = byId(i.id), key = i.id;
-      return '<div class="cart-item"><img src="'+imgOf(p)+'" alt="'+p.en+'">'
-        + '<div><h4><span class="en">'+p.en+'</span> — '+p.id+'</h4><div class="meta">اللون: '+p.color+' • '+fmt(p.price)+'</div>'
+      var p = byId(i.id), key = i._key, v = varOf(p, i.color);
+      return '<div class="cart-item"><img src="'+imgOfV(v)+'" alt="'+p.en+'">'
+        + '<div><h4><span class="en">'+p.en+'</span> — '+p.id+'</h4><div class="meta">اللون: '+v.color+' • '+fmt(v.price)+'</div>'
         + '<div class="qty"><button data-dec="'+key+'" aria-label="تقليل">−</button><span>'+i.qty+'</span><button data-inc="'+key+'" aria-label="زيادة">+</button></div></div>'
         + '<button class="remove" data-rem="'+key+'">حذف</button></div>';
     }).join("");
@@ -770,8 +842,8 @@ function updateCartUI(){ try{ localStorage.setItem("legend_cart", JSON.stringify
   if(items.length){
     var lines = ["أهلاً Legend، عايز أطلب من الشوب:", ""];
     items.forEach(function(i, idx){
-      var p = byId(i.id);
-      lines.push((idx+1) + ". " + p.id + " " + p.en + " — لون " + p.color + " × " + i.qty + " = " + (p.price*i.qty) + " جنيه");
+      var p = byId(i.id), v = varOf(p, i.color);
+      lines.push((idx+1) + ". " + p.id + " " + p.en + " — لون " + v.color + " × " + i.qty + " = " + (v.price*i.qty) + " جنيه");
     });
     lines.push("", "الإجمالي: " + cartTotal() + " جنيه (من غير الشحن)", "الاسم: ", "المحافظة والعنوان: ");
     co.href = "https://wa.me/"+WA+"?text=" + encodeURIComponent(lines.join("\n"));
@@ -786,36 +858,52 @@ function closeDrawer(){ document.getElementById("drawer").classList.remove("open
 
 function openModal(id){
   var p = byId(id); if(!p) return;
-  modalId = id; modalQty = 1;
-  renderGallery(p, 0);
+  modalId = id; modalQty = 1; modalVar = 0;
+  var vs = varsOf(p);
+  if(vs) for(var i=0;i<vs.length;i++) if(vs[i].color === p.color){ modalVar = i; break; }
   document.getElementById("mCode").textContent = catName(p.cat) + " • جلد طبيعي ١٠٠٪";
   document.getElementById("mName").innerHTML = '<span class="en">'+p.en+'</span>';
-  document.getElementById("mPrice").textContent = fmt(p.price);
-  document.getElementById("mOld").textContent = p.old ? fmt(p.old) : "";
   document.getElementById("mDesc").textContent = p.short || p.desc;
   document.getElementById("mQty").textContent = modalQty;
-  document.getElementById("mColor").innerHTML = '<span class="dot" style="background:'+p.colorHex+'"></span>' + p.color;
-  document.getElementById("mSpecs").innerHTML = "<span>اللون: "+p.color+" (لون الموديل الوحيد)</span><span>التقسيمة: "+p.slots+"</span><span>المقاس: "+p.size+"</span><span>الخامة: جلد طبيعي ١٠٠٪ — تغليف هدايا من المصنع</span>";
   renderModalSave();
-  var oos = !!p.oos;
+  document.getElementById("mB2b").style.display = "";
+  document.getElementById("mB2b").href = "brand.html?model=" + p.id + "&name=" + encodeURIComponent(p.en);
+  renderModalVariant(p);
+  document.getElementById("modal").classList.add("show");
+  document.body.style.overflow = "hidden";
+}
+function curModalVar(p){ var vs = varsOf(p); return vs ? (vs[modalVar] || vs[0]) : varOf(p); }
+function renderModalVariant(p){
+  var vs = varsOf(p), v = curModalVar(p);
+  var box = document.getElementById("mColors");
+  if(vs && vs.length > 1){
+    box.style.display = "flex";
+    box.innerHTML = vs.map(function(x, i){ return '<button type="button" class="color-opt' + (i===modalVar ? " sel" : "") + (x.oos ? " oos" : "") + '" data-mvar="' + i + '"><span class="dot" style="background:' + x.hex + '"></span>' + x.color + (x.oos ? " (نفذت)" : "") + '</button>'; }).join("");
+    var btns = box.querySelectorAll("[data-mvar]");
+    for(var i=0;i<btns.length;i++) btns[i].addEventListener("click", function(){ modalVar = parseInt(this.getAttribute("data-mvar"), 10); renderModalVariant(p); });
+  } else box.style.display = "none";
+  renderGallery(p, 0, v.gallery);
+  document.getElementById("mPrice").textContent = fmt(v.price);
+  document.getElementById("mOld").textContent = v.old ? fmt(v.old) : "";
+  document.getElementById("mColor").innerHTML = '<span class="dot" style="background:' + v.hex + '"></span>' + v.color;
+  document.getElementById("mColor").parentElement.style.display = (vs && vs.length > 1) ? "none" : "";
+  document.getElementById("mSpecs").innerHTML = "<span>اللون: " + v.color + "</span>" + (p.slots ? "<span>التقسيمة: " + p.slots + "</span>" : "") + (p.size ? "<span>المقاس: " + p.size + "</span>" : "") + "<span>الخامة: جلد طبيعي ١٠٠٪ — تغليف هدايا من المصنع</span>";
+  var oos = !!v.oos;
   document.getElementById("mOrderNow").style.display = oos ? "none" : "";
   document.getElementById("mAdd").style.display = oos ? "none" : "";
   document.getElementById("mWa").style.display = oos ? "none" : "";
   document.getElementById("mQtyRow").style.display = oos ? "none" : "";
   document.getElementById("mOos").style.display = oos ? "" : "none";
-  document.getElementById("mB2b").style.display = "";
-  document.getElementById("mB2b").href = "brand.html?model=" + p.id + "&name=" + encodeURIComponent(p.en);
   syncWaLink();
-  document.getElementById("modal").classList.add("show");
-  document.body.style.overflow = "hidden";
 }
 function renderModalSave(){
   var on = !!(modalId && saved[modalId]);
   document.getElementById("mSave").classList.toggle("saved", on);
   document.getElementById("mSaveLabel").textContent = on ? "محفوظ ✓" : "حفظ الموديل";
 }
-function renderGallery(p, active){
-  var gal = galleryOf(p);
+function renderGallery(p, active, galRaw){
+  var gal = galRaw ? galRaw.map(function(u){ return u ? u + "?v=" + IMG_V : u; }) : galleryOf(p);
+  modalGalList = gal;
   modalGal = active;
   var img = document.getElementById("mImg");
   img.src = gal[active];
@@ -833,7 +921,8 @@ function renderGallery(p, active){
 function closeModal(){ document.getElementById("modal").classList.remove("show"); document.body.style.overflow = ""; }
 function syncWaLink(){
   var p = byId(modalId); if(!p) return;
-  var msg = "أهلاً، عايز أطلب موديل " + p.id + " " + p.en + " — لون " + p.color + " × " + modalQty + " = " + (p.price*modalQty) + " جنيه" + "\n" + prodUrl(p.id);
+  var v = curModalVar(p);
+  var msg = "أهلاً، عايز أطلب موديل " + p.id + " " + p.en + " — لون " + v.color + " × " + modalQty + " = " + (v.price*modalQty) + " جنيه" + "\n" + prodUrl(p.id);
   document.getElementById("mWa").href = "https://wa.me/"+WA+"?text=" + encodeURIComponent(msg);
 }
 
@@ -886,8 +975,8 @@ document.getElementById("overlay").addEventListener("click", closeDrawer);
 document.getElementById("modalClose").addEventListener("click", closeModal);
 document.getElementById("mPlus").addEventListener("click", function(){ modalQty++; document.getElementById("mQty").textContent = modalQty; syncWaLink(); });
 document.getElementById("mMinus").addEventListener("click", function(){ if(modalQty>1) modalQty--; document.getElementById("mQty").textContent = modalQty; syncWaLink(); });
-document.getElementById("mAdd").addEventListener("click", function(){ addToCart(modalId, modalQty); closeModal(); openDrawer(); });
-document.getElementById("mOrderNow").addEventListener("click", function(){ addToCart(modalId, modalQty); closeModal(); orderNowDrawer(); });
+document.getElementById("mAdd").addEventListener("click", function(){ var p = byId(modalId); addToCart(modalId, modalQty, p ? curModalVar(p).color : null); closeModal(); openDrawer(); });
+document.getElementById("mOrderNow").addEventListener("click", function(){ var p = byId(modalId); addToCart(modalId, modalQty, p ? curModalVar(p).color : null); closeModal(); orderNowDrawer(); });
 function orderNowDrawer(){ window.location.href = "checkout.html"; }
 document.getElementById("mSave").addEventListener("click", function(){ if(modalId) toggleSave(modalId); });
 document.getElementById("mShare").addEventListener("click", function(){ if(modalId) shareProduct(modalId); });
@@ -895,7 +984,7 @@ document.getElementById("mPolicyLink").addEventListener("click", function(){ clo
 document.getElementById("drawerPolicyLink").addEventListener("click", function(){ closeDrawer(); });
 function openFromModal(){
   var p = byId(modalId); if(!p) return;
-  var gal = galleryOf(p), alts = [];
+  var gal = modalGalList.length ? modalGalList : galleryOf(p), alts = [];
   for(var i=0;i<gal.length;i++) alts.push(galleryAlt(p, i));
   openLightbox(gal, modalGal, alts);
 }

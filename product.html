@@ -120,6 +120,10 @@ nav.main a:hover{background:var(--surface2)}
 .card-body h3{margin:0;font-size:16px;font-weight:800;line-height:1.4}
 .card-body h3 .en{font-size:15px}
 .card-body .desc{font-size:13px;color:var(--muted);margin:0;flex:1}
+.color-picker{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
+.color-opt{display:flex;align-items:center;gap:7px;border:1.5px solid var(--line);background:var(--surface);color:var(--text);border-radius:999px;padding:7px 13px;font-weight:800;font-size:13px;cursor:pointer;min-height:40px}
+.color-opt.sel{border-color:var(--gold2);box-shadow:0 0 0 2px var(--gold)}
+.color-opt.oos{opacity:.55}
 .colors{display:flex;gap:6px;align-items:center;font-size:12px;color:var(--muted);font-weight:700}
 .dot{width:16px;height:16px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line);flex:none}
 .card-tools{position:absolute;top:10px;inset-inline-end:10px;display:flex;gap:6px;z-index:2}
@@ -411,6 +415,7 @@ a.card-img{display:block;text-decoration:none}
         <p class="desc" id="pShort"></p>
         <h2 class="p-desc-title" id="pDescTitle" style="display:none">وصف المنتج</h2>
         <p class="desc" id="pDesc"></p>
+        <div class="color-picker" id="pColors" style="display:none"></div>
         <div class="colors"><span class="dot" id="pDot"></span><span id="pColor"></span></div>
         <div class="p-specs" id="pSpecs"></div>
         <div id="buyArea">
@@ -491,8 +496,9 @@ function catName(c){ return CATNAME[c] || c; }
 var SHEET_ID = "1yNg9n0snW4FYZBNtPRzGmB2o9SWc-RO0Jg2fEF4HlDk";
 var sheetLoaded = false;
 function cellText(c){ return (c && (c.f != null ? c.f : c.v) != null) ? String((c.f != null ? c.f : c.v)) : ""; }
-var PRODUCTS_CACHE_KEY = "legend_products_v1";
-function applySheetProducts(out){ PRODUCTS = out; sheetLoaded = true; renderProduct(); updateCartUI(); updateSavedUI(); }
+var PRODUCTS_CACHE_KEY = "legend_products_v3";
+function finishLoad(out){ try{ sessionStorage.setItem(PRODUCTS_CACHE_KEY, JSON.stringify({ts: Date.now(), items: out})); }catch(e){} applySheetProducts(out); }
+function applySheetProducts(out){ PRODUCTS = out; sheetLoaded = true; normalizeCart(); renderProduct(); updateCartUI(); updateSavedUI(); }
 function loadFromSheet(){
   try{
     var rawCache = sessionStorage.getItem(PRODUCTS_CACHE_KEY);
@@ -524,7 +530,12 @@ function loadFromSheet(){
         out.push({id:id, en:cellText(c[1]).trim() || id, ar:"", cat:cat || "wallet", price:price, old:old, badge:cellText(c[5]).trim() || null, color:cellText(c[6]).trim(), colorHex:cellText(c[7]).trim() || "#333333", img:img, gallery: gal ? gal.split(",").map(function(s){return s.trim();}) : [img], galAlt:[], desc:cellText(c[9]).trim(), short:cellText(c[14]).trim(), slots:cellText(c[10]).trim(), size:cellText(c[11]).trim(), filt:"", oos:(status === "oos")});
       }
     }
-    if(out.length){ try{ sessionStorage.setItem(PRODUCTS_CACHE_KEY, JSON.stringify({ts: Date.now(), items: out})); }catch(e){} applySheetProducts(out); }
+    if(out.length){
+      fetch("https://docs.google.com/spreadsheets/d/" + SHEET_ID + "/gviz/tq?tqx=out:json&sheet=variants&_=" + Date.now(), {cache:"no-store"})
+      .then(function(r2){ return r2.text(); })
+      .then(function(t2){ try{ attachVariants(out, parseVariants(t2)); }catch(e){} finishLoad(out); })
+      .catch(function(){ finishLoad(out); });
+    }
   })
   .catch(function(){});
 }
@@ -538,12 +549,66 @@ var IMG_V = "13";
 function imgOf(p){ return p.img ? p.img + "?v=" + IMG_V : p.img; }
 function galleryOf(p){ var g = p.gallery && p.gallery.length ? p.gallery : [p.img]; return g.map(function(u){ return u ? u + "?v=" + IMG_V : u; }); }
 function galleryAlt(p, i){ return (p.galAlt && p.galAlt[i]) ? p.galAlt[i] : (p.en + " — " + catName(p.cat) + " من الجلد الطبيعي"); }
-function cartList(){ var out=[]; for(var k in cart) out.push(cart[k]); return out; }
+function parseVariants(t){
+  var json = JSON.parse(t.substring(t.indexOf("{"), t.lastIndexOf("}") + 1));
+  var rows = (json.table && json.table.rows) || [];
+  var map = {};
+  for(var i=0;i<rows.length;i++){
+    var c = rows[i].c || [];
+    var mid = cellText(c[0]).trim();
+    if(!mid || mid === "model_id") continue;
+    var st = cellText(c[5]).trim().toLowerCase();
+    if(st === "hidden") continue;
+    var vimg = cellText(c[6]).trim();
+    if(!vimg) continue;
+    var vgal = cellText(c[7]).trim();
+    (map[mid] = map[mid] || []).push({ color: cellText(c[1]).trim(), hex: cellText(c[2]).trim() || "#333333", price: parseFloat(cellText(c[3])) || 0, old: parseFloat(cellText(c[4])) || null, oos: (st === "oos"), img: vimg, gallery: vgal ? vgal.split(",").map(function(x){return x.trim();}) : [vimg] });
+  }
+  return map;
+}
+function attachVariants(list, map){
+  for(var i=0;i<list.length;i++){
+    var p = list[i], vs = map[p.id];
+    if(!vs || !vs.length) continue;
+    p.variants = vs;
+    var d = null;
+    for(var j=0;j<vs.length;j++) if(!vs[j].oos){ d = vs[j]; break; }
+    if(!d) d = vs[0];
+    p.defColor = d.color;
+    p.color = d.color; p.colorHex = d.hex; p.price = d.price; p.old = d.old; p.img = d.img; p.gallery = d.gallery;
+    p.oos = vs.every(function(v){ return v.oos; });
+  }
+}
+function varsOf(p){ return (p && p.variants && p.variants.length) ? p.variants : null; }
+function varOf(p, color){
+  var vs = varsOf(p);
+  if(!vs) return { color:p.color, hex:p.colorHex, price:p.price, old:p.old, img:p.img, gallery:p.gallery, oos:!!p.oos };
+  for(var i=0;i<vs.length;i++) if(vs[i].color === color) return vs[i];
+  for(var j=0;j<vs.length;j++) if(!vs[j].oos) return vs[j];
+  return vs[0];
+}
+function imgOfV(v){ return v.img ? v.img + "?v=" + IMG_V : v.img; }
+function galleryOfV(v){ var g = v.gallery && v.gallery.length ? v.gallery : [v.img]; return g.map(function(u){ return u ? u + "?v=" + IMG_V : u; }); }
+function cartList(){ var out=[]; for(var k in cart){ cart[k]._key = k; out.push(cart[k]); } return out; }
+function normalizeCart(){
+  var nc = {};
+  for(var k in cart){
+    var e = cart[k]; if(!e || !e.id) continue;
+    var p = byId(e.id);
+    if(p && varsOf(p) && !e.color) e.color = p.color;
+    var nk = (p && varsOf(p)) ? e.id + "|" + (e.color || p.color) : e.id;
+    if(nc[nk]) nc[nk].qty += e.qty; else nc[nk] = e;
+  }
+  cart = nc;
+}
 function cartQty(){ return cartList().reduce(function(s,i){return s+i.qty},0); }
-function cartTotal(){ return cartList().reduce(function(s,i){ var p = byId(i.id); return s + (p ? p.price*i.qty : 0); },0); }
+function cartTotal(){ return cartList().reduce(function(s,i){ var p = byId(i.id); return s + (p ? varOf(p, i.color).price*i.qty : 0); },0); }
 function toast(msg){ var t = document.getElementById("toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(window.__tt); window.__tt = setTimeout(function(){ t.classList.remove("show"); }, 2200); }
-function addToCart(id, qty, silent){
-  if(cart[id]) cart[id].qty += qty; else cart[id] = {id:id, qty:qty};
+function addToCart(id, qty, silent, color){
+  var p0 = byId(id);
+  if(p0 && varsOf(p0) && !color) color = p0.color;
+  var key = (p0 && varsOf(p0)) ? id + "|" + color : id;
+  if(cart[key]) cart[key].qty += qty; else cart[key] = {id:id, color: color || (p0 ? p0.color : ""), qty:qty};
   updateCartUI();
   if(!silent) toast("اتضاف للسلة: " + byId(id).en + " ✓");
 }
@@ -560,9 +625,9 @@ function updateCartUI(){ try{ localStorage.setItem("legend_cart", JSON.stringify
     box.innerHTML = '<div class="cart-empty">سلتك فاضية لسه.<br>شوف الموديلات واختار اللي يعجبك.</div>';
   } else {
     box.innerHTML = items.map(function(i){
-      var p = byId(i.id), key = i.id;
-      return '<div class="cart-item"><img src="'+imgOf(p)+'" alt="'+p.en+'">'
-        + '<div><h4><span class="en">'+p.en+'</span> — '+p.id+'</h4><div class="meta">اللون: '+p.color+' • '+fmt(p.price)+'</div>'
+      var p = byId(i.id), key = i._key, v = varOf(p, i.color);
+      return '<div class="cart-item"><img src="'+imgOfV(v)+'" alt="'+p.en+'">'
+        + '<div><h4><span class="en">'+p.en+'</span> — '+p.id+'</h4><div class="meta">اللون: '+v.color+' • '+fmt(v.price)+'</div>'
         + '<div class="qty"><button data-dec="'+key+'" aria-label="تقليل">−</button><span>'+i.qty+'</span><button data-inc="'+key+'" aria-label="زيادة">+</button></div></div>'
         + '<button class="remove" data-rem="'+key+'">حذف</button></div>';
     }).join("");
@@ -581,7 +646,18 @@ function updateSavedUI(){ try{ localStorage.setItem("legend_saved", JSON.stringi
 function openDrawer(){ document.getElementById("drawer").classList.add("open"); document.getElementById("overlay").classList.add("show"); document.body.style.overflow = "hidden"; }
 function closeDrawer(){ document.getElementById("drawer").classList.remove("open"); document.getElementById("overlay").classList.remove("show"); document.body.style.overflow = ""; }
 
-var pid = null, qty = 1, cur = null;
+var pid = null, qty = 1, cur = null, selVar = 0;
+function curVar(){ return cur ? varOf(cur, (varsOf(cur) || [])[selVar] ? varsOf(cur)[selVar].color : cur.color) : null; }
+function renderColorPicker(p){
+  var vs = varsOf(p), box = document.getElementById("pColors");
+  var colorRow = document.getElementById("pColor").closest(".colors");
+  if(!vs || vs.length < 2){ box.style.display = "none"; box.innerHTML = ""; if(colorRow) colorRow.style.display = ""; return; }
+  if(colorRow) colorRow.style.display = "none";
+  box.style.display = "flex";
+  box.innerHTML = vs.map(function(x, i){ return '<button type="button" class="color-opt' + (i===selVar ? " sel" : "") + (x.oos ? " oos" : "") + '" data-pvar="' + i + '"><span class="dot" style="background:' + x.hex + '"></span>' + x.color + (x.oos ? " (نفذت)" : "") + '</button>'; }).join("");
+  var btns = box.querySelectorAll("[data-pvar]");
+  for(var i=0;i<btns.length;i++) btns[i].addEventListener("click", function(){ selVar = parseInt(this.getAttribute("data-pvar"), 10); renderProduct(); });
+}
 try{ pid = new URLSearchParams(location.search).get("id"); }catch(e){}
 function renderSaveBtn(){
   var b = document.getElementById("pSave");
@@ -602,9 +678,14 @@ function renderProduct(){
     empty.style.display = "block"; wrap.style.display = "none"; return;
   }
   cur = p;
+  var vs = varsOf(p);
+  if(selVar >= (vs ? vs.length : 1)) selVar = 0;
+  if(vs && renderProduct._vars !== vs){ renderProduct._vars = vs; selVar = 0; for(var vi=0; vi<vs.length; vi++) if(vs[vi].color === p.color){ selVar = vi; break; } }
+  renderColorPicker(p);
+  var v = curVar();
   empty.style.display = "none"; wrap.style.display = "";
   document.title = p.en + " — " + catName(p.cat) + " جلد طبيعي | Legend Shop";
-  var gal = galleryOf(p);
+  var gal = galleryOfV(v);
   var main = document.getElementById("pImg");
   var pMain = document.getElementById("pMain");
   main.onload = function(){ if(main.naturalWidth){ var r = main.naturalWidth / main.naturalHeight; if(r < 0.75) r = 0.75; if(r > 1.9) r = 1.9; pMain.style.aspectRatio = r + " / 1"; } };
@@ -624,8 +705,8 @@ function renderProduct(){
   document.getElementById("pShort").textContent = p.short || "";
   document.getElementById("pDesc").textContent = p.desc || "";
   document.getElementById("pDescTitle").style.display = p.desc ? "" : "none";
-  document.getElementById("pDot").style.background = p.colorHex || "#333";
-  document.getElementById("pColor").textContent = p.color ? ("لون " + p.color) : "";
+  document.getElementById("pDot").style.background = v.hex || "#333";
+  document.getElementById("pColor").textContent = v.color ? ("لون " + v.color) : "";
   var specs = "";
   if(p.slots) specs += "<div>أماكن الكروت والفلوس: " + p.slots + "</div>";
   if(p.size) specs += "<div>المقاس: " + p.size + "</div>";
@@ -635,13 +716,13 @@ function renderProduct(){
     document.getElementById("pSoon").style.display = "";
     document.getElementById("pOos").style.display = "none";
     document.getElementById("pB2b").style.display = "none";
-  } else if(p.oos){
+  } else if(v.oos){
     document.getElementById("buyArea").style.display = "";
     document.getElementById("pSoon").style.display = "none";
     document.getElementById("pOos").style.display = "";
-    document.getElementById("pPrice").textContent = fmt(p.price);
+    document.getElementById("pPrice").textContent = fmt(v.price);
     var oldElO = document.getElementById("pOld");
-    if(p.old){ oldElO.textContent = fmt(p.old); oldElO.style.display = ""; } else oldElO.style.display = "none";
+    if(v.old){ oldElO.textContent = fmt(v.old); oldElO.style.display = ""; } else oldElO.style.display = "none";
     document.getElementById("qtyRow").style.display = "none";
     document.getElementById("pOrder").style.display = "none";
     document.getElementById("pAdd").style.display = "none";
@@ -660,10 +741,10 @@ function renderProduct(){
     document.getElementById("pOrder").style.display = "";
     document.getElementById("pAdd").style.display = "";
     document.getElementById("pWa").style.display = "";
-    document.getElementById("pPrice").textContent = fmt(p.price);
+    document.getElementById("pPrice").textContent = fmt(v.price);
     var oldEl = document.getElementById("pOld");
-    if(p.old){ oldEl.textContent = fmt(p.old); oldEl.style.display = ""; } else oldEl.style.display = "none";
-    document.getElementById("pWa").href = "https://wa.me/" + WA + "?text=" + encodeURIComponent("أهلاً، عايز أطلب موديل " + p.id + " " + p.en + " — لون " + p.color + " بسعر " + p.price + " جنيه" + "\n" + window.location.href);
+    if(v.old){ oldEl.textContent = fmt(v.old); oldEl.style.display = ""; } else oldEl.style.display = "none";
+    document.getElementById("pWa").href = "https://wa.me/" + WA + "?text=" + encodeURIComponent("أهلاً، عايز أطلب موديل " + p.id + " " + p.en + " — لون " + v.color + " بسعر " + v.price + " جنيه" + "\n" + window.location.href);
   }
   renderSaveBtn();
   renderSimilar(p);
@@ -687,8 +768,8 @@ function renderSimilar(p){
 
 document.getElementById("qPlus").addEventListener("click", function(){ qty = Math.min(99, qty + 1); document.getElementById("qVal").textContent = qty; });
 document.getElementById("qMinus").addEventListener("click", function(){ qty = Math.max(1, qty - 1); document.getElementById("qVal").textContent = qty; });
-document.getElementById("pOrder").addEventListener("click", function(){ if(!cur) return; addToCart(cur.id, qty, true); window.location.href = "checkout.html"; });
-document.getElementById("pAdd").addEventListener("click", function(){ if(!cur) return; addToCart(cur.id, qty); setTimeout(function(){ window.location.href = "shop.html"; }, 900); });
+document.getElementById("pOrder").addEventListener("click", function(){ if(!cur) return; addToCart(cur.id, qty, true, curVar().color); window.location.href = "checkout.html"; });
+document.getElementById("pAdd").addEventListener("click", function(){ if(!cur) return; addToCart(cur.id, qty, false, curVar().color); setTimeout(function(){ window.location.href = "shop.html"; }, 900); });
 document.getElementById("pSave").addEventListener("click", function(){
   if(!cur) return;
   if(saved[cur.id]){ delete saved[cur.id]; toast("اتشال من المحفوظة: " + cur.en); }
@@ -698,7 +779,7 @@ document.getElementById("pSave").addEventListener("click", function(){
 document.getElementById("pShare").addEventListener("click", function(){
   if(!cur) return;
   var url = window.location.href;
-  var text = "شوف موديل " + cur.id + " " + cur.en + " من Legend — " + catName(cur.cat) + " جلد طبيعي ١٠٠٪، لون " + cur.color + "، بسعر " + cur.price + " جنيه. " + (cur.short || "");
+  var text = "شوف موديل " + cur.id + " " + cur.en + " من Legend — " + catName(cur.cat) + " جلد طبيعي ١٠٠٪، لون " + curVar().color + "، بسعر " + curVar().price + " جنيه. " + (cur.short || "");
   if(navigator.share){
     navigator.share({title:"Legend — " + cur.id + " " + cur.en, text:text, url:url}).catch(function(){});
   } else {
