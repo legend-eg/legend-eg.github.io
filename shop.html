@@ -593,10 +593,9 @@ function loadFromSheet(){
   })
   .catch(function(){});
 }
-loadFromSheet();
-
 var cart = {}; try{ cart = JSON.parse(localStorage.getItem("legend_cart")||"{}")||{}; }catch(e){ cart = {}; } // key: id -> {id,qty}
 var saved = {}; try{ saved = JSON.parse(localStorage.getItem("legend_saved")||"{}")||{}; }catch(e){ saved = {}; } // الموديلات المحفوظة في الجلسة دي: id -> true
+loadFromSheet();
 var activeFilter = "all", searchTerm = "", sortBy = "featured";
 var modalId = null, modalQty = 1, modalGal = 0;
 var lbList = [], lbIdx = 0, lbAlts = [];
