@@ -319,6 +319,7 @@ footer{margin-top:36px}
       <a href="index.html">الرئيسية</a>
       <a href="shop.html">المتجر</a>
       <a href="brand.html">تصنيع خاص</a>
+      <a href="custom.html">بنصنعلك مخصوص</a>
       <a href="policies.html">الشحن والاسترجاع</a>
     </nav>
     <div class="header-actions">
@@ -421,6 +422,7 @@ footer{margin-top:36px}
   <button class="fab-main" id="fabMain" type="button" aria-label="تواصل معنا" aria-expanded="false"><svg class="bub" width="26" height="26" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M5 2h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-8l-6 5.5V4a2 2 0 0 1 2-2z" transform="translate(-1 1)"/></svg><span class="x" aria-hidden="true">✕</span></button>
 </div>
 
+<script src="legend-data.js"></script>
 <script>
 var WA = "201027194235";
 var PRODUCTS = [
@@ -433,33 +435,8 @@ var CATNAME = { wallet:"محفظة", card:"كارد هولدر" };
 var SHEET_ID = "1yNg9n0snW4FYZBNtPRzGmB2o9SWc-RO0Jg2fEF4HlDk";
 function cellText(c){ return (c && (c.f != null ? c.f : c.v) != null) ? String((c.f != null ? c.f : c.v)) : ""; }
 function loadFromSheet(){
-  fetch("https://docs.google.com/spreadsheets/d/" + SHEET_ID + "/gviz/tq?tqx=out:json&sheet=products&_=" + Date.now(), {cache:"no-store"})
-  .then(function(r){ return r.text(); })
-  .then(function(t){
-    var json = JSON.parse(t.substring(t.indexOf("{"), t.lastIndexOf("}") + 1));
-    var rows = (json.table && json.table.rows) || [];
-    var out = [];
-    for(var i=0;i<rows.length;i++){
-      var c = rows[i].c || [];
-      var id = cellText(c[0]).trim();
-      if(!id || id === "id") continue;
-      var status = cellText(c[12]).trim().toLowerCase();
-      if(status === "hidden") continue;
-      var cat = cellText(c[2]).trim().toLowerCase();
-      if(cat.indexOf("card") !== -1) cat = "card";
-      var img = cellText(c[8]).trim() || "img/soon.jpg";
-      var gal = cellText(c[13]).trim();
-      var price = parseFloat(cellText(c[3])) || 0;
-      var old = parseFloat(cellText(c[4])) || null;
-      if(status === "soon"){
-        out.push({id:id, en:"Soon", ar:"", cat:cat || "wallet", price:0, old:null, badge:null, color:"", colorHex:"#2e3320", img:"img/soon.jpg", gallery:["img/soon.jpg"], galAlt:["قريبًا"], desc:cellText(c[9]).trim() || "قريبًا — موديل جديد في الطريق.", slots:"", size:"", filt:"", soon:true});
-      } else {
-        out.push({id:id, en:cellText(c[1]).trim() || id, ar:"", cat:cat || "wallet", price:price, old:old, badge:cellText(c[5]).trim() || null, color:cellText(c[6]).trim(), colorHex:cellText(c[7]).trim() || "#333333", img:img, gallery: gal ? gal.split(",").map(function(s){return s.trim();}) : [img], galAlt:[], desc:cellText(c[9]).trim(), slots:cellText(c[10]).trim(), size:cellText(c[11]).trim(), filt:""});
-      }
-    }
-    if(out.length){ PRODUCTS = out; onProducts(); }
-  })
-  .catch(function(){});
+  /* products.json الثابت أولًا، والشيت احتياطي — التفاصيل في legend-data.js */
+  LegendData.load().then(function(d){ PRODUCTS = d.products; onProducts(); }).catch(function(){});
 }
 loadFromSheet();
 var cart = {}; try{ cart = JSON.parse(localStorage.getItem("legend_cart")||"{}")||{}; }catch(e){ cart = {}; }

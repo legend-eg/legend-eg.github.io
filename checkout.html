@@ -54,6 +54,7 @@ h1{font-size:24px;font-weight:900;margin:10px 0 4px}
 label{display:block;font-size:13px;font-weight:800;margin:12px 0 5px}
 input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text);font:inherit;font-size:14.5px}
 .err{display:none;color:#c0392b;font-size:13px;font-weight:700;margin:10px 0 0}
+.err-wa{display:none;margin-top:8px;background:#25D366;color:#fff;text-align:center;font-weight:900;font-size:15px;text-decoration:none;border-radius:12px;padding:13px}
 .btn-order{margin-top:16px;background:var(--gold);color:#23261a;border:0;border-radius:12px;padding:15px;font-weight:900;font-size:16.5px;width:100%;min-height:56px}
 .btn-order:hover{background:#d6c07c}
 
@@ -114,6 +115,7 @@ input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);borde
       <label for="ofNotes">ملاحظات (اختياري)</label>
       <input id="ofNotes" type="text" placeholder="أي حاجة عايز تقولها">
       <p class="err" id="ofErr"></p>
+      <a class="err-wa" id="ofWaFallback" href="#" target="_blank" rel="noopener">ابعت طلبك على واتساب بدل كده</a>
       <button class="btn-order" id="ofSubmit" type="submit">تأكيد الطلب</button>
       <div class="divider">أو</div>
       <a class="wa-link" id="waOrder" href="https://wa.me/201027194235" target="_blank" rel="noopener">إتمام الطلب على واتساب</a>
@@ -132,6 +134,7 @@ input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);borde
   </div>
 </div>
 
+<script src="legend-data.js"></script>
 <script>
 var WA = "201027194235";
 var SHEET_ID = "1yNg9n0snW4FYZBNtPRzGmB2o9SWc-RO0Jg2fEF4HlDk";
@@ -209,19 +212,15 @@ document.getElementById("promoBtn").addEventListener("click", function(){
   var code = document.getElementById("promoInput").value.trim().toUpperCase();
   if(!code) return promoMsg("اكتب الكود الأول.", false);
   var btn = this; btn.disabled = true; btn.textContent = "بنتحقق…";
-  fetch("https://docs.google.com/spreadsheets/d/" + SHEET_ID + "/gviz/tq?tqx=out:json&sheet=promos&_=" + Date.now(), {cache:"no-store"})
-  .then(function(r){ return r.text(); })
-  .then(function(t){
-    var json = JSON.parse(t.substring(t.indexOf("{"), t.lastIndexOf("}") + 1));
-    var rows = (json.table && json.table.rows) || [];
+  LegendData.loadPromos()
+  .then(function(promos){
     var found = null;
-    for(var i=0;i<rows.length;i++){
-      var c = rows[i].c || [];
-      if(cellText(c[0]).trim().toUpperCase() === code && cellText(c[3]).trim().toLowerCase() === "yes") found = c;
+    for(var i=0;i<promos.length;i++){
+      if(promos[i].code === code && promos[i].active === "yes") found = promos[i];
     }
     if(!found) return promoMsg("الكود ده مش متاح دلوقتي.", false);
-    if(cellText(found[1]).trim().toLowerCase() !== "freeship") return promoMsg("الكود ده مش متاح دلوقتي.", false);
-    PROMO_GOVS = cellText(found[5]).split(",").map(function(x){ return x.trim(); }).filter(Boolean);
+    if(found.type !== "freeship") return promoMsg("الكود ده مش متاح دلوقتي.", false);
+    PROMO_GOVS = found.govs || [];
     var gov = document.getElementById("ofGov").value;
     if(gov && PROMO_GOVS.length && PROMO_GOVS.indexOf(gov) < 0) return promoMsg("الكود ساري داخل " + PROMO_GOVS.join(" و") + " بس.", false);
     APPLIED_PROMO = code;
@@ -242,46 +241,22 @@ document.getElementById("ofGov").addEventListener("change", function(){
 });
 
 function loadProducts(){
-  fetch("https://docs.google.com/spreadsheets/d/" + SHEET_ID + "/gviz/tq?tqx=out:json&sheet=products&_=" + Date.now(), {cache:"no-store"})
-  .then(function(r){ return r.text(); })
-  .then(function(t){
-    var json = JSON.parse(t.substring(t.indexOf("{"), t.lastIndexOf("}") + 1));
-    var rows = (json.table && json.table.rows) || [];
-    for(var i=0;i<rows.length;i++){
-      var c = rows[i].c || [];
-      var id = cellText(c[0]).trim();
-      if(!id || id === "id") continue;
-      if(cellText(c[12]).trim().toLowerCase() === "hidden") continue;
-      PRODUCTS[id] = { id: id, en: cellText(c[1]).trim(), price: parseFloat(cellText(c[3])) || 0, color: cellText(c[6]).trim(), img: cellText(c[8]).trim() || "img/soon.jpg" };
-    }
-    fetch("https://docs.google.com/spreadsheets/d/" + SHEET_ID + "/gviz/tq?tqx=out:json&sheet=variants&_=" + Date.now(), {cache:"no-store"})
-    .then(function(r2){ return r2.text(); })
-    .then(function(t2){
-      try{
-        var map = parseVariants(t2);
-        for(var pid2 in PRODUCTS){
-          var vs = map[pid2];
-          if(vs && vs.length){
-            PRODUCTS[pid2].variants = vs;
-            var d = null;
-            for(var j=0;j<vs.length;j++) if(!vs[j].oos){ d = vs[j]; break; }
-            if(!d) d = vs[0];
-            PRODUCTS[pid2].color = d.color; PRODUCTS[pid2].price = d.price; PRODUCTS[pid2].img = d.img;
-          }
-        }
-      }catch(e){}
-      renderItems();
-    })
-    .catch(function(){ renderItems(); });
-  })
-  .catch(function(){ document.getElementById("itemsBox").innerHTML = '<div class="empty">حصلت مشكلة في تحميل طلبك — جرب تفتح الصفحة تاني.</div>'; });
+  /* products.json الثابت أولًا، والشيت احتياطي — التفاصيل في legend-data.js */
+  LegendData.load().then(function(d){
+    d.products.forEach(function(pr){ PRODUCTS[pr.id] = pr; });
+    renderItems();
+  }).catch(function(){ document.getElementById("itemsBox").innerHTML = '<div class="empty">حصلت مشكلة في تحميل طلبك — جرب تفتح الصفحة تاني.</div>'; });
 }
 loadProducts();
 
+var ORDER_SUBMITTING = false; /* قفل منع الإرسال المزدوج */
+var PENDING_ORDER = null; /* {fingerprint, orderNo} — نفس الطلب يحتفظ برقمه عبر المحاولات */
 document.getElementById("orderForm").addEventListener("submit", function(ev){
   ev.preventDefault();
+  if(ORDER_SUBMITTING) return; /* العميل داس مرتين — الإرسال شغال أصلًا */
   var err = document.getElementById("ofErr");
   err.style.display = "none";
+  document.getElementById("ofWaFallback").style.display = "none";
   var name = document.getElementById("ofName").value.trim();
   var phone = document.getElementById("ofPhone").value.trim();
   var gov = document.getElementById("ofGov").value;
@@ -296,13 +271,39 @@ document.getElementById("orderForm").addEventListener("submit", function(ev){
   if(addr.length < 8) return fail("اكتب العنوان بالتفصيل.");
   if(APPLIED_PROMO && PROMO_GOVS.length && PROMO_GOVS.indexOf(gov) < 0) return fail("بروموكود الشحن المجاني ساري داخل " + PROMO_GOVS.join(" و") + " بس.");
   var lines = items.map(function(i, idx){ var p = PRODUCTS[i.id], v = varOf(p, i.color); return (idx+1) + ". " + p.id + " " + p.en + " — " + v.color + " × " + i.qty + " = " + (v.price*i.qty) + " جنيه"; });
-  var dNow = new Date();
-  var ymd = String(dNow.getFullYear()).slice(2) + String(dNow.getMonth()+1).padStart(2, "0") + String(dNow.getDate()).padStart(2, "0");
-  var orderNo = "LG-" + ymd + "-" + Math.floor(1000 + Math.random()*9000);
   var totalNow = cartTotal();
+  /* نفس البيانات = نفس رقم الطلب، فإعادة المحاولة ما تعملش أوردر مكرر برقم جديد */
+  var fingerprint = JSON.stringify([name, phone, gov, addr, notes, lines, totalNow, APPLIED_PROMO]);
+  if(!PENDING_ORDER || PENDING_ORDER.fingerprint !== fingerprint){
+    var dNow = new Date();
+    var ymd = String(dNow.getFullYear()).slice(2) + String(dNow.getMonth()+1).padStart(2, "0") + String(dNow.getDate()).padStart(2, "0");
+    PENDING_ORDER = { fingerprint: fingerprint,
+      orderNo: "LG-" + ymd + "-" + Math.floor(1000 + Math.random()*9000) };
+  }
+  var orderNo = PENDING_ORDER.orderNo;
+  var payload = JSON.stringify({ name: name, phone: "'" + phone, gov: gov, address: addr, notes: notes, orderNo: orderNo, items: "رقم الطلب: " + orderNo + "\n" + lines.join("\n") + (APPLIED_PROMO ? "\nبروموكود: " + APPLIED_PROMO + " — شحن مجاني (" + gov + ")" : ""), total: totalNow + " جنيه" });
   var btn = document.getElementById("ofSubmit");
+  ORDER_SUBMITTING = true;
   btn.disabled = true; btn.textContent = "بيتبعت…";
-  fetch(ORDER_ENDPOINT, { method: "POST", mode: "no-cors", headers: {"Content-Type": "text/plain;charset=utf-8"}, body: JSON.stringify({ name: name, phone: "'" + phone, gov: gov, address: addr, notes: notes, orderNo: orderNo, items: "رقم الطلب: " + orderNo + "\n" + lines.join("\n") + (APPLIED_PROMO ? "\nبروموكود: " + APPLIED_PROMO + " — شحن مجاني (" + gov + ")" : ""), total: totalNow + " جنيه" }) })
+  function sendAttempt(attempt){
+    var opts = { method: "POST", mode: "no-cors", headers: {"Content-Type": "text/plain;charset=utf-8"}, body: payload };
+    var timer = null;
+    if(window.AbortController){
+      var ctrl = new AbortController();
+      opts.signal = ctrl.signal;
+      timer = setTimeout(function(){ ctrl.abort(); }, 15000);
+    }
+    return fetch(ORDER_ENDPOINT, opts)
+      .then(function(r){ if(timer) clearTimeout(timer); return r; })
+      .catch(function(e){
+        if(timer) clearTimeout(timer);
+        if(attempt >= 3) throw e; /* ٣ محاولات وبعدين نعرض البديل */
+        btn.textContent = "الشبكة بطيئة — بنحاول تاني…";
+        return new Promise(function(res){ setTimeout(res, attempt * 1500); })
+          .then(function(){ return sendAttempt(attempt + 1); });
+      });
+  }
+  sendAttempt(1)
   .then(function(){
     document.getElementById("osNo").textContent = orderNo;
     document.getElementById("osDetail").textContent = name + " — الإجمالي " + totalNow + " جنيه" + (APPLIED_PROMO ? " — وشحنك مجاني بكود " + APPLIED_PROMO + " 🎉" : " (من غير الشحن)") + " — هنكلمك على " + phone;
@@ -314,8 +315,20 @@ document.getElementById("orderForm").addEventListener("submit", function(ev){
     window.scrollTo(0, 0);
     if(window.goatcounter) window.goatcounter.count({ path: "order-form-submit", title: "Order form submit", event: true });
   })
-  .catch(function(){ fail("حصلت مشكلة في الإرسال — جرب تاني أو اطلب على واتساب."); })
-  .finally(function(){ btn.disabled = false; btn.textContent = "تأكيد الطلب"; });
+  .catch(function(){
+    /* الإرسال فشل بعد المحاولات — رسالة واضحة + واتساب ببيانات الطلب جاهزة،
+       ونفس رقم الطلب عشان ما يحصلش تكرار لو الأول وصل فعلًا */
+    fail("معلش، الطلب ما اتبعتش بسبب مشكلة في الشبكة. دوس الزرار الأخضر وابعت طلبك على واتساب — بياناتك جاهزة فيه، أو جرب تأكيد الطلب تاني.");
+    var waText = ["أهلاً Legend، عايز أطلب من الموقع (رقم الطلب " + orderNo + "):", ""]
+      .concat(lines)
+      .concat(["", "الإجمالي: " + totalNow + " جنيه" + (APPLIED_PROMO ? " — شحن مجاني بكود " + APPLIED_PROMO : " (من غير الشحن)"),
+        "الاسم: " + name, "الموبايل: " + phone, "المحافظة: " + gov, "العنوان: " + addr])
+      .concat(notes ? ["ملاحظات: " + notes] : []).join("\n");
+    var waBtn = document.getElementById("ofWaFallback");
+    waBtn.href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(waText);
+    waBtn.style.display = "block";
+  })
+  .finally(function(){ ORDER_SUBMITTING = false; btn.disabled = false; btn.textContent = "تأكيد الطلب"; });
 });
 </script>
 <script data-goatcounter="https://legend-eg.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
