@@ -332,7 +332,6 @@ textarea{min-height:90px;resize:vertical}
     <nav class="main">
       <a href="index.html">الرئيسية</a>
       <a href="shop.html">المتجر</a>
-      <a href="brand.html">تصنيع خاص</a>
       <a href="custom.html">بنصنعلك مخصوص</a>
       <a href="policies.html">الشحن والاسترجاع</a>
     </nav>
@@ -347,7 +346,7 @@ textarea{min-height:90px;resize:vertical}
 </header>
 <main class="wrap">
 <h1>بنصنعلك <span style="color:var(--gold2)">مخصوص</span></h1>
-<p class="lead">قولنا عايز إيه — قطعة واحدة ليك أو كميات باللوجو بتاعكك — والطلب هيتبعت واتساب جاهز، تعدّل عليه قبل ما تبعت.</p>
+<p class="lead">قولنا عايز إيه — قطعة واحدة ليك أو كميات باللوجو بتاعك — والطلب هيتبعت واتساب جاهز، تعدّل عليه قبل ما تبعت.</p>
 <div class="card">
 <label>نوع القطعة</label>
 <div class="chips" id="type">
@@ -360,7 +359,7 @@ textarea{min-height:90px;resize:vertical}
 <button class="chip on" type="button" data-mode="single">قطعة واحدة</button>
 <button class="chip" type="button" data-mode="bulk">كمية باللوجو بتاعك</button>
 </div>
-<p class="note" id="bulkNote" style="display:none;text-align:right;margin:0 0 4px">الكمية بتبدأ من ١٠٠ قطعة للون الواحد — والعينة بتتجهز في ٢–٥ أيام.</p>
+<p class="note" id="bulkNote" style="display:none;text-align:right;margin:0 0 4px">الكمية بتبدأ من ١٠٠ قطعة للون الواحد — والعينة بتتجهز في ٢–٥ أيام. <a href="brand.html" style="color:var(--gold2);text-decoration:underline">شوف شروط تصنيع البراندات</a></p>
 <label for="color">اللون اللي في دماغك</label>
 <input id="color" placeholder="مثال: بني غامق، أسود، هافان...">
 <label for="qty">الكمية</label>
@@ -382,6 +381,8 @@ let mode='single';
 document.getElementById('who').addEventListener('click',e=>{
  if(!e.target.dataset.mode)return;
  mode=e.target.dataset.mode;
+ document.querySelectorAll('#who .chip').forEach(c=>c.classList.remove('on'));
+ e.target.classList.add('on');
  document.getElementById('bulkNote').style.display = mode==='bulk' ? 'block' : 'none';
  document.getElementById('qty').placeholder = mode==='bulk' ? 'مثال: ٢٠٠ (١٠٠ بني + ١٠٠ أسود)' : 'مثال: ١';
 });
