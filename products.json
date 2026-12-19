@@ -1,290 +1,390 @@
 {
- "generated_at": "2026-12-14T13:20:59.372865+00:00",
- "source": "legend-shop-products sheet — manual snapshot, update only on Amgad's word",
- "products": [
-  {
-   "id": "MW1",
-   "en": "Thor",
-   "ar": "",
-   "cat": "wallet",
-   "price": 550,
-   "old": 750,
-   "badge": "الأكثر طلبًا",
-   "color": "بني مشحم",
-   "colorHex": "#3D302E",
-   "img": "img/mw1-main.jpg",
-   "gallery": [
-    "img/mw1-main.jpg",
-    "img/mw1-1.jpg",
-    "img/mw1-2.jpg",
-    "img/mw1-3.jpg"
-   ],
-   "galAlt": [],
-   "desc": "محفظة thor من الجلد الطبيعي ١٠٠٪ — ١٢ جيب للكروت ومكان للكاش. مقاس مريح يتشال في الجيب، وخامات متينة تستحمل الاستخدام اليومي. صناعة مصرية من مصنع Legend — الأسطورة بتتصنّع هنا.",
-   "short": "جلد طبيعي مشحم — ١٢ جيب للكروت وقلاب شباك ومكان للكاش.",
-   "slots": "١٢ جيوب كروت + جيب قلاب + مكان للكاش",
-   "size": "١١*٩ سم",
-   "tags": "محفظة ثنائية بايفولد bifold قلاب شباك بطاقة جلد طبيعي",
-   "filt": "",
-   "oos": false,
-   "variants": [
+  "generated_at": "2026-12-14T13:20:59.372865+00:00",
+  "source": "legend-shop-products sheet — manual snapshot, update only on Amgad's word",
+  "products": [
     {
-     "color": "بني مشحم",
-     "hex": "#3D302E",
-     "price": 550,
-     "old": 750,
-     "oos": false,
-     "img": "img/mw1-main.jpg",
-     "gallery": [
-      "img/mw1-main.jpg",
-      "img/mw1-1.jpg",
-      "img/mw1-2.jpg",
-      "img/mw1-3.jpg"
-     ]
+      "id": "MW1",
+      "en": "Thor",
+      "ar": "",
+      "cat": "wallet",
+      "price": 550,
+      "old": 750,
+      "badge": "الأكثر طلبًا",
+      "color": "بني مشحم",
+      "colorHex": "#3D302E",
+      "img": "img/mw1-main.jpg",
+      "gallery": [
+        "img/mw1-main.jpg",
+        "img/mw1-1.jpg",
+        "img/mw1-2.jpg",
+        "img/mw1-3.jpg"
+      ],
+      "galAlt": [],
+      "desc": "محفظة thor من الجلد الطبيعي ١٠٠٪ — ١٢ جيب للكروت ومكان للكاش. مقاس مريح يتشال في الجيب، وخامات متينة تستحمل الاستخدام اليومي. صناعة مصرية من مصنع Legend — الأسطورة بتتصنّع هنا.",
+      "short": "جلد طبيعي مشحم — ١٢ جيب للكروت وقلاب شباك ومكان للكاش.",
+      "slots": "١٢ جيوب كروت + جيب قلاب + مكان للكاش",
+      "size": "١١*٩ سم",
+      "tags": "محفظة ثنائية بايفولد bifold قلاب شباك بطاقة جلد طبيعي",
+      "filt": "",
+      "oos": false,
+      "variants": [
+        {
+          "color": "بني مشحم",
+          "hex": "#3D302E",
+          "price": 550,
+          "old": 750,
+          "oos": false,
+          "img": "img/mw1-main.jpg",
+          "gallery": [
+            "img/mw1-main.jpg",
+            "img/mw1-1.jpg",
+            "img/mw1-2.jpg",
+            "img/mw1-3.jpg"
+          ]
+        },
+        {
+          "color": "هافان",
+          "hex": "#B08968",
+          "price": 550,
+          "old": 750,
+          "oos": false,
+          "img": "img/mw1-havana-main.jpg",
+          "gallery": [
+            "img/mw1-havana-main.jpg",
+            "img/mw1-havana-1.jpg",
+            "img/mw1-havana-2.jpg",
+            "img/mw1-havana-3.jpg"
+          ]
+        },
+        {
+          "color": "بني",
+          "hex": "#4A3226",
+          "price": 550,
+          "old": 750,
+          "oos": false,
+          "img": "img/mw1-brown-main.jpg",
+          "gallery": [
+            "img/mw1-brown-main.jpg",
+            "img/mw1-brown-1.jpg",
+            "img/mw1-brown-2.jpg"
+          ]
+        }
+      ]
     },
     {
-     "color": "هافان",
-     "hex": "#B08968",
-     "price": 550,
-     "old": 750,
-     "oos": false,
-     "img": "img/mw1-havana-main.jpg",
-     "gallery": [
-      "img/mw1-havana-main.jpg",
-      "img/mw1-havana-1.jpg",
-      "img/mw1-havana-2.jpg",
-      "img/mw1-havana-3.jpg"
-     ]
+      "id": "MW2",
+      "en": "Poseidon",
+      "ar": "",
+      "cat": "wallet",
+      "price": 600,
+      "old": 800,
+      "badge": "الأكثر طلبًا",
+      "color": "بني",
+      "colorHex": "#3D302E",
+      "img": "img/mw2-main.jpg",
+      "gallery": [
+        "img/mw2-main.jpg",
+        "img/mw2-1.jpg",
+        "img/mw2-2b.jpg",
+        "img/mw2-3.jpg"
+      ],
+      "galAlt": [],
+      "desc": "محفظة Poseidon من الجلد الطبيعي ١٠٠٪ — ٧ جيب للكروت + ٢ شباك ومكان للكاش. مقاس صغير يتشال في الجيب، وخامات متينة تستحمل الاستخدام اليومي. صناعة مصرية من مصنع Legend — الأسطورة بتتصنّع هنا.",
+      "short": "جلد طبيعي — ٧ جيوب للكروت وشباك ومكان للكاش.",
+      "slots": "٧ جيب للكروت +٢ شباك + مكان للكاش",
+      "size": "",
+      "tags": "محفظة ثلاثية ترايفولد trifold ثلاث طيات استراب جلد طبيعي",
+      "filt": "",
+      "oos": false,
+      "variants": [
+        {
+          "color": "بني",
+          "hex": "#3D302E",
+          "price": 600,
+          "old": 800,
+          "oos": false,
+          "img": "img/mw2-main.jpg",
+          "gallery": [
+            "img/mw2-main.jpg",
+            "img/mw2-1.jpg",
+            "img/mw2-2b.jpg",
+            "img/mw2-3.jpg"
+          ]
+        },
+        {
+          "color": "أسود",
+          "hex": "#1C1C1C",
+          "price": 600,
+          "old": 800,
+          "oos": false,
+          "img": "img/mw2-black-main.jpg",
+          "gallery": [
+            "img/mw2-black-main.jpg",
+            "img/mw2-black-1.jpg",
+            "img/mw2-black-2.jpg"
+          ]
+        },
+        {
+          "color": "هافان",
+          "hex": "#B08968",
+          "price": 600,
+          "old": 800,
+          "oos": false,
+          "img": "img/mw2-havana-main.jpg",
+          "gallery": [
+            "img/mw2-havana-main.jpg",
+            "img/mw2-havana-1.jpg",
+            "img/mw2-havana-2.jpg",
+            "img/mw2-havana-3.jpg"
+          ]
+        }
+      ]
     },
     {
-     "color": "بني",
-     "hex": "#4A3226",
-     "price": 550,
-     "old": 750,
-     "oos": false,
-     "img": "img/mw1-brown-main.jpg",
-     "gallery": [
-      "img/mw1-brown-main.jpg",
-      "img/mw1-brown-1.jpg",
-      "img/mw1-brown-2.jpg"
-     ]
+      "id": "MW3",
+      "en": "Osiris",
+      "ar": "",
+      "cat": "wallet",
+      "price": 700,
+      "old": null,
+      "badge": null,
+      "color": "بني",
+      "colorHex": "#3D302E",
+      "img": "img/mw3-main.jpg",
+      "gallery": [
+        "img/mw3-main.jpg",
+        "img/mw3-1.jpg",
+        "img/mw3-4.jpg",
+        "img/mw3-2.jpg",
+        "img/mw3-3.jpg"
+      ],
+      "galAlt": [],
+      "desc": "محفظة Osiris من الجلد الطبيعي ١٠٠٪ — ١٣ جيب للكروت وشباك قلاب شفاف للبطاقة و٢ جيب للكاش. خامات متينة تستحمل الاستخدام اليومي. صناعة مصرية من مصنع Legend — الأسطورة بتتصنّع هنا.",
+      "short": "جلد طبيعي — ١٣ جيب للكروت وشباك قلاب شفاف وجيبين للكاش.",
+      "slots": "١٣ جيب للكروت + شباك قلاب شفاف + ٢ جيب للكاش",
+      "size": "",
+      "tags": "محفظة ثنائية بايفولد bifold قلاب شباك شفاف بطاقة جلد طبيعي",
+      "filt": "",
+      "oos": true
+    },
+    {
+      "id": "MW4",
+      "en": "Hades",
+      "ar": "",
+      "cat": "wallet",
+      "price": 350,
+      "old": null,
+      "badge": "جديد",
+      "color": "أسود",
+      "colorHex": "#1C1C1C",
+      "img": "img/mw4-main.jpg",
+      "gallery": [
+        "img/mw4-main.jpg",
+        "img/mw4-1.jpg",
+        "img/mw4-2.jpg"
+      ],
+      "galAlt": [],
+      "desc": "محفظة جلد طبيعي عملية، فيها ٥ جيوب للكروت وجيب عملات بكبسولة يحافظ على الفكة من غير ما تقع، ومكان واسع للكاش. خياطة ماكينة متقنة وجلد يعيش معاك وياخد طابع أجمل مع الوقت.",
+      "short": "جلد طبيعي — ٥ جيوب للكروت وجيب عملات بكبسولة ومكان للكاش.",
+      "slots": "٥ جيب للكروت + جيب عملات بكبسولة + مكان للكاش",
+      "size": "",
+      "tags": "محفظة ثنائية بايفولد bifold جيب عملات كوين كبسولة جلد طبيعي",
+      "filt": "",
+      "oos": false,
+      "variants": [
+        {
+          "color": "أسود",
+          "hex": "#1C1C1C",
+          "price": 350,
+          "old": null,
+          "oos": false,
+          "img": "img/mw4-main.jpg",
+          "gallery": [
+            "img/mw4-main.jpg",
+            "img/mw4-1.jpg",
+            "img/mw4-2.jpg"
+          ]
+        },
+        {
+          "color": "بني كريزي هورس",
+          "hex": "#6B4A35",
+          "price": 400,
+          "old": null,
+          "oos": false,
+          "img": "img/mw4-brown-main.jpg",
+          "gallery": [
+            "img/mw4-brown-main.jpg",
+            "img/mw4-brown-1b.jpg",
+            "img/mw4-brown-2b.jpg"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MCH1",
+      "en": "Nile",
+      "ar": "",
+      "cat": "card",
+      "price": 600,
+      "old": null,
+      "badge": null,
+      "color": "أسود",
+      "colorHex": "#1C1C1C",
+      "img": "img/mch1-1.jpg",
+      "gallery": [
+        "img/mch1-1.jpg",
+        "img/mch1-2.jpg",
+        "img/mch1-3.jpg",
+        "img/mch1-4.jpg"
+      ],
+      "galAlt": [],
+      "desc": "كارد هولدر Nile من الجلد الطبيعي ١٠٠٪ — ٣ جيوب للكروت وكراتة بوب أب تسع أكتر من ٥ كروت. خامات متينة تستحمل الاستخدام اليومي. صناعة مصرية من مصنع Legend — الأسطورة بتتصنّع هنا.",
+      "short": "جلد طبيعي — ٣ جيوب للكروت وكراتة بوب أب تسع أكتر من ٥ كروت.",
+      "slots": "٣ جيوب للكروت + كراتة بوب أب تسع أكتر من ٥ كروت",
+      "size": "",
+      "tags": "كراتة كارد هولدر card holder محفظة كروت بوب اب pop up جلد طبيعي",
+      "filt": "",
+      "oos": true
+    },
+    {
+      "id": "MW5",
+      "en": "Cyclops",
+      "ar": "",
+      "cat": "wallet",
+      "price": 600,
+      "old": null,
+      "badge": "جديد",
+      "color": "أسود",
+      "colorHex": "#1C1C1C",
+      "img": "img/mw5-main.jpg",
+      "gallery": [
+        "img/mw5-main.jpg",
+        "img/mw5-1.jpg",
+        "img/mw5-2.jpg",
+        "img/mw5-3.jpg",
+        "img/mw5-4.jpg"
+      ],
+      "galAlt": [],
+      "desc": "محفظة Cyclops من الجلد الطبيعي ١٠٠٪ — ٨ جيوب للكروت وقلاب شباك و٢ مكان للكاش. خامات متينة تستحمل الاستخدام اليومي. صناعة مصرية من مصنع Legend — الأسطورة بتتصنّع هنا.",
+      "short": "جلد طبيعي — ٨ جيوب للكروت وقلاب و٢ مكان للكاش.",
+      "slots": "٨ جيوب للكروت + قلاب + ٢ مكان للكاش",
+      "size": "",
+      "tags": "محفظة ثنائية بايفولد bifold قلاب شباك بطاقة جيوب مثلثة جلد طبيعي",
+      "filt": "",
+      "oos": false
+    },
+    {
+      "id": "HBM1",
+      "en": "Asgard",
+      "ar": "",
+      "cat": "bag",
+      "price": 1100,
+      "old": null,
+      "badge": "جديد",
+      "color": "بني",
+      "colorHex": "#4A3226",
+      "img": "img/hbm1-main.jpg",
+      "gallery": [
+        "img/hbm1-main.jpg",
+        "img/hbm1-1.jpg",
+        "img/hbm1-2.jpg",
+        "img/hbm1-3.jpg"
+      ],
+      "galAlt": [],
+      "desc": "هاند باج Asgard من الجلد الطبيعي ١٠٠٪ — جيب أمامي للموبايلات يسع حتى iPhone 18 Pro Max، و١٢ جيب للكروت، و٤ مساحة للاستخدامات المختلفة، ومساحة بسوستة داخلية، و٤ جيوب للكاش والاستخدامات المختلفة. صناعة مصرية من مصنع Legend — الأسطورة بتتصنّع هنا.",
+      "slots": "جيب موبايل أمامي + ١٢ جيب كروت + ٤ مساحة استخدامات مختلفة + مساحة بسوستة داخلية + ٤ جيوب كاش واستخدامات مختلفة",
+      "size": "١٩*١٢ سم",
+      "short": "جلد طبيعي — جيب موبايل أمامي و١٢ جيب كروت ومساحة بسوستة داخلية.",
+      "tags": "هاند باج شنطة يد hand bag جلد طبيعي جيب موبايل",
+      "filt": ""
+    },
+    {
+      "id": "MCH2",
+      "en": "Set",
+      "ar": "",
+      "cat": "card",
+      "price": 300,
+      "old": null,
+      "badge": "جديد",
+      "color": "أسود",
+      "colorHex": "#1C1C1C",
+      "img": "img/mch2-main.jpg",
+      "gallery": [
+        "img/mch2-main.jpg",
+        "img/mch2-2.jpg",
+        "img/mch2-3.jpg"
+      ],
+      "galAlt": [],
+      "desc": "كارد هولدر Set من الجلد الطبيعي ١٠٠٪ — ٨ جيوب للكروت في مقاس خفيف ١٠*٧ سم يتشال في أي جيب، ولوجو Legend محفور هوت ستامب. صناعة مصرية من مصنع Legend — الأسطورة بتتصنّع هنا.",
+      "slots": "٨ جيوب للكروت",
+      "size": "١٠*٧ سم",
+      "short": "جلد طبيعي — ٨ جيوب للكروت في مقاس خفيف.",
+      "tags": "كارد هولدر card holder محفظة كروت جلد طبيعي خفيف",
+      "filt": ""
+    },
+    {
+      "id": "MCH3",
+      "en": "Ammit",
+      "ar": "",
+      "cat": "card",
+      "price": 250,
+      "old": null,
+      "badge": "جديد",
+      "color": "أسود",
+      "colorHex": "#1C1C1C",
+      "img": "img/mch3-main.jpg",
+      "gallery": [
+        "img/mch3-main.jpg",
+        "img/mch3-2.jpg",
+        "img/mch3-3.jpg",
+        "img/mch3-4.jpg"
+      ],
+      "galAlt": [],
+      "desc": "كارد هولدر Ammit من الجلد الطبيعي ١٠٠٪ بنقشة كروكو — ٦ جيوب للكروت وجيب للاستخدامات المختلفة في مقاس خفيف ١٠*٨ سم يتشال في أي جيب. صناعة مصرية من مصنع Legend — الأسطورة بتتصنّع هنا.",
+      "slots": "٦ جيوب للكروت + جيب للاستخدامات المختلفة",
+      "size": "١٠*٨ سم",
+      "short": "جلد طبيعي نقشة كروكو — ٦ جيوب للكروت وجيب استخدامات مختلفة.",
+      "tags": "كارد هولدر card holder محفظة كروت كروكو croc جلد طبيعي خفيف",
+      "filt": ""
+    },
+    {
+      "id": "MW6",
+      "en": "Janus",
+      "ar": "",
+      "cat": "wallet",
+      "price": 800,
+      "old": null,
+      "badge": "جديد",
+      "color": "بني",
+      "colorHex": "#4A3226",
+      "img": "img/mw6-main.jpg",
+      "gallery": [
+        "img/mw6-main.jpg",
+        "img/mw6-2.jpg",
+        "img/mw6-3.jpg",
+        "img/mw6-4.jpg",
+        "img/mw6-5.jpg"
+      ],
+      "galAlt": [],
+      "desc": "محفظة Janus من الجلد الطبيعي ١٠٠٪ — محفظة وكراتة في نفس الوقت: ٨ جيوب للكروت ومكان للكاش، وكراتة خارجية فيها ٣ جيوب للكروت وشباك. صناعة مصرية من مصنع Legend — الأسطورة بتتصنّع هنا.",
+      "slots": "٨ جيوب للكروت + مكان للكاش + كراتة خارجية ٣ جيوب كروت وشباك",
+      "size": "١١*٩ سم",
+      "short": "جلد طبيعي — محفظة وكراتة في نفس الوقت، ٨ جيوب كروت ومكان كاش.",
+      "tags": "محفظة كراتة كارد هولدر bifold شباك جلد طبيعي",
+      "filt": ""
     }
-   ]
-  },
-  {
-   "id": "MW2",
-   "en": "Poseidon",
-   "ar": "",
-   "cat": "wallet",
-   "price": 600,
-   "old": 800,
-   "badge": "الأكثر طلبًا",
-   "color": "بني",
-   "colorHex": "#3D302E",
-   "img": "img/mw2-main.jpg",
-   "gallery": [
-    "img/mw2-main.jpg",
-    "img/mw2-1.jpg",
-    "img/mw2-2b.jpg",
-    "img/mw2-3.jpg"
-   ],
-   "galAlt": [],
-   "desc": "محفظة Poseidon من الجلد الطبيعي ١٠٠٪ — ٧ جيب للكروت + ٢ شباك ومكان للكاش. مقاس صغير يتشال في الجيب، وخامات متينة تستحمل الاستخدام اليومي. صناعة مصرية من مصنع Legend — الأسطورة بتتصنّع هنا.",
-   "short": "جلد طبيعي — ٧ جيوب للكروت وشباك ومكان للكاش.",
-   "slots": "٧ جيب للكروت +٢ شباك + مكان للكاش",
-   "size": "",
-   "tags": "محفظة ثلاثية ترايفولد trifold ثلاث طيات استراب جلد طبيعي",
-   "filt": "",
-   "oos": false,
-   "variants": [
+  ],
+  "promos": [
     {
-     "color": "بني",
-     "hex": "#3D302E",
-     "price": 600,
-     "old": 800,
-     "oos": false,
-     "img": "img/mw2-main.jpg",
-     "gallery": [
-      "img/mw2-main.jpg",
-      "img/mw2-1.jpg",
-      "img/mw2-2b.jpg",
-      "img/mw2-3.jpg"
-     ]
-    },
-    {
-     "color": "أسود",
-     "hex": "#1C1C1C",
-     "price": 600,
-     "old": 800,
-     "oos": false,
-     "img": "img/mw2-black-main.jpg",
-     "gallery": [
-      "img/mw2-black-main.jpg",
-      "img/mw2-black-1.jpg",
-      "img/mw2-black-2.jpg"
-     ]
-    },
-    {
-     "color": "هافان",
-     "hex": "#B08968",
-     "price": 600,
-     "old": 800,
-     "oos": false,
-     "img": "img/mw2-havana-main.jpg",
-     "gallery": [
-      "img/mw2-havana-main.jpg",
-      "img/mw2-havana-1.jpg",
-      "img/mw2-havana-2.jpg",
-      "img/mw2-havana-3.jpg"
-     ]
+      "code": "FREESHIPPING",
+      "type": "freeship",
+      "value": 0,
+      "active": "yes",
+      "cap": 10,
+      "govs": [
+        "القاهرة",
+        "الجيزة"
+      ]
     }
-   ]
-  },
-  {
-   "id": "MW3",
-   "en": "Osiris",
-   "ar": "",
-   "cat": "wallet",
-   "price": 700,
-   "old": null,
-   "badge": null,
-   "color": "بني",
-   "colorHex": "#3D302E",
-   "img": "img/mw3-main.jpg",
-   "gallery": [
-    "img/mw3-main.jpg",
-    "img/mw3-1.jpg",
-    "img/mw3-4.jpg",
-    "img/mw3-2.jpg",
-    "img/mw3-3.jpg"
-   ],
-   "galAlt": [],
-   "desc": "محفظة Osiris من الجلد الطبيعي ١٠٠٪ — ١٣ جيب للكروت وشباك قلاب شفاف للبطاقة و٢ جيب للكاش. خامات متينة تستحمل الاستخدام اليومي. صناعة مصرية من مصنع Legend — الأسطورة بتتصنّع هنا.",
-   "short": "جلد طبيعي — ١٣ جيب للكروت وشباك قلاب شفاف وجيبين للكاش.",
-   "slots": "١٣ جيب للكروت + شباك قلاب شفاف + ٢ جيب للكاش",
-   "size": "",
-   "tags": "محفظة ثنائية بايفولد bifold قلاب شباك شفاف بطاقة جلد طبيعي",
-   "filt": "",
-   "oos": true
-  },
-  {
-   "id": "MW4",
-   "en": "Hades",
-   "ar": "",
-   "cat": "wallet",
-   "price": 350,
-   "old": null,
-   "badge": "جديد",
-   "color": "أسود",
-   "colorHex": "#1C1C1C",
-   "img": "img/mw4-main.jpg",
-   "gallery": [
-    "img/mw4-main.jpg",
-    "img/mw4-1.jpg",
-    "img/mw4-2.jpg"
-   ],
-   "galAlt": [],
-   "desc": "محفظة جلد طبيعي عملية، فيها ٥ جيوب للكروت وجيب عملات بكبسولة يحافظ على الفكة من غير ما تقع، ومكان واسع للكاش. خياطة ماكينة متقنة وجلد يعيش معاك وياخد طابع أجمل مع الوقت.",
-   "short": "جلد طبيعي — ٥ جيوب للكروت وجيب عملات بكبسولة ومكان للكاش.",
-   "slots": "٥ جيب للكروت + جيب عملات بكبسولة + مكان للكاش",
-   "size": "",
-   "tags": "محفظة ثنائية بايفولد bifold جيب عملات كوين كبسولة جلد طبيعي",
-   "filt": "",
-   "oos": false,
-   "variants": [
-    {
-     "color": "أسود",
-     "hex": "#1C1C1C",
-     "price": 350,
-     "old": null,
-     "oos": false,
-     "img": "img/mw4-main.jpg",
-     "gallery": [
-      "img/mw4-main.jpg",
-      "img/mw4-1.jpg",
-      "img/mw4-2.jpg"
-     ]
-    },
-    {
-     "color": "بني كريزي هورس",
-     "hex": "#6B4A35",
-     "price": 400,
-     "old": null,
-     "oos": false,
-     "img": "img/mw4-brown-main.jpg",
-     "gallery": [
-      "img/mw4-brown-main.jpg",
-      "img/mw4-brown-1b.jpg",
-      "img/mw4-brown-2b.jpg"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "MCH1",
-   "en": "Nile",
-   "ar": "",
-   "cat": "card",
-   "price": 600,
-   "old": null,
-   "badge": null,
-   "color": "أسود",
-   "colorHex": "#1C1C1C",
-   "img": "img/mch1-1.jpg",
-   "gallery": [
-    "img/mch1-1.jpg",
-    "img/mch1-2.jpg",
-    "img/mch1-3.jpg",
-    "img/mch1-4.jpg"
-   ],
-   "galAlt": [],
-   "desc": "كارد هولدر Nile من الجلد الطبيعي ١٠٠٪ — ٣ جيوب للكروت وكراتة بوب أب تسع أكتر من ٥ كروت. خامات متينة تستحمل الاستخدام اليومي. صناعة مصرية من مصنع Legend — الأسطورة بتتصنّع هنا.",
-   "short": "جلد طبيعي — ٣ جيوب للكروت وكراتة بوب أب تسع أكتر من ٥ كروت.",
-   "slots": "٣ جيوب للكروت + كراتة بوب أب تسع أكتر من ٥ كروت",
-   "size": "",
-   "tags": "كراتة كارد هولدر card holder محفظة كروت بوب اب pop up جلد طبيعي",
-   "filt": "",
-   "oos": true
-  },
-  {
-   "id": "MW5",
-   "en": "Cyclops",
-   "ar": "",
-   "cat": "wallet",
-   "price": 600,
-   "old": null,
-   "badge": "جديد",
-   "color": "أسود",
-   "colorHex": "#1C1C1C",
-   "img": "img/mw5-main.jpg",
-   "gallery": [
-    "img/mw5-main.jpg",
-    "img/mw5-1.jpg",
-    "img/mw5-2.jpg",
-    "img/mw5-3.jpg",
-    "img/mw5-4.jpg"
-   ],
-   "galAlt": [],
-   "desc": "محفظة Cyclops من الجلد الطبيعي ١٠٠٪ — ٨ جيوب للكروت وقلاب شباك و٢ مكان للكاش. خامات متينة تستحمل الاستخدام اليومي. صناعة مصرية من مصنع Legend — الأسطورة بتتصنّع هنا.",
-   "short": "جلد طبيعي — ٨ جيوب للكروت وقلاب و٢ مكان للكاش.",
-   "slots": "٨ جيوب للكروت + قلاب + ٢ مكان للكاش",
-   "size": "",
-   "tags": "محفظة ثنائية بايفولد bifold قلاب شباك بطاقة جيوب مثلثة جلد طبيعي",
-   "filt": "",
-   "oos": false
-  }
- ],
- "promos": [
-  {
-   "code": "FREESHIPPING",
-   "type": "freeship",
-   "value": 0,
-   "active": "yes",
-   "cap": 10,
-   "govs": [
-    "القاهرة",
-    "الجيزة"
-   ]
-  }
- ]
+  ]
 }

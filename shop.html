@@ -109,6 +109,11 @@ nav.main a:hover{background:var(--surface2)}
 .toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
 .toolbar select{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:10px;padding:0 12px;font-weight:700;font-size:14px}
 .toolbar .count{color:var(--muted);font-size:13px;font-weight:700}
+.avail-toggle{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:999px;padding:0 16px;min-height:44px;font-weight:800;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:background .22s ease,color .22s ease,border-color .22s ease}
+.avail-toggle::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px rgba(200,176,106,.25);flex:none}
+.avail-toggle:hover{background:rgba(46,51,32,.08)}
+.avail-toggle[aria-pressed="true"]{background:var(--olive);color:#f5efdc;border-color:var(--olive)}
+.avail-toggle[aria-pressed="true"]::before{background:var(--gold)}
 
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:transform .18s ease, box-shadow .18s ease}
@@ -408,6 +413,7 @@ a.card-img{display:block;text-decoration:none}
       <option value="high">السعر: من الأعلى للأقل</option>
       <option value="name">الاسم أبجدياً</option>
     </select>
+    <button type="button" class="avail-toggle" id="availToggle" aria-pressed="false">المتوفر بس</button>
   </div>
 
   <div id="secAll" style="display:none">
@@ -570,7 +576,7 @@ function loadFromSheet(){
 var cart = {}; try{ cart = JSON.parse(localStorage.getItem("legend_cart")||"{}")||{}; }catch(e){ cart = {}; } // key: id -> {id,qty}
 var saved = {}; try{ saved = JSON.parse(localStorage.getItem("legend_saved")||"{}")||{}; }catch(e){ saved = {}; } // الموديلات المحفوظة في الجلسة دي: id -> true
 loadFromSheet();
-var activeFilter = "all", searchTerm = "", sortBy = "featured";
+var activeFilter = "all", searchTerm = "", sortBy = "featured", availOnly = false;
 var modalId = null, modalQty = 1, modalGal = 0, modalVar = 0, modalGalList = [];
 var lbList = [], lbIdx = 0, lbAlts = [];
 
@@ -662,8 +668,10 @@ function colorDotsHTML(p){
 }
 function badgeHas(p, words){ if(!p.badge) return false; var b = (""+p.badge).toLowerCase(); for(var i=0;i<words.length;i++) if(b.indexOf(words[i])!==-1) return true; return false; }
 function badgeText(p){ if(p.old && p.price && p.old>p.price){ var pct = Math.round((p.old-p.price)/p.old*100); if(pct>0) return "خصم " + pct.toLocaleString("ar-EG") + "٪"; } return p.badge; }
+function availRank(p){ return p.oos ? 2 : (p.soon ? 1 : 0); }
 function render(){
   var list = PRODUCTS.filter(function(p){
+    if(availOnly && (p.oos || p.soon)) return false;
     if(activeFilter==="sale" && !p.old) return false;
     if(activeFilter==="saved" && !saved[p.id]) return false;
     if(activeFilter==="new" && !badgeHas(p, ["جديد","new"])) return false;
@@ -674,9 +682,15 @@ function render(){
     }
     return true;
   });
-  if(sortBy==="low") list.sort(function(a,b){return a.price-b.price});
-  if(sortBy==="high") list.sort(function(a,b){return b.price-a.price});
-  if(sortBy==="name") list.sort(function(a,b){return a.en.localeCompare(b.en)});
+  /* المتوفر فوق دايمًا، بعده قريبًا، ونفذت الكمية تحت — وترتيب السعر/الاسم جوه كل مجموعة */
+  list = list.map(function(p, i){ return { p: p, i: i }; }).sort(function(a, b){
+    var r = availRank(a.p) - availRank(b.p);
+    if(r) return r;
+    if(sortBy==="low") return (a.p.price - b.p.price) || (a.i - b.i);
+    if(sortBy==="high") return (b.p.price - a.p.price) || (a.i - b.i);
+    if(sortBy==="name") return a.p.en.localeCompare(b.p.en) || (a.i - b.i);
+    return a.i - b.i;
+  }).map(function(x){ return x.p; });
   var mixed = (activeFilter==="all" || activeFilter==="new" || activeFilter==="sale");
   document.getElementById("secAll").style.display = mixed && list.length ? "" : "none";
   if(mixed){
@@ -932,6 +946,11 @@ document.getElementById("searchInput").addEventListener("input", function(){
   __searchT = setTimeout(function(){ searchTerm = v.trim(); render(); }, 350);
 });
 document.getElementById("sortSel").addEventListener("change", function(){ sortBy = this.value; render(); });
+document.getElementById("availToggle").addEventListener("click", function(){
+  availOnly = !availOnly;
+  this.setAttribute("aria-pressed", String(availOnly));
+  render();
+});
 document.getElementById("cartBtn").addEventListener("click", openDrawer);
 document.getElementById("closeDrawer").addEventListener("click", closeDrawer);
 document.getElementById("overlay").addEventListener("click", closeDrawer);
