@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T13:20:59.372865+00:00",
+  "generated_at": "2026-12-19T16:26:39.711363+00:00",
   "source": "legend-shop-products sheet — manual snapshot, update only on Amgad's word",
   "products": [
     {
@@ -280,7 +280,7 @@
       "cat": "bag",
       "price": 1100,
       "old": null,
-      "badge": "جديد",
+      "badge": null,
       "color": "بني",
       "colorHex": "#4A3226",
       "img": "img/hbm1-main.jpg",
@@ -296,7 +296,8 @@
       "size": "١٩*١٢ سم",
       "short": "جلد طبيعي — جيب موبايل أمامي و١٢ جيب كروت ومساحة بسوستة داخلية.",
       "tags": "هاند باج شنطة يد hand bag جلد طبيعي جيب موبايل",
-      "filt": ""
+      "filt": "",
+      "oos": true
     },
     {
       "id": "MCH2",
@@ -305,7 +306,7 @@
       "cat": "card",
       "price": 300,
       "old": null,
-      "badge": "جديد",
+      "badge": null,
       "color": "أسود",
       "colorHex": "#1C1C1C",
       "img": "img/mch2-main.jpg",
@@ -320,7 +321,8 @@
       "size": "١٠*٧ سم",
       "short": "جلد طبيعي — ٨ جيوب للكروت في مقاس خفيف.",
       "tags": "كارد هولدر card holder محفظة كروت جلد طبيعي خفيف",
-      "filt": ""
+      "filt": "",
+      "oos": true
     },
     {
       "id": "MCH3",
@@ -329,7 +331,7 @@
       "cat": "card",
       "price": 250,
       "old": null,
-      "badge": "جديد",
+      "badge": null,
       "color": "أسود",
       "colorHex": "#1C1C1C",
       "img": "img/mch3-main.jpg",
@@ -345,7 +347,8 @@
       "size": "١٠*٨ سم",
       "short": "جلد طبيعي نقشة كروكو — ٦ جيوب للكروت وجيب استخدامات مختلفة.",
       "tags": "كارد هولدر card holder محفظة كروت كروكو croc جلد طبيعي خفيف",
-      "filt": ""
+      "filt": "",
+      "oos": true
     },
     {
       "id": "MW6",
@@ -354,7 +357,7 @@
       "cat": "wallet",
       "price": 800,
       "old": null,
-      "badge": "جديد",
+      "badge": null,
       "color": "بني",
       "colorHex": "#4A3226",
       "img": "img/mw6-main.jpg",
@@ -371,7 +374,8 @@
       "size": "١١*٩ سم",
       "short": "جلد طبيعي — محفظة وكراتة في نفس الوقت، ٨ جيوب كروت ومكان كاش.",
       "tags": "محفظة كراتة كارد هولدر bifold شباك جلد طبيعي",
-      "filt": ""
+      "filt": "",
+      "oos": true
     }
   ],
   "promos": [
