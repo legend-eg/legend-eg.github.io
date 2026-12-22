@@ -44,7 +44,7 @@ a{color:inherit}
 /* announcement */
 .free-ship{max-width:1200px;margin:16px auto 0;padding:0 16px}
 .free-ship-in{background:var(--olive);color:#f5efdc;border:1px solid var(--gold);border-radius:14px;padding:14px 18px;text-align:center;font-weight:800;font-size:15px;line-height:1.7}
-.free-ship code{direction:ltr;unicode-bidi:embed;background:var(--gold);color:#23261a;border-radius:8px;padding:2px 10px;font-family:inherit;font-weight:900;letter-spacing:.06em;white-space:nowrap}
+.free-ship code{direction:ltr;unicode-bidi:embed;background:none;color:var(--gold);border-radius:0;padding:0;font-family:inherit;font-weight:900;letter-spacing:.04em;white-space:nowrap}
 .free-ship .free-ship-note{display:block;font-size:13px;font-weight:700;color:#d8d2ba}
 @media (max-width:560px){.free-ship-in{font-size:14px;padding:12px 14px}}
 
@@ -343,7 +343,6 @@ footer{margin-top:36px}
     <nav class="main">
       <a href="index.html">الرئيسية</a>
       <a href="shop.html">المتجر</a>
-      <a href="custom.html">بنصنعلك مخصوص</a>
       <a href="policies.html">الشحن والاسترجاع</a>
     </nav>
     <div class="header-actions">
@@ -365,7 +364,7 @@ footer{margin-top:36px}
       <p>كل قطعة من جلد طبيعي ١٠٠٪، بتتقطّع وتتخيّط في مصنعنا هنا في مصر. اختار موديلك واطلبه دلوقتي في دقيقة.</p>
       <div class="hero-cta">
         <a class="btn btn-gold btn-hero" href="shop.html">تسوّق دلوقتي <span class="arr">←</span></a>
-        <a class="btn btn-outline" href="#custom">عايز تصنيع للبراند بتاعك؟</a>
+        <a class="btn btn-outline" href="#secBest">شوف الأكثر طلبًا</a>
       </div>
       <div class="hero-stats">
         <div><b>+١٠</b><span>براند بنصنّع لهم</span></div>
@@ -399,12 +398,7 @@ footer{margin-top:36px}
 </section>
 
 <!-- FEATURES -->
-<section class="features" id="custom">
-  <div class="feature dark">
-    <h3>بنصنعلك مخصوص</h3>
-    <p>عايز قطعة معمولة مخصوص ليك أو للبراند بتاعك؟ إحنا مصنع بينفّذ طلبات تصنيع خاصة، بموديلك الخاص ولوجو البراند بتاعك بالطباعة الحرارية.</p>
-    <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-gold" href="custom.html">بنصنعلك مخصوص</a><a class="btn" href="brand.html" style="border:1px solid var(--gold);color:var(--gold)">اعرف شروط التصنيع</a></div>
-  </div>
+<section class="features" style="grid-template-columns:minmax(0,760px);justify-content:center">
   <div class="feature">
     <img class="feature-img" src="img/legend-emboss.jpg" alt="شعار Legend محفور على الجلد الطبيعي" loading="lazy">
     <h3>ليه ليجند؟</h3>

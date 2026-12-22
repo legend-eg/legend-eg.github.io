@@ -147,7 +147,10 @@ nav.main a:hover{background:var(--surface2)}
 
 .add-btn{margin-top:8px;background:transparent;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px;font-weight:800;font-size:13.5px;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;cursor:pointer}
 .notify-btn{margin-top:8px;background:#25d366;color:#fff;border-radius:12px;padding:13px;font-weight:900;font-size:14.5px;display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:50px;text-align:center;text-decoration:none;cursor:pointer}
-.b2b-btn{margin-top:8px;background:transparent;color:#7d6414;border:1.5px solid var(--gold);border-radius:12px;padding:13px;font-weight:900;font-size:14.5px;display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;text-align:center;text-decoration:none;cursor:pointer}
+.p-trust{margin-top:12px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:7px;font-size:13.5px;font-weight:700}
+.p-trust div{display:flex;gap:8px;align-items:center}
+.p-trust svg{color:var(--gold2);flex:none}
+.p-trust code{direction:ltr;unicode-bidi:embed;background:none;color:var(--gold2);border-radius:0;padding:0;font-family:inherit;font-weight:900;letter-spacing:.04em;white-space:nowrap}
 .empty{display:none;text-align:center;padding:50px 20px;color:var(--muted);font-weight:700}
 
 /* policies */
@@ -408,7 +411,6 @@ a.card-img{display:block;text-decoration:none}
     <nav class="main">
       <a href="index.html">الرئيسية</a>
       <a href="shop.html">المتجر</a>
-      <a href="custom.html">بنصنعلك مخصوص</a>
       <a href="policies.html">الشحن والاسترجاع</a>
     </nav>
     <div class="header-actions">
@@ -452,7 +454,11 @@ a.card-img{display:block;text-decoration:none}
         <p class="desc" id="pSoon" style="display:none;font-weight:800">قريبًا — الموديل ده لسه هيتوفر.</p>
         <p class="desc" id="pOos" style="display:none;font-weight:800">نفذت الكمية — الموديل ده غير متاح حاليًا.</p>
         <a class="notify-btn" id="pNotify" href="#" target="_blank" rel="noopener" style="display:none">بلغني لما يتوفر</a>
-        <a class="b2b-btn" id="pB2b" href="#" style="display:none">متاح تصنيعه بإسم البراند بتاعك</a>
+        <div class="p-trust" id="pTrust" style="display:none" aria-label="مزايا الشراء">
+          <div><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m5 13 4 4L19 7"/></svg> الدفع عند الاستلام</div>
+          <div><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m5 13 4 4L19 7"/></svg> ضمان عيوب الصناعة واسترجاع خلال ١٠ أيام</div>
+          <div><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m5 13 4 4L19 7"/></svg> الشحن حسب المحافظة — وشحن مجاني للقاهرة والجيزة بكود <code>FREESHIPPING</code></div>
+        </div>
         <div class="p-tools">
           <button class="p-tool" id="pSave" type="button" aria-label="حفظ الموديل" title="حفظ الموديل"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
           <button class="p-tool" id="pShare" type="button" aria-label="مشاركة الموديل" title="مشاركة الموديل"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg></button>
@@ -740,7 +746,7 @@ function renderProduct(){
     document.getElementById("buyArea").style.display = "none";
     document.getElementById("pSoon").style.display = "";
     document.getElementById("pOos").style.display = "none";
-    document.getElementById("pB2b").style.display = "none";
+    document.getElementById("pTrust").style.display = "none";
     document.getElementById("pNotify").style.display = "none";
   } else if(v.oos){
     document.getElementById("buyArea").style.display = "";
@@ -753,9 +759,7 @@ function renderProduct(){
     document.getElementById("pOrder").style.display = "none";
     document.getElementById("pAdd").style.display = "none";
     document.getElementById("pWa").style.display = "none";
-    var b2bEl = document.getElementById("pB2b");
-    b2bEl.style.display = "";
-    b2bEl.href = "brand.html?model=" + p.id + "&name=" + encodeURIComponent(p.en);
+    document.getElementById("pTrust").style.display = "";
     var notifyEl = document.getElementById("pNotify");
     notifyEl.style.display = "";
     notifyEl.href = "https://wa.me/" + WA + "?text=" + encodeURIComponent("أهلاً Legend، عايز أعرف لما موديل " + p.en + " يتوفر تاني، بلغوني من فضلكم");
@@ -764,9 +768,7 @@ function renderProduct(){
     document.getElementById("pSoon").style.display = "none";
     document.getElementById("pOos").style.display = "none";
     document.getElementById("pNotify").style.display = "none";
-    var b2bLive = document.getElementById("pB2b");
-    b2bLive.style.display = "";
-    b2bLive.href = "brand.html?model=" + p.id + "&name=" + encodeURIComponent(p.en);
+    document.getElementById("pTrust").style.display = "";
     document.getElementById("qtyRow").style.display = "";
     document.getElementById("pOrder").style.display = "";
     document.getElementById("pAdd").style.display = "";
