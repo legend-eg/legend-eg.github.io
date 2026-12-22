@@ -271,6 +271,23 @@ button,.chip,.thumbs button{touch-action:manipulation;-webkit-tap-highlight-colo
 .lb-thumbs button.sel{border-color:var(--gold)}
 .lb-thumbs button img{width:100%;height:100%;object-fit:cover}
 #mImg{cursor:zoom-in}
+
+/* image zoom (pinch / double-tap / pan) */
+.lb-stage{overflow:hidden;touch-action:none;position:relative}
+.lb-stage img{transform-origin:center center;will-change:transform;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;touch-action:none;cursor:zoom-in}
+.lb-stage img.zoomed{cursor:grab}
+.lb-stage img.zoomed:active{cursor:grabbing}
+.lb-hint{font-size:11px;font-weight:700;color:rgba(233,227,203,.75)}
+#pImg{cursor:zoom-in}
+.zoom-hint{position:absolute;bottom:10px;inset-inline-end:10px;z-index:3;background:rgba(20,22,14,.72);color:#f5efdc;border:1px solid rgba(200,176,106,.6);border-radius:999px;padding:5px 11px;font-size:11.5px;font-weight:800;pointer-events:none}
+.modal-media{position:relative}
+
+.lightbox{background:#080906}
+.lb-bar{flex-wrap:wrap;background:#080906}
+#lbCount{white-space:nowrap}
+.lb-thumbs{max-width:100%;overflow-x:auto}
+
+
 .fs-hint{font-size:11px;font-weight:800;color:var(--muted);align-self:center}
 
 @media (max-width:960px){
@@ -374,6 +391,11 @@ a.card-img{display:block;text-decoration:none}
 .p-thumbs button.on{border-color:var(--gold)}
 .p-thumbs img{width:100%;height:100%;object-fit:cover;display:block}
 .p-info h1{margin:4px 0 8px;font-size:26px}
+#pDesc{white-space:pre-line}
+.p-benefits{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.p-benefits:empty{display:none}
+.p-benefit{display:inline-flex;align-items:center;gap:6px;background:rgba(200,176,106,.16);border:1px solid var(--gold);color:var(--text);border-radius:999px;padding:6px 13px;font-size:13px;font-weight:800}
+.p-benefit svg{color:var(--gold2);flex:none}
 .p-specs{display:grid;gap:6px;margin:12px 0;font-size:14.5px}
 .p-specs div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
 .qty-row{display:flex;align-items:center;gap:12px;margin:14px 0;font-weight:800}
@@ -407,12 +429,13 @@ a.card-img{display:block;text-decoration:none}
   <div id="pWrap" style="display:none">
     <div class="p-grid">
       <div>
-        <div class="p-main" id="pMain"><img id="pImg" src="" alt=""><span class="badge" id="pBadge" style="display:none"></span></div>
+        <div class="p-main" id="pMain"><img id="pImg" src="" alt="" role="button" tabindex="0" title="اضغط لعرض الصورة بملء الشاشة" aria-label="عرض الصورة بملء الشاشة"><span class="zoom-hint">🔍 دوس للتكبير</span><span class="badge" id="pBadge" style="display:none"></span></div>
         <div class="p-thumbs" id="pThumbs"></div>
       </div>
       <div class="p-info">
         <span class="code" id="pCode"></span>
         <h1><span class="en" id="pName"></span></h1>
+        <div class="p-benefits" id="pBenefits"></div>
         <p class="desc" id="pShort"></p>
         <h2 class="p-desc-title" id="pDescTitle" style="display:none">وصف المنتج</h2>
         <p class="desc" id="pDesc"></p>
@@ -454,6 +477,17 @@ a.card-img{display:block;text-decoration:none}
   </div>
   <div class="copyright">© ٢٠٢٦ Legend — كل الأسعار بالجنيه المصري. • <a href="policies.html" style="color:inherit;text-decoration:underline">سياسة الشحن والاسترجاع</a></div>
 </footer>
+<!-- LIGHTBOX (fullscreen image viewer) -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="عارض الصور بملء الشاشة">
+  <button class="lb-btn lb-close" id="lbClose" aria-label="إغلاق العارض">✕</button>
+  <button class="lb-btn lb-prev" id="lbPrev" aria-label="الصورة السابقة">‹</button>
+  <button class="lb-btn lb-next" id="lbNext" aria-label="الصورة التالية">›</button>
+  <div class="lb-stage"><img id="lbImg" src="" alt="صورة الموديل بملء الشاشة" draggable="false"></div>
+  <div class="lb-bar">
+    <span id="lbCount"></span><span class="lb-hint">قرّب بإصبعين أو دوس مرتين للتكبير</span>
+    <div class="lb-thumbs" id="lbThumbs"></div>
+  </div>
+</div>
 <div class="overlay" id="overlay"></div>
 <aside class="drawer" id="drawer" aria-label="سلة التسوق">
   <div class="drawer-head">
@@ -622,6 +656,30 @@ function renderColorPicker(p){
   var btns = box.querySelectorAll("[data-pvar]");
   for(var i=0;i<btns.length;i++) btns[i].addEventListener("click", function(){ selVar = parseInt(this.getAttribute("data-pvar"), 10); renderProduct(); });
 }
+var BENEFITS = {
+  "Cyclops": ["تصميم مختلف", "مساحة واسعة للكاش"],
+  "Hades": ["تصميم كاجوال خفيف", "جلد فاخر بدون بطانة"],
+  "Poseidon": ["مريح في الجيب", "مساحة كبيرة للكاش"],
+  "Thor": ["تصميم مميز بالزوايا الدائرية", "جلد فاخر"],
+  "Osiris": ["١٣ جيب للكروت", "جيبين للكاش"],
+  "Nile": ["بوب أب سريع للكروت", "يسع أكتر من ٥ كروت"],
+  "Asgard": ["جيب موبايل أمامي", "مساحة بسوستة داخلية"],
+  "Set": ["خفيف في أي جيب", "٨ جيوب للكروت"],
+  "Ammit": ["نقشة كروكو مميزة", "مقاس خفيف"],
+  "Janus": ["محفظة وكراتة في واحد", "كراتة خارجية بشباك"]
+};
+var BENEFITS_BY_COLOR = {
+  "Thor|بني مشحم": ["تصميم مميز بالزوايا الدائرية", "جلد فاخر مشحم"],
+  "Thor|هافان": ["تصميم مميز بالزوايا الدائرية", "جلد محبب مميز"]
+};
+function renderBenefits(p, v){
+  var box = document.getElementById("pBenefits");
+  if(!box) return;
+  var list = BENEFITS_BY_COLOR[p.en + "|" + (v ? v.color : "")] || BENEFITS[p.en] || [];
+  box.innerHTML = list.map(function(b){
+    return '<span class="p-benefit"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>' + b + '</span>';
+  }).join("");
+}
 try{ pid = new URLSearchParams(location.search).get("id"); }catch(e){}
 function renderSaveBtn(){
   var b = document.getElementById("pSave");
@@ -650,6 +708,7 @@ function renderProduct(){
   empty.style.display = "none"; wrap.style.display = "";
   document.title = p.en + " — " + catName(p.cat) + " جلد طبيعي | Legend Shop";
   var gal = galleryOfV(v);
+  curGalList = gal; curGalIdx = 0;
   var main = document.getElementById("pImg");
   var pMain = document.getElementById("pMain");
   main.onload = function(){ if(main.naturalWidth){ var r = main.naturalWidth / main.naturalHeight; if(r < 0.75) r = 0.75; if(r > 1.9) r = 1.9; pMain.style.aspectRatio = r + " / 1"; } };
@@ -661,11 +720,13 @@ function renderProduct(){
   var tb = th.querySelectorAll("[data-th]");
   for(var i=0;i<tb.length;i++) tb[i].addEventListener("click", function(){
     var ix = parseInt(this.getAttribute("data-th"), 10);
+    curGalIdx = ix;
     main.src = gal[ix]; main.alt = galleryAlt(p, ix);
     for(var j=0;j<tb.length;j++) tb[j].classList.toggle("on", j===ix);
   });
   document.getElementById("pCode").textContent = catName(p.cat);
   document.getElementById("pName").textContent = p.en;
+  renderBenefits(p, v);
   document.getElementById("pShort").textContent = p.short || "";
   document.getElementById("pDesc").textContent = p.desc || "";
   document.getElementById("pDescTitle").style.display = p.desc ? "" : "none";
@@ -762,6 +823,127 @@ document.getElementById("formToggle").addEventListener("click", function(){ wind
 document.getElementById("drawerPolicyLink").addEventListener("click", function(){ closeDrawer(); });
 var si = document.getElementById("searchInput");
 if(si) si.addEventListener("change", function(){ window.location.href = "shop.html"; });
+
+
+/* lightbox */
+var lbList = [], lbIdx = 0, lbAlts = [], curGalList = [], curGalIdx = 0;
+function openLightbox(list, idx, alts){
+  lbList = list; lbAlts = alts || []; lbIdx = idx || 0;
+  showLb();
+  document.getElementById("lightbox").classList.add("show");
+  document.body.style.overflow = "hidden";
+}
+function showLb(){
+  if(window.lbResetZoom) lbResetZoom();
+  var img = document.getElementById("lbImg");
+  img.src = lbList[lbIdx];
+  img.alt = lbAlts[lbIdx] || "صورة الموديل بملء الشاشة";
+  document.getElementById("lbCount").textContent = (lbIdx+1) + " / " + lbList.length;
+  var multi = lbList.length > 1;
+  document.getElementById("lbPrev").style.display = multi ? "grid" : "none";
+  document.getElementById("lbNext").style.display = multi ? "grid" : "none";
+  var box = document.getElementById("lbThumbs");
+  box.innerHTML = multi ? lbList.map(function(src, i){
+    return '<button data-lb="'+i+'" class="'+(i===lbIdx?"sel":"")+'" aria-label="الصورة '+(i+1)+'"><img src="'+src+'" alt="" loading="lazy"></button>';
+  }).join("") : "";
+  var els = box.querySelectorAll("[data-lb]");
+  for(var n=0;n<els.length;n++) els[n].addEventListener("click", function(){ lbIdx = parseInt(this.getAttribute("data-lb"), 10); showLb(); });
+}
+function lbStep(d){ if(!lbList.length) return; lbIdx = (lbIdx + d + lbList.length) % lbList.length; showLb(); }
+function closeLightbox(){ document.getElementById("lightbox").classList.remove("show"); document.body.style.overflow = ""; }
+function lbOpen(){ return document.getElementById("lightbox").classList.contains("show"); }
+function openFromProduct(){
+  if(!cur) return;
+  var gal = curGalList.length ? curGalList : galleryOfV(curVar()), alts = [];
+  for(var i=0;i<gal.length;i++) alts.push(galleryAlt(cur, i));
+  openLightbox(gal, curGalIdx, alts);
+}
+document.getElementById("pImg").addEventListener("click", openFromProduct);
+document.getElementById("pImg").addEventListener("keydown", function(e){ if(e.key==="Enter" || e.key===" "){ e.preventDefault(); openFromProduct(); } });
+document.getElementById("lbClose").addEventListener("click", closeLightbox);
+document.getElementById("lbPrev").addEventListener("click", function(){ lbStep(1); });
+document.getElementById("lbNext").addEventListener("click", function(){ lbStep(-1); });
+document.getElementById("lightbox").addEventListener("click", function(e){ if(e.target===this) closeLightbox(); });
+document.addEventListener("keydown", function(e){
+  if(!lbOpen()) return;
+  if(e.key==="Escape") closeLightbox();
+  else if(e.key==="ArrowLeft") lbStep(1);
+  else if(e.key==="ArrowRight") lbStep(-1);
+});
+
+/* lightbox zoom: pinch / double-tap / pan / swipe */
+var lbScale=1, lbTx=0, lbTy=0;
+function lbApply(){
+  var img=document.getElementById("lbImg");
+  img.style.transform="translate("+lbTx+"px,"+lbTy+"px) scale("+lbScale+")";
+  img.classList.toggle("zoomed", lbScale>1.01);
+}
+function lbResetZoom(){ lbScale=1; lbTx=0; lbTy=0; lbApply(); }
+function lbClampPan(){
+  var stage=document.querySelector(".lb-stage"); if(!stage) return;
+  var mx=Math.max(0,(lbScale-1)*stage.clientWidth/2), my=Math.max(0,(lbScale-1)*stage.clientHeight/2);
+  lbTx=Math.max(-mx,Math.min(mx,lbTx)); lbTy=Math.max(-my,Math.min(my,lbTy));
+}
+function lbToggleZoom(){
+  if(lbScale>1.01){ lbResetZoom(); }
+  else { lbScale=2.5; lbTx=0; lbTy=0; lbApply(); }
+}
+(function(){
+  var stage=document.querySelector(".lb-stage"); if(!stage) return;
+  var pointers={}, pCount=0, startDist=0, startScale=1, lastMid=null, downX=0, downY=0, downT=0, moved=0, lastTapT=0, lastX=0, lastY=0;
+  function dist(a,b){ var dx=a.x-b.x, dy=a.y-b.y; return Math.sqrt(dx*dx+dy*dy); }
+  function mid(a,b){ return {x:(a.x+b.x)/2, y:(a.y+b.y)/2}; }
+  function pts(){ var r=[]; for(var k in pointers) r.push(pointers[k]); return r; }
+  stage.addEventListener("pointerdown", function(e){
+    try{ if(stage.setPointerCapture && e.pointerId!==undefined) stage.setPointerCapture(e.pointerId); }catch(err){}
+    pointers[e.pointerId]={x:e.clientX,y:e.clientY}; pCount=Object.keys(pointers).length;
+    downX=lastX=e.clientX; downY=lastY=e.clientY; downT=Date.now(); moved=0;
+    if(pCount===2){ var p=pts(); startDist=dist(p[0],p[1])||1; startScale=lbScale; lastMid=mid(p[0],p[1]); }
+  });
+  stage.addEventListener("pointermove", function(e){
+    if(!pointers[e.pointerId]) return;
+    pointers[e.pointerId]={x:e.clientX,y:e.clientY};
+    var p=pts();
+    if(p.length===2){
+      var d=dist(p[0],p[1]), m=mid(p[0],p[1]);
+      lbScale=Math.max(1,Math.min(4,startScale*d/startDist));
+      if(lastMid){ lbTx+=m.x-lastMid.x; lbTy+=m.y-lastMid.y; }
+      lastMid=m; moved=99;
+      if(lbScale<=1.01){ lbTx=0; lbTy=0; }
+      lbClampPan(); lbApply();
+    } else if(p.length===1){
+      var dx=e.clientX-lastX, dy=e.clientY-lastY;
+      moved+=Math.abs(dx)+Math.abs(dy);
+      if(lbScale>1.01){ lbTx+=dx; lbTy+=dy; lbClampPan(); lbApply(); }
+      lastX=e.clientX; lastY=e.clientY;
+    }
+    e.preventDefault();
+  }, {passive:false});
+  function endPointer(e){
+    var wasCount=Object.keys(pointers).length;
+    delete pointers[e.pointerId];
+    if(wasCount===1){
+      var dt=Date.now()-downT, dx=e.clientX-downX;
+      if(moved<12 && dt<350){
+        var now=Date.now();
+        if(now-lastTapT<320){ lbToggleZoom(); lastTapT=0; }
+        else lastTapT=now;
+      } else if(lbScale<=1.01 && Math.abs(dx)>45){
+        lbStep(dx<0?1:-1);
+      }
+    }
+    if(Object.keys(pointers).length<2){ startDist=0; lastMid=null; }
+    if(lbScale<1.05 && lbScale>1){ lbResetZoom(); }
+  }
+  stage.addEventListener("pointerup", endPointer);
+  stage.addEventListener("pointercancel", endPointer);
+  stage.addEventListener("wheel", function(e){
+    e.preventDefault();
+    lbScale=Math.max(1,Math.min(4,lbScale*(e.deltaY<0?1.15:0.87)));
+    if(lbScale<=1.01){ lbTx=0; lbTy=0; }
+    lbClampPan(); lbApply();
+  }, {passive:false});
+})();
 
 loadFromSheet();
 renderProduct();

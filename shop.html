@@ -298,6 +298,23 @@ button,.chip,.thumbs button{touch-action:manipulation;-webkit-tap-highlight-colo
 .lb-thumbs button.sel{border-color:var(--gold)}
 .lb-thumbs button img{width:100%;height:100%;object-fit:cover}
 #mImg{cursor:zoom-in}
+
+/* image zoom (pinch / double-tap / pan) */
+.lb-stage{overflow:hidden;touch-action:none;position:relative}
+.lb-stage img{transform-origin:center center;will-change:transform;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;touch-action:none;cursor:zoom-in}
+.lb-stage img.zoomed{cursor:grab}
+.lb-stage img.zoomed:active{cursor:grabbing}
+.lb-hint{font-size:11px;font-weight:700;color:rgba(233,227,203,.75)}
+#pImg{cursor:zoom-in}
+.zoom-hint{position:absolute;bottom:10px;inset-inline-end:10px;z-index:3;background:rgba(20,22,14,.72);color:#f5efdc;border:1px solid rgba(200,176,106,.6);border-radius:999px;padding:5px 11px;font-size:11.5px;font-weight:800;pointer-events:none}
+.modal-media{position:relative}
+
+.lightbox{background:#080906}
+.lb-bar{flex-wrap:wrap;background:#080906}
+#lbCount{white-space:nowrap}
+.lb-thumbs{max-width:100%;overflow-x:auto}
+
+
 .fs-hint{font-size:11px;font-weight:800;color:var(--muted);align-self:center}
 
 @media (max-width:960px){
@@ -517,6 +534,7 @@ a.card-img{display:block;text-decoration:none}
     <button class="modal-close" id="modalClose" aria-label="إغلاق">✕</button>
     <div class="modal-media">
       <img class="main" id="mImg" src="img/42e9cfac80.jpg" alt="صورة الموديل" title="اضغط لعرض الصورة بملء الشاشة" role="button" tabindex="0" aria-label="عرض الصورة بملء الشاشة">
+      <span class="zoom-hint">🔍 دوس للتكبير</span>
       <div class="thumbs" id="mThumbs" style="display:none"></div>
     </div>
     <div class="modal-body">
@@ -567,7 +585,7 @@ a.card-img{display:block;text-decoration:none}
   <button class="lb-btn lb-next" id="lbNext" aria-label="الصورة التالية">›</button>
   <div class="lb-stage"><img id="lbImg" src="img/42e9cfac80.jpg" alt="صورة الموديل بملء الشاشة"></div>
   <div class="lb-bar">
-    <span id="lbCount"></span>
+    <span id="lbCount"></span><span class="lb-hint">قرّب بإصبعين أو دوس مرتين للتكبير</span>
     <div class="lb-thumbs" id="lbThumbs"></div>
   </div>
 </div>
@@ -943,6 +961,7 @@ function openLightbox(list, idx, alts){
   document.getElementById("lightbox").classList.add("show");
 }
 function showLb(){
+  if(window.lbResetZoom) lbResetZoom();
   var img = document.getElementById("lbImg");
   img.src = lbList[lbIdx];
   img.alt = lbAlts[lbIdx] || "صورة الموديل بملء الشاشة";
@@ -960,6 +979,81 @@ function showLb(){
 function lbStep(d){ if(!lbList.length) return; lbIdx = (lbIdx + d + lbList.length) % lbList.length; showLb(); }
 function closeLightbox(){ document.getElementById("lightbox").classList.remove("show"); }
 function lbOpen(){ return document.getElementById("lightbox").classList.contains("show"); }
+
+/* lightbox zoom: pinch / double-tap / pan / swipe */
+var lbScale=1, lbTx=0, lbTy=0;
+function lbApply(){
+  var img=document.getElementById("lbImg");
+  img.style.transform="translate("+lbTx+"px,"+lbTy+"px) scale("+lbScale+")";
+  img.classList.toggle("zoomed", lbScale>1.01);
+}
+function lbResetZoom(){ lbScale=1; lbTx=0; lbTy=0; lbApply(); }
+function lbClampPan(){
+  var stage=document.querySelector(".lb-stage"); if(!stage) return;
+  var mx=Math.max(0,(lbScale-1)*stage.clientWidth/2), my=Math.max(0,(lbScale-1)*stage.clientHeight/2);
+  lbTx=Math.max(-mx,Math.min(mx,lbTx)); lbTy=Math.max(-my,Math.min(my,lbTy));
+}
+function lbToggleZoom(){
+  if(lbScale>1.01){ lbResetZoom(); }
+  else { lbScale=2.5; lbTx=0; lbTy=0; lbApply(); }
+}
+(function(){
+  var stage=document.querySelector(".lb-stage"); if(!stage) return;
+  var pointers={}, pCount=0, startDist=0, startScale=1, lastMid=null, downX=0, downY=0, downT=0, moved=0, lastTapT=0, lastX=0, lastY=0;
+  function dist(a,b){ var dx=a.x-b.x, dy=a.y-b.y; return Math.sqrt(dx*dx+dy*dy); }
+  function mid(a,b){ return {x:(a.x+b.x)/2, y:(a.y+b.y)/2}; }
+  function pts(){ var r=[]; for(var k in pointers) r.push(pointers[k]); return r; }
+  stage.addEventListener("pointerdown", function(e){
+    try{ if(stage.setPointerCapture && e.pointerId!==undefined) stage.setPointerCapture(e.pointerId); }catch(err){}
+    pointers[e.pointerId]={x:e.clientX,y:e.clientY}; pCount=Object.keys(pointers).length;
+    downX=lastX=e.clientX; downY=lastY=e.clientY; downT=Date.now(); moved=0;
+    if(pCount===2){ var p=pts(); startDist=dist(p[0],p[1])||1; startScale=lbScale; lastMid=mid(p[0],p[1]); }
+  });
+  stage.addEventListener("pointermove", function(e){
+    if(!pointers[e.pointerId]) return;
+    pointers[e.pointerId]={x:e.clientX,y:e.clientY};
+    var p=pts();
+    if(p.length===2){
+      var d=dist(p[0],p[1]), m=mid(p[0],p[1]);
+      lbScale=Math.max(1,Math.min(4,startScale*d/startDist));
+      if(lastMid){ lbTx+=m.x-lastMid.x; lbTy+=m.y-lastMid.y; }
+      lastMid=m; moved=99;
+      if(lbScale<=1.01){ lbTx=0; lbTy=0; }
+      lbClampPan(); lbApply();
+    } else if(p.length===1){
+      var dx=e.clientX-lastX, dy=e.clientY-lastY;
+      moved+=Math.abs(dx)+Math.abs(dy);
+      if(lbScale>1.01){ lbTx+=dx; lbTy+=dy; lbClampPan(); lbApply(); }
+      lastX=e.clientX; lastY=e.clientY;
+    }
+    e.preventDefault();
+  }, {passive:false});
+  function endPointer(e){
+    var wasCount=Object.keys(pointers).length;
+    delete pointers[e.pointerId];
+    if(wasCount===1){
+      var dt=Date.now()-downT, dx=e.clientX-downX;
+      if(moved<12 && dt<350){
+        var now=Date.now();
+        if(now-lastTapT<320){ lbToggleZoom(); lastTapT=0; }
+        else lastTapT=now;
+      } else if(lbScale<=1.01 && Math.abs(dx)>45){
+        lbStep(dx<0?1:-1);
+      }
+    }
+    if(Object.keys(pointers).length<2){ startDist=0; lastMid=null; }
+    if(lbScale<1.05 && lbScale>1){ lbResetZoom(); }
+  }
+  stage.addEventListener("pointerup", endPointer);
+  stage.addEventListener("pointercancel", endPointer);
+  stage.addEventListener("wheel", function(e){
+    e.preventDefault();
+    lbScale=Math.max(1,Math.min(4,lbScale*(e.deltaY<0?1.15:0.87)));
+    if(lbScale<=1.01){ lbTx=0; lbTy=0; }
+    lbClampPan(); lbApply();
+  }, {passive:false});
+})();
+
 
 /* events */
 document.getElementById("filters").addEventListener("click", function(e){
@@ -1009,15 +1103,6 @@ document.getElementById("lbClose").addEventListener("click", closeLightbox);
 document.getElementById("lbPrev").addEventListener("click", function(){ lbStep(1); });
 document.getElementById("lbNext").addEventListener("click", function(){ lbStep(-1); });
 document.getElementById("lightbox").addEventListener("click", function(e){ if(e.target===this) closeLightbox(); });
-(function(){
-  var sx = 0;
-  var stage = document.querySelector(".lb-stage");
-  stage.addEventListener("touchstart", function(e){ sx = e.changedTouches[0].clientX; }, {passive:true});
-  stage.addEventListener("touchend", function(e){
-    var dx = e.changedTouches[0].clientX - sx;
-    if(Math.abs(dx) > 45) lbStep(dx < 0 ? 1 : -1);
-  }, {passive:true});
-})();
 document.addEventListener("keydown", function(e){
   if(lbOpen()){
     if(e.key==="Escape") closeLightbox();
