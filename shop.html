@@ -42,6 +42,11 @@ a{color:inherit}
 .en{font-family:'Marcellus',serif;letter-spacing:.04em}
 
 /* announcement */
+.free-ship{max-width:1200px;margin:16px auto 0;padding:0 16px}
+.free-ship-in{background:var(--olive);color:#f5efdc;border:1px solid var(--gold);border-radius:14px;padding:14px 18px;text-align:center;font-weight:800;font-size:15px;line-height:1.7}
+.free-ship code{direction:ltr;unicode-bidi:embed;background:var(--gold);color:#23261a;border-radius:8px;padding:2px 10px;font-family:inherit;font-weight:900;letter-spacing:.06em;white-space:nowrap}
+.free-ship .free-ship-note{display:block;font-size:13px;font-weight:700;color:#d8d2ba}
+@media (max-width:560px){.free-ship-in{font-size:14px;padding:12px 14px}}
 
 
 
@@ -151,8 +156,23 @@ nav.main a:hover{background:var(--surface2)}
 .old{color:var(--muted);text-decoration:line-through;font-size:14px;font-weight:700}
 .order-now{margin-top:10px;background:var(--gold);color:#23261a;border:0;border-radius:12px;padding:15px;font-weight:900;font-size:16px;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;cursor:pointer}
 .oos-note{margin-top:10px;background:#e9e2d0;color:#71685a;border:1px dashed #b7ab8d;border-radius:12px;padding:15px;font-weight:900;font-size:15px;display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;text-align:center}
-.b2b-btn{margin-top:8px;background:transparent;color:#7d6414;border:1.5px solid var(--gold);border-radius:12px;padding:13px;font-weight:900;font-size:14.5px;display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;text-align:center;text-decoration:none;cursor:pointer}
+.notify-btn{margin-top:8px;background:#25d366;color:#fff;border-radius:12px;padding:13px;font-weight:900;font-size:14.5px;display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:50px;text-align:center;text-decoration:none;cursor:pointer}
+.b2b-btn{margin-top:6px;background:transparent;color:var(--gold2);border:0;padding:4px 2px;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;width:100%;min-height:28px;text-align:center;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.card-secondary{display:flex;gap:8px;margin-top:8px}
+.card-secondary .add-btn{flex:1 1 0;margin-top:0;min-height:42px;padding:9px 4px;font-size:12.5px;font-weight:800;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--text);text-decoration:none;display:flex;align-items:center;justify-content:center;gap:5px;cursor:pointer;white-space:nowrap}
+.card-secondary .add-btn:active{transform:scale(.98)}
 .order-now:hover{background:#d6c07c}
+.card .order-now{margin-top:12px;background:linear-gradient(180deg,#3a4029,var(--olive));color:var(--gold);border:2px solid var(--gold);border-radius:14px;padding:17px 10px;font-weight:900;font-size:19px;letter-spacing:.01em;width:100%;min-height:62px;box-shadow:0 10px 22px rgba(46,51,32,.38),inset 0 1px 0 rgba(200,176,106,.45);transition:transform .15s,box-shadow .15s,background .15s}
+.card .order-now svg{flex:none}
+.card .order-now:hover{background:linear-gradient(180deg,#454c31,#333a24);box-shadow:0 12px 26px rgba(46,51,32,.45),inset 0 1px 0 rgba(200,176,106,.55)}
+.card .order-now:active{transform:scale(.98);box-shadow:0 6px 14px rgba(46,51,32,.35)}
+.card .card-secondary{margin-top:7px}
+.card .card-secondary .add-btn{min-height:36px;padding:7px 4px;font-size:12px;font-weight:700;border:1px solid var(--line);border-radius:9px;background:transparent;color:var(--muted)}
+.card .b2b-btn{margin-top:2px;padding:2px;font-size:11px;font-weight:600;min-height:24px;color:var(--muted)}
+@media (prefers-color-scheme: dark){
+.card .order-now{background:linear-gradient(180deg,#d6c07c,var(--gold));color:#23261a;border-color:#e2cf96;box-shadow:0 10px 24px rgba(0,0,0,.5),0 0 0 1px rgba(200,176,106,.35),inset 0 1px 0 rgba(255,255,255,.45)}
+.card .order-now:hover{background:linear-gradient(180deg,#e0cb8c,#d0b878)}
+}
 
 .add-btn{margin-top:8px;background:transparent;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px;font-weight:800;font-size:13.5px;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;cursor:pointer}
 .empty{display:none;text-align:center;padding:50px 20px;color:var(--muted);font-weight:700}
@@ -331,7 +351,7 @@ footer{margin-top:36px}
 .fab-wrap.open .fab-menu{display:flex}
 .fab-item{display:grid;place-items:center;width:48px;height:48px;background:var(--surface);border:1px solid var(--line);color:var(--text);border-radius:50%;padding:0;text-decoration:none;box-shadow:var(--shadow);animation:fadeUp .18s ease both}
 .fab-ic{width:36px;height:36px;border-radius:50%;background:var(--olive);color:#fff;display:grid;place-items:center;font-size:16px;flex:none}
-.fab-ic.fb{font-family:Georgia,serif;font-weight:900;font-size:20px}
+.fab-ic.wa{background:#25d366}.fab-ic.phone{background:#59613c}.fab-ic.mail{background:#c8b06a;color:#2e3320}.fab-ic.ig{background:linear-gradient(45deg,#f9ce34,#ee2a7b,#6228d7)}.fab-ic.fb{background:#1877f2}.fab-ic.tt{background:#111}
 .fab-main{width:56px;height:56px;border-radius:50%;background:var(--olive);border:0;box-shadow:0 8px 24px rgba(0,0,0,.25);display:grid;place-items:center;cursor:pointer;color:#fff;padding:0}
 .fab-main .x{display:none;font-size:19px;font-weight:900}
 .fab-wrap.open .fab-main .bub{display:none}
@@ -415,6 +435,17 @@ a.card-img{display:block;text-decoration:none}
     </select>
     <button type="button" class="avail-toggle" id="availToggle" aria-pressed="false">المتوفر بس</button>
   </div>
+
+  <section class="free-ship" aria-label="عرض الشحن المجاني" style="padding:0;margin:0 0 18px">
+    <div class="free-ship-in">🚚 شحن مجاني داخل القاهرة والجيزة — حتى نهاية العام، استخدم كود <code>FREESHIPPING</code> عند إتمام الطلب<span class="free-ship-note">الدفع عند الاستلام — التوصيل من 3-5 أيام</span></div>
+  </section>
+
+  <section class="trust" aria-label="مزايا الشراء" style="padding:0;margin:0 0 18px">
+    <div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg> الدفع عند الاستلام</div>
+    <div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h13v9H3zM16 11h3l2 3v3h-5z"/><circle cx="7" cy="19" r="1.8"/><circle cx="18" cy="19" r="1.8"/></svg> شحن لجميع المحافظات</div>
+    <div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10a8 8 0 0 1 14-4l2 2M20 14a8 8 0 0 1-14 4l-2-2"/><path d="M20 4v4h-4M4 20v-4h4"/></svg> استرجاع واستبدال لعيوب الصناعة</div>
+    <div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l7 3v5c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg> خبرة أكثر من 25 سنة</div>
+  </section>
 
   <div id="secAll" style="display:none">
     <div class="grid" id="gridAll"></div>
@@ -509,6 +540,7 @@ a.card-img{display:block;text-decoration:none}
       <p style="margin:0;font-size:12px;color:var(--muted)">الشحن يُحسب حسب المحافظة عند التأكيد، والدفع عند الاستلام — <a href="policies.html" id="mPolicyLink" style="font-weight:800;text-decoration:underline">سياسات الشحن والاسترجاع</a></p>
       <div class="modal-actions">
         <div class="oos-note" id="mOos" style="display:none;margin-top:0">نفذت الكمية — غير متاح حاليًا</div>
+        <a class="notify-btn" id="mNotify" href="#" target="_blank" rel="noopener" style="display:none;margin-top:8px">بلغني لما يتوفر</a>
         <a class="b2b-btn" id="mB2b" href="#" style="display:none;margin-top:8px">متاح تصنيعه بإسم البراند بتاعك</a>
         <button class="order-now" id="mOrderNow" style="margin-top:0">اطلب الآن</button>
         <button class="add-btn" id="mAdd" style="padding:12px;font-size:14.5px;min-height:48px">أضف للسلة</button>
@@ -543,10 +575,9 @@ a.card-img{display:block;text-decoration:none}
 <div class="toast" id="toast">اتضاف للسلة ✓</div>
 <div class="fab-wrap" id="fabWrap">
   <div class="fab-menu">
-    <a class="fab-item" href="https://wa.me/201027194235?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D9%85%D9%88%D8%AF%D9%8A%D9%84%20%D9%85%D9%86%20Legend" target="_blank" rel="noopener" aria-label="واتساب"><span class="fab-ic" aria-hidden="true">💬</span></a>
-    <a class="fab-item" href="tel:+201027194235" aria-label="اتصال هاتفي"><span class="fab-ic" aria-hidden="true">📞</span></a>
-    <a class="fab-item" href="mailto:amgdlegend@gmail.com" aria-label="بريد إلكتروني"><span class="fab-ic" aria-hidden="true">✉️</span></a>
-    <a class="fab-item" href="https://www.facebook.com/profile.php?id=61597439426279" target="_blank" rel="noopener" aria-label="فيسبوك"><span class="fab-ic fb" aria-hidden="true">f</span></a>
+    <a class="fab-item" href="https://wa.me/201027194235?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D9%85%D9%88%D8%AF%D9%8A%D9%84%20%D9%85%D9%86%20Legend" target="_blank" rel="noopener" aria-label="واتساب"><span class="fab-ic wa" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg></span></a>
+    <a class="fab-item" href="mailto:amgdlegend@gmail.com" aria-label="بريد إلكتروني"><span class="fab-ic mail" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg></span></a>
+    <a class="fab-item" href="https://www.facebook.com/profile.php?id=61597439426279" target="_blank" rel="noopener" aria-label="فيسبوك"><span class="fab-ic fb" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5z"/></svg></span></a>
   </div>
   <button class="fab-main" id="fabMain" type="button" aria-label="تواصل معنا" aria-expanded="false"><svg class="bub" width="26" height="26" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M5 2h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-8l-6 5.5V4a2 2 0 0 1 2-2z" transform="translate(-1 1)"/></svg><span class="x" aria-hidden="true">✕</span></button>
 </div>
@@ -637,10 +668,10 @@ function isCard(p){ return p.cat === "card"; }
 function cardHTML(p){
     var isSaved = !!saved[p.id];
     var buyHtml = p.oos
-      ? '<div class="oos-note">نفذت الكمية — غير متاح حاليًا</div>' + '<a class="b2b-btn" href="brand.html?model=' + p.id + '&name=' + encodeURIComponent(p.en) + '">متاح تصنيعه بإسم البراند بتاعك</a>'
-      : '<button class="order-now" data-ordernow="'+p.id+'">اطلب الآن</button>'
-      + '<button class="add-btn" data-add="'+p.id+'">أضف للسلة</button>'
-      + '<a class="wa-order" href="https://wa.me/'+WA+'?text=' + encodeURIComponent("أهلاً، عايز أطلب موديل " + p.id + " " + p.en + " — لون " + p.color + " بسعر " + p.price + " جنيه" + "\n" + prodUrl(p.id)) + '" target="_blank" rel="noopener">' + WA_ICON + 'أو اطلبه على واتساب</a>'
+      ? '<div class="oos-note">نفذت الكمية — غير متاح حاليًا</div>' + '<a class="notify-btn" href="https://wa.me/'+WA+'?text=' + encodeURIComponent("أهلاً Legend، عايز أعرف لما موديل " + p.en + " يتوفر تاني، بلغوني من فضلكم") + '" target="_blank" rel="noopener">' + WA_ICON + 'بلغني لما يتوفر</a>' + '<a class="b2b-btn" href="brand.html?model=' + p.id + '&name=' + encodeURIComponent(p.en) + '">متاح تصنيعه بإسم البراند بتاعك</a>'
+      : '<button class="order-now" data-ordernow="'+p.id+'"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h15l-1.5 9h-12z"/><path d="M6 7 5 3H2"/><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/></svg>اطلب الآن</button>'
+      + '<div class="card-secondary"><button class="add-btn" data-add="'+p.id+'">أضف للسلة</button>'
+      + '</div>'
       + '<a class="b2b-btn" href="brand.html?model=' + p.id + '&name=' + encodeURIComponent(p.en) + '">متاح تصنيعه بإسم البراند بتاعك</a>';
     if(p.soon){ return '<article class="card"><div class="card-img" style="cursor:default"><img src="img/soon.jpg" alt="Soon — قريبًا" loading="lazy"></div>' + '<div class="card-body"><span class="code">' + catName(p.cat) + '</span><h3><span class="en">Soon</span></h3><p class="desc">قريبًا — موديل جديد في الطريق.</p></div></article>'; }
     return '<article class="card">'
@@ -864,13 +895,15 @@ function renderModalVariant(p){
   document.getElementById("mOld").textContent = v.old ? fmt(v.old) : "";
   document.getElementById("mColor").innerHTML = '<span class="dot" style="background:' + v.hex + '"></span>' + v.color;
   document.getElementById("mColor").parentElement.style.display = (vs && vs.length > 1) ? "none" : "";
-  document.getElementById("mSpecs").innerHTML = "<span>اللون: " + v.color + "</span>" + (p.slots ? "<span>التقسيمة: " + p.slots + "</span>" : "") + (p.size ? "<span>المقاس: " + p.size + "</span>" : "") + "<span>الخامة: جلد طبيعي ١٠٠٪ — تغليف هدايا من المصنع</span>";
+  document.getElementById("mSpecs").innerHTML = "<span>اللون: " + v.color + "</span>" + (p.slots ? "<span>التقسيمة: " + p.slots + "</span>" : "") + (p.size ? "<span>المقاس: " + p.size + "</span>" : "") + "<span>الخامة: جلد طبيعي ١٠٠٪</span>";
   var oos = !!v.oos;
   document.getElementById("mOrderNow").style.display = oos ? "none" : "";
   document.getElementById("mAdd").style.display = oos ? "none" : "";
   document.getElementById("mWa").style.display = oos ? "none" : "";
   document.getElementById("mQtyRow").style.display = oos ? "none" : "";
   document.getElementById("mOos").style.display = oos ? "" : "none";
+  var mNotify = document.getElementById("mNotify"); mNotify.style.display = oos ? "" : "none"; mNotify.href = "https://wa.me/"+WA+"?text=" + encodeURIComponent("أهلاً Legend، عايز أعرف لما موديل " + p.en + " يتوفر تاني، بلغوني من فضلكم");
+  var mB2b = document.getElementById("mB2b"); mB2b.style.display = oos ? "" : "none"; mB2b.href = "brand.html?model=" + p.id + "&name=" + encodeURIComponent(p.en);
   syncWaLink();
 }
 function renderModalSave(){
