@@ -454,7 +454,7 @@ a.card-img{display:block;text-decoration:none}
   </div>
 
   <section class="free-ship" aria-label="عرض الشحن المجاني" style="padding:0;margin:0 0 18px">
-    <div class="free-ship-in">🚚 شحن مجاني داخل القاهرة والجيزة — حتى نهاية العام، استخدم كود <code>FREESHIPPING</code> عند إتمام الطلب<span class="free-ship-note">الدفع عند الاستلام — التوصيل من 3-5 أيام</span></div>
+    <div class="free-ship-in">🚚 شحن مجاني داخل القاهرة والجيزة — حتى نهاية العام، استخدم كود <code>FREESHIPPING</code> عند إتمام الطلب</div>
   </section>
 
   <section class="trust" aria-label="مزايا الشراء" style="padding:0;margin:0 0 18px">
@@ -980,7 +980,7 @@ function lbStep(d){ if(!lbList.length) return; lbIdx = (lbIdx + d + lbList.lengt
 function closeLightbox(){ document.getElementById("lightbox").classList.remove("show"); }
 function lbOpen(){ return document.getElementById("lightbox").classList.contains("show"); }
 
-/* lightbox zoom: pinch / double-tap / pan / swipe */
+/* lightbox zoom: pinch / double-tap / pan — image change via prev/next buttons & thumbnails only (no swipe, so pinch doesn't flip) */
 var lbScale=1, lbTx=0, lbTy=0;
 function lbApply(){
   var img=document.getElementById("lbImg");
@@ -1032,13 +1032,11 @@ function lbToggleZoom(){
     var wasCount=Object.keys(pointers).length;
     delete pointers[e.pointerId];
     if(wasCount===1){
-      var dt=Date.now()-downT, dx=e.clientX-downX;
+      var dt=Date.now()-downT;
       if(moved<12 && dt<350){
         var now=Date.now();
         if(now-lastTapT<320){ lbToggleZoom(); lastTapT=0; }
         else lastTapT=now;
-      } else if(lbScale<=1.01 && Math.abs(dx)>45){
-        lbStep(dx<0?1:-1);
       }
     }
     if(Object.keys(pointers).length<2){ startDist=0; lastMid=null; }
