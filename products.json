@@ -55,19 +55,6 @@
             "img/mw1-havana-2.jpg",
             "img/mw1-havana-3.jpg"
           ]
-        },
-        {
-          "color": "بني",
-          "hex": "#4A3226",
-          "price": 550,
-          "old": 750,
-          "oos": false,
-          "img": "img/mw1-brown-main.jpg",
-          "gallery": [
-            "img/mw1-brown-main.jpg",
-            "img/mw1-brown-1.jpg",
-            "img/mw1-brown-2.jpg"
-          ]
         }
       ]
     },
