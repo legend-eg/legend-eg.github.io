@@ -101,7 +101,7 @@ input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);borde
         <button type="button" id="promoBtn">تفعيل</button>
       </div>
       <p class="promo-msg" id="promoMsg"></p>
-      <p class="ship-note">الشحن بيظهر حسب المحافظة اللي تختارها — الدفع عند الاستلام، والتوصيل من 3-5 أيام. الاسترجاع والاستبدال لعيوب الصناعة فقط خلال ١٠ أيام من الاستلام.</p>
+      <p class="ship-note">الدفع عند الاستلام، والتوصيل من 3-5 أيام عمل. ضمان استرجاع واستبدال لعيوب الصناعة.</p>
     </div>
 
     <form class="card" id="orderForm" novalidate style="display:none">
@@ -181,6 +181,9 @@ var SHIPPING_PRICES = {
 };
 function shippingFor(gov){
   if(!gov || !(gov in SHIPPING_PRICES)) return null;
+  /* شحن مجاني تلقائي للقاهرة والجيزة لفترة محدودة حتى نهاية العام — من غير ما العميل يكتب الكود.
+     كود FREESHIPPING لسه شغال وبيتفعّل عادي لو العميل كتبه. */
+  if(gov === "القاهرة" || gov === "الجيزة") return 0;
   if(APPLIED_PROMO === "FREESHIPPING" && (gov === "القاهرة" || gov === "الجيزة")) return 0;
   return SHIPPING_PRICES[gov];
 }
@@ -192,7 +195,7 @@ function updateTotals(){
   var gov = document.getElementById("ofGov").value;
   var ship = shippingFor(gov);
   document.getElementById("subtotalVal").textContent = fmt(cartTotal());
-  document.getElementById("shippingVal").textContent = ship === null ? "اختار المحافظة" : (ship === 0 ? "مجاني 🎉" : fmt(ship));
+  document.getElementById("shippingVal").textContent = ship === null ? "اختار المحافظة" : (ship === 0 ? "مجاني 🎉 لفترة محدودة" : fmt(ship));
   document.getElementById("totalVal").textContent = fmt(grandTotal()) + (ship === null ? " + الشحن" : "");
 }
 
@@ -317,7 +320,7 @@ document.getElementById("orderForm").addEventListener("submit", function(ev){
       orderNo: "LG-" + ymd + "-" + Math.floor(1000 + Math.random()*9000) };
   }
   var orderNo = PENDING_ORDER.orderNo;
-  var payload = JSON.stringify({ name: name, phone: "'" + phone, gov: gov, address: addr, notes: notes, orderNo: orderNo, items: "رقم الطلب: " + orderNo + "\n" + lines.join("\n") + "\nإجمالي المنتجات: " + productsTotal + " جنيه\nالشحن (" + gov + "): " + (shippingNow === 0 ? "مجاني" : shippingNow + " جنيه") + "\nالإجمالي عند الاستلام: " + totalNow + " جنيه" + (APPLIED_PROMO ? "\nبروموكود: " + APPLIED_PROMO + " — شحن مجاني (" + gov + ")" : ""), total: totalNow + " جنيه" });
+  var payload = JSON.stringify({ name: name, phone: "'" + phone, gov: gov, address: addr, notes: notes, orderNo: orderNo, items: "رقم الطلب: " + orderNo + "\n" + lines.join("\n") + "\nإجمالي المنتجات: " + productsTotal + " جنيه\nالشحن (" + gov + "): " + (shippingNow === 0 ? "مجاني" : shippingNow + " جنيه") + "\nالإجمالي عند الاستلام: " + totalNow + " جنيه" + (APPLIED_PROMO ? "\nبروموكود: " + APPLIED_PROMO + " — شحن مجاني (" + gov + ")" : (shippingNow === 0 ? "\nشحن مجاني تلقائيًا (" + gov + ") — لفترة محدودة حتى نهاية العام" : "")), total: totalNow + " جنيه" });
   var btn = document.getElementById("ofSubmit");
   ORDER_SUBMITTING = true;
   btn.disabled = true; btn.textContent = "بيتبعت…";
@@ -357,7 +360,7 @@ document.getElementById("orderForm").addEventListener("submit", function(ev){
     fail("معلش، الطلب ما اتبعتش بسبب مشكلة في الشبكة. دوس الزرار الأخضر وابعت طلبك على واتساب — بياناتك جاهزة فيه، أو جرب تأكيد الطلب تاني.");
     var waText = ["أهلاً Legend، عايز أطلب من الموقع (رقم الطلب " + orderNo + "):", ""]
       .concat(lines)
-      .concat(["", "إجمالي المنتجات: " + productsTotal + " جنيه", "الشحن (" + gov + "): " + (shippingNow === 0 ? "مجاني" : shippingNow + " جنيه"), "الإجمالي عند الاستلام: " + totalNow + " جنيه" + (APPLIED_PROMO ? " — شحن مجاني بكود " + APPLIED_PROMO : ""),
+      .concat(["", "إجمالي المنتجات: " + productsTotal + " جنيه", "الشحن (" + gov + "): " + (shippingNow === 0 ? "مجاني" : shippingNow + " جنيه"), "الإجمالي عند الاستلام: " + totalNow + " جنيه" + (APPLIED_PROMO ? " — شحن مجاني بكود " + APPLIED_PROMO : (shippingNow === 0 ? " — شحن مجاني تلقائيًا لفترة محدودة حتى نهاية العام" : "")),
         "الاسم: " + name, "الموبايل: " + phone, "المحافظة: " + gov, "العنوان: " + addr])
       .concat(notes ? ["ملاحظات: " + notes] : []).join("\n");
     var waBtn = document.getElementById("ofWaFallback");

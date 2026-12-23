@@ -139,6 +139,7 @@ nav.main a:hover{background:var(--surface2)}
 .tool-wide.saved{color:var(--red);border-color:var(--red)}
 .tool-wide.saved svg{fill:currentColor}
 .price-row{display:flex;align-items:center;gap:8px;margin-top:4px}
+.ship-early{margin:2px 0 0;font-size:13px;font-weight:800;color:var(--gold2);line-height:1.7}
 .price{font-size:19px;font-weight:900}
 .price small{font-size:12px;font-weight:700;color:var(--muted)}
 .old{color:var(--muted);text-decoration:line-through;font-size:14px;font-weight:700}
@@ -446,6 +447,7 @@ a.card-img{display:block;text-decoration:none}
         <div class="p-specs" id="pSpecs"></div>
         <div id="buyArea">
           <div class="price-row"><span class="price" id="pPrice"></span><span class="old" id="pOld"></span></div>
+          <p class="ship-early">🚚 الشحن مجاني للقاهرة والجيزة تلقائيًا لفترة محدودة حتى نهاية العام — وباقي المحافظات من ١٠٠ لـ١٤٠ جنيه حسب المحافظة، والتوصيل من 3-5 أيام عمل</p>
           <div class="qty-row" id="qtyRow"><span>الكمية:</span><div class="qty"><button id="qMinus" type="button" aria-label="تقليل">−</button><span id="qVal">1</span><button id="qPlus" type="button" aria-label="زيادة">+</button></div></div>
           <button class="order-now" id="pOrder" type="button">اطلب الآن</button>
           <button class="add-btn" id="pAdd" type="button">أضف للسلة وتابع التسوق</button>
@@ -456,8 +458,8 @@ a.card-img{display:block;text-decoration:none}
         <a class="notify-btn" id="pNotify" href="#" target="_blank" rel="noopener" style="display:none">بلغني لما يتوفر</a>
         <div class="p-trust" id="pTrust" style="display:none" aria-label="مزايا الشراء">
           <div><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m5 13 4 4L19 7"/></svg> الدفع عند الاستلام</div>
-          <div><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m5 13 4 4L19 7"/></svg> ضمان عيوب الصناعة واسترجاع خلال ١٠ أيام</div>
-          <div><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m5 13 4 4L19 7"/></svg> الشحن حسب المحافظة — وشحن مجاني للقاهرة والجيزة بكود <code>FREESHIPPING</code></div>
+          <div><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m5 13 4 4L19 7"/></svg> ضمان استرجاع واستبدال لعيوب الصناعة</div>
+          <div><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m5 13 4 4L19 7"/></svg> معاينة مع المندوب قبل الاستلام</div>
         </div>
         <div class="p-tools">
           <button class="p-tool" id="pSave" type="button" aria-label="حفظ الموديل" title="حفظ الموديل"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>

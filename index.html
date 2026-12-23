@@ -148,6 +148,21 @@ nav.main a:hover{background:var(--surface2)}
 .teaser{max-width:1200px;margin:30px auto 0;padding:0 16px}
 .teaser .section-head{margin-bottom:14px}
 .teaser a.card{text-decoration:none;color:inherit;cursor:pointer}
+
+/* out-of-stock teaser cards: much smaller + quieter — available cards stay the heroes */
+.card.oos-card{box-shadow:none;opacity:.82;background:color-mix(in srgb,var(--surface) 88%,var(--bg))}
+.card.oos-card:hover{transform:none;box-shadow:none}
+.card.oos-card .card-img{aspect-ratio:16/10;background:color-mix(in srgb,var(--surface) 82%,#8a8a82)}
+.card.oos-card .card-img img{filter:grayscale(.88) saturate(.22) contrast(.92);opacity:.52;transform:scale(.8)}
+.card.oos-card .card-body{padding:8px;gap:2px}
+.card.oos-card .card-body .code{font-size:10px;color:var(--muted);opacity:.75}
+.card.oos-card .card-body h3{font-size:13px;color:var(--muted);font-weight:700}
+.card.oos-card .card-body h3 .en{font-size:12.5px}
+.card.oos-card .price{font-size:13.5px;color:var(--muted);font-weight:700}
+.card.oos-card .price small{font-size:10.5px}
+.card.oos-card .old{font-size:11px;opacity:.75}
+.oos-mini{margin-top:4px;padding:5px 6px;font-size:11px;font-weight:700;color:var(--muted);background:transparent;border:1px dashed color-mix(in srgb,var(--muted) 45%,transparent);border-radius:8px;text-align:center;opacity:.85}
+@media (max-width:680px){.card.oos-card .card-body{padding:7px}}
 /* policies */
 .policies{max-width:1200px;margin:34px auto 0;padding:0 16px}
 .policies .section-head h2{font-size:26px}
@@ -174,6 +189,16 @@ nav.main a:hover{background:var(--surface2)}
 .feature-img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:center;border-radius:12px;margin-bottom:14px;display:block}
 .feature ul li{display:flex;gap:8px;align-items:center}
 .feature ul svg{color:var(--gold);flex:none}
+
+/* reviews */
+.reviews{max-width:1200px;margin:34px auto 0;padding:0 16px}
+.reviews .section-head{margin-bottom:14px}
+.review-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.review-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:12px}
+.review-stars{color:var(--gold2);font-size:18px;letter-spacing:3px;line-height:1}
+.review-card blockquote{margin:0;font-size:16px;line-height:1.9;font-weight:700;flex:1}
+.review-card figcaption{color:var(--muted);font-size:14px;font-weight:800}
+@media (max-width:680px){.review-grid{grid-template-columns:1fr}.review-card{padding:20px}}
 
 /* footer */
 footer{margin-top:44px;background:var(--olive);color:#e9e3cb}
@@ -368,7 +393,7 @@ footer{margin-top:36px}
       </div>
       <div class="hero-stats">
         <div><b>+١٠</b><span>براند بنصنّع لهم</span></div>
-        <div><b>٢٠١٢</b><span>تأسيس Legend</span></div>
+        <div><b>+٢٥</b><span>سنة خبرة</span></div>
       </div>
     </div>
     <div class="hero-img"><img src="img/hero-banner.jpg" alt="محافظ Legend من الجلد الطبيعي"></div>
@@ -377,14 +402,14 @@ footer{margin-top:36px}
 
 <section class="trust" aria-label="مزايا الشراء">
   <div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l7 3v5c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg> جلد طبيعي ١٠٠٪ مضمون</div>
-  <div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h13v9H3zM16 11h3l2 3v3h-5z"/><circle cx="7" cy="19" r="1.8"/><circle cx="18" cy="19" r="1.8"/></svg> شحن سريع لكل المحافظات</div>
+  <div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h13v9H3zM16 11h3l2 3v3h-5z"/><circle cx="7" cy="19" r="1.8"/><circle cx="18" cy="19" r="1.8"/></svg> التوصيل من 3-5 أيام عمل لكل المحافظات</div>
   <div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg> الدفع عند الاستلام</div>
-  <div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10a8 8 0 0 1 14-4l2 2M20 14a8 8 0 0 1-14 4l-2-2"/><path d="M20 4v4h-4M4 20v-4h4"/></svg> استبدال سهل لو فيه عيب صناعة</div>
+  <div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10a8 8 0 0 1 14-4l2 2M20 14a8 8 0 0 1-14 4l-2-2"/><path d="M20 4v4h-4M4 20v-4h4"/></svg> ضمان استرجاع واستبدال لعيوب الصناعة</div>
 </section>
 
 
 <section class="free-ship" aria-label="عرض الشحن المجاني">
-  <div class="free-ship-in">🚚 شحن مجاني داخل القاهرة والجيزة — حتى نهاية العام، استخدم كود <code>FREESHIPPING</code> عند إتمام الطلب</div>
+  <div class="free-ship-in">🚚 شحن مجاني داخل القاهرة والجيزة تلقائيًا لفترة محدودة حتى نهاية العام — من غير ما تكتب أي كود</div>
 </section>
 
 <!-- TEASERS: badged products -->
@@ -402,12 +427,29 @@ footer{margin-top:36px}
   <div class="feature">
     <img class="feature-img" src="img/legend-emboss.jpg" alt="شعار Legend محفور على الجلد الطبيعي" loading="lazy">
     <h3>ليه ليجند؟</h3>
-    <p>لأنك بتشتري من المصنع نفسه مش من وسيط — Legend بيصنّع من ٢٠١٢ وبيورّد لأكتر من ١٠ براندات مصرية وأجنبية.</p>
+    <p>لأنك بتشتري من المصنع نفسه مش من وسيط — خبرة أكتر من 25 سنة في التصنيع، وبيورّد لأكتر من ١٠ براندات مصرية وأجنبية.</p>
     <ul>
-      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m5 13 4 4L19 7"/></svg> صنّاع بخبرة ٢٠–٢٥ سنة</li>
-      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m5 13 4 4L19 7"/></svg> ضمان على عيوب الصناعة واسترجاع خلال ١٠ أيام</li>
+      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m5 13 4 4L19 7"/></svg> صنّاع بخبرة أكتر من 25 سنة</li>
+      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m5 13 4 4L19 7"/></svg> ضمان استرجاع واستبدال لعيوب الصناعة</li>
       <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m5 13 4 4L19 7"/></svg> سعر المصنع من غير وسطاء</li>
     </ul>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" aria-label="آراء العملاء">
+  <div class="section-head"><div><h2>قالوا عننا</h2></div></div>
+  <div class="review-grid">
+    <figure class="review-card">
+      <div class="review-stars" role="img" aria-label="تقييم خمس نجوم">★★★★★</div>
+      <blockquote>ماشاء الله ... من احسن واجود المصانع اللي اتعاملت معاها ... احترام .. خامه ... جوده تقفيل ..</blockquote>
+      <figcaption>Muhammed Adel El Minshawy</figcaption>
+    </figure>
+    <figure class="review-card">
+      <div class="review-stars" role="img" aria-label="تقييم خمس نجوم">★★★★★</div>
+      <blockquote>الشغل وصل وزي الفل شغل حلو اوي</blockquote>
+      <figcaption>Mohanad Hamoud</figcaption>
+    </figure>
   </div>
 </section>
 <footer>
@@ -571,12 +613,13 @@ function toggleSave(id){
 function badgeHas(p, words){ if(!p.badge) return false; var b = (""+p.badge).toLowerCase(); for(var i=0;i<words.length;i++) if(b.indexOf(words[i])!==-1) return true; return false; }
 function badgeText(p){ if(p.old && p.price && p.old>p.price){ var pct = Math.round((p.old-p.price)/p.old*100); if(pct>0) return "خصم " + pct.toLocaleString("ar-EG") + "٪"; } return p.badge; }
 function teaserCard(p){
-  return '<a class="card" href="product.html?id=' + p.id + '">'
+  return '<a class="card'+(p.oos?' oos-card':'')+'" href="product.html?id=' + p.id + '">'
     + '<div style="position:relative"><div class="card-img" style="cursor:pointer"><img src="'+imgOf(p)+'" alt="'+p.en+' — '+catName(p.cat)+' من الجلد الطبيعي" loading="lazy">'
-    + (p.badge ? '<span class="badge'+(p.old?' sale':'')+'">'+badgeText(p)+'</span>' : '') + '</div></div>'
+    + ((p.badge && !p.oos) ? '<span class="badge'+(p.old?' sale':'')+'">'+badgeText(p)+'</span>' : '') + '</div></div>'
     + '<div class="card-body"><span class="code">'+catName(p.cat)+'</span>'
     + '<h3><span class="en">'+p.en+'</span></h3>'
     + '<div class="price-row"><span class="price">'+fmt(p.price)+'</span>' + (p.old ? '<span class="old">'+fmt(p.old)+'</span>' : '') + '</div>'
+    + (p.oos ? '<span class="oos-mini">نفذت الكمية — بلغني لما يتوفر</span>' : '')
     + '</div></a>';
 }
 function renderTeasers(){
