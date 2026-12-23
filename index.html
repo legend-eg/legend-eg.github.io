@@ -193,12 +193,17 @@ nav.main a:hover{background:var(--surface2)}
 /* reviews */
 .reviews{max-width:1200px;margin:34px auto 0;padding:0 16px}
 .reviews .section-head{margin-bottom:14px}
-.review-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.review-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:12px}
-.review-stars{color:var(--gold2);font-size:18px;letter-spacing:3px;line-height:1}
-.review-card blockquote{margin:0;font-size:16px;line-height:1.9;font-weight:700;flex:1}
-.review-card figcaption{color:var(--muted);font-size:14px;font-weight:800}
-@media (max-width:680px){.review-grid{grid-template-columns:1fr}.review-card{padding:20px}}
+.review-slider{max-width:640px;margin:0 auto;overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:20px 8px 16px}
+.review-track{display:flex;transition:transform .5s ease;will-change:transform}
+.review-card{background:none;border:0;border-radius:0;padding:4px 12px;display:flex;flex-direction:column;gap:10px;flex:0 0 100%;margin:0;box-sizing:border-box;text-align:center;align-items:center;justify-content:center;min-height:118px}
+.review-stars{color:var(--gold2);font-size:16px;letter-spacing:3px;line-height:1}
+.review-card blockquote{margin:0;font-size:16px;line-height:1.85;font-weight:700}
+.review-card figcaption{color:var(--muted);font-size:13px;font-weight:800}
+.review-dots{display:flex;justify-content:center;gap:7px;margin-top:14px}
+.review-dot{width:8px;height:8px;min-height:0;flex:none;border-radius:999px;border:0;padding:0;background:var(--line);cursor:pointer;transition:all .3s}
+.review-dot.active{width:22px;background:var(--gold2)}
+@media (max-width:680px){.review-card{padding:4px 6px}.review-card blockquote{font-size:15px}}
+@media (prefers-reduced-motion:reduce){.review-track{transition:none}}
 
 /* footer */
 footer{margin-top:44px;background:var(--olive);color:#e9e3cb}
@@ -439,17 +444,20 @@ footer{margin-top:36px}
 <!-- REVIEWS -->
 <section class="reviews" aria-label="آراء العملاء">
   <div class="section-head"><div><h2>قالوا عننا</h2></div></div>
-  <div class="review-grid">
-    <figure class="review-card">
+  <div class="review-slider" id="reviewSlider" dir="ltr">
+    <div class="review-track" id="reviewTrack">
+    <figure class="review-card" dir="rtl">
       <div class="review-stars" role="img" aria-label="تقييم خمس نجوم">★★★★★</div>
       <blockquote>ماشاء الله ... من احسن واجود المصانع اللي اتعاملت معاها ... احترام .. خامه ... جوده تقفيل ..</blockquote>
       <figcaption>Muhammed Adel El Minshawy</figcaption>
     </figure>
-    <figure class="review-card">
+    <figure class="review-card" dir="rtl">
       <div class="review-stars" role="img" aria-label="تقييم خمس نجوم">★★★★★</div>
       <blockquote>الشغل وصل وزي الفل شغل حلو اوي</blockquote>
       <figcaption>Mohanad Hamoud</figcaption>
     </figure>
+    </div>
+    <div class="review-dots" id="reviewDots" dir="rtl"></div>
   </div>
 </section>
 <footer>
@@ -662,5 +670,28 @@ if(fabMainEl && fabWrapEl){
 }
 </script>
 <script src="legend-pixel.js" defer></script>
+<script>
+(function(){
+  var slider=document.getElementById("reviewSlider"),track=document.getElementById("reviewTrack"),dotsBox=document.getElementById("reviewDots");
+  if(!slider||!track||!dotsBox)return;
+  var slides=track.children,n=slides.length;if(n<2)return;
+  var i=0,timer=null,paused=false;
+  for(var k=0;k<n;k++){(function(idx){var d=document.createElement("button");d.type="button";d.className="review-dot";d.setAttribute("aria-label","رأي "+(idx+1));d.addEventListener("click",function(){go(idx);restart();});dotsBox.appendChild(d);})(k);}
+  var dots=dotsBox.children;
+  function go(idx){i=(idx+n)%n;track.style.transform="translateX("+(-i*100)+"%)";for(var k=0;k<n;k++)dots[k].classList.toggle("active",k===i);}
+  function start(){if(timer||paused||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;timer=setInterval(function(){go(i+1);},3500);}
+  function stop(){if(timer){clearInterval(timer);timer=null;}}
+  function restart(){stop();start();}
+  slider.addEventListener("mouseenter",function(){paused=true;stop();});
+  slider.addEventListener("mouseleave",function(){paused=false;start();});
+  slider.addEventListener("focusin",function(){paused=true;stop();});
+  slider.addEventListener("focusout",function(){paused=false;start();});
+  var startX=null;
+  slider.addEventListener("touchstart",function(e){paused=true;stop();startX=e.touches[0].clientX;},{passive:true});
+  slider.addEventListener("touchend",function(e){if(startX!==null){var dx=e.changedTouches[0].clientX-startX;if(Math.abs(dx)>40)go(i+(dx<0?1:-1));startX=null;}paused=false;setTimeout(start,1500);},{passive:true});
+  document.addEventListener("visibilitychange",function(){if(document.hidden)stop();else start();});
+  go(0);start();
+})();
+</script>
 </body>
 </html>
