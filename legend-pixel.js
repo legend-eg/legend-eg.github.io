@@ -110,13 +110,34 @@
   if (page === "checkout.html") {
     var checkoutSent = false;
     var tries2 = 0;
+    /* Snapshot of the numeric order total + ids, captured before the cart is
+       cleared on success. Purchase must send a clean number (e.g. 550) with
+       currency EGP — never parse it back out of the Arabic success text. */
+    var lastTotal = 0, lastIds = [], lastItems = 0;
+    function snapshot() {
+      try {
+        var t = 0;
+        if (typeof window.grandTotal === "function") t = Number(window.grandTotal()) || 0;
+        if (!(t > 0) && typeof window.cartTotal === "function") t = Number(window.cartTotal()) || 0;
+        if (t > 0) lastTotal = t;
+        if (typeof window.cartList === "function") {
+          var list = window.cartList();
+          if (list.length) {
+            lastIds = list.map(function (i) { return String(i.id); });
+            lastItems = list.reduce(function (s, i) { return s + (Number(i.qty) || 1); }, 0);
+          }
+        }
+      } catch (e) {}
+    }
+    document.addEventListener("click", function (e) {
+      if (e.target && e.target.closest && e.target.closest("#ofSubmit")) snapshot();
+    }, true);
     var iv2 = setInterval(function () {
       tries2++;
-      var total = 0, ids = [];
+      snapshot();
+      var total = 0, ids = lastIds;
       try {
         if (typeof window.cartTotal === "function") total = Number(window.cartTotal()) || 0;
-        if (typeof window.cartList === "function")
-          ids = window.cartList().map(function (i) { return String(i.id); });
       } catch (e) {}
       if (total > 0 && ids.length && !checkoutSent) {
         checkoutSent = true;
@@ -136,10 +157,13 @@
         var orderNo = (document.getElementById("osNo") || {}).textContent || "";
         orderNo = orderNo.trim();
         var detail = (document.getElementById("osDetail") || {}).textContent || "";
-        var m = detail.match(/الإجمالي\s*([\d,٠-٩]+)/);
-        var value = m ? Number(m[1].replace(/,/g, "").replace(/[٠-٩]/g, function (d) {
+        /* Fallback only: success text is "الإجمالي عند الاستلام 550 جنيه",
+           so the old /الإجمالي\s*(\d+)/ never matched and value was sent as 0. */
+        var m = detail.match(/الإجمالي عند الاستلام\s*:?\s*([\d,٠-٩]+)/);
+        var parsed = m ? Number(m[1].replace(/,/g, "").replace(/[٠-٩]/g, function (d) {
           return "٠١٢٣٤٥٦٧٨٩".indexOf(d);
         })) : 0;
+        var value = lastTotal > 0 ? lastTotal : parsed;
         var key = "legend_pixel_purchase_" + (orderNo || "unknown");
         try {
           if (localStorage.getItem(key)) { purchaseSent = true; obs.disconnect(); return; }
@@ -148,8 +172,10 @@
         purchaseSent = true;
         obs.disconnect();
         track("Purchase", {
-          value: value, currency: "EGP",
+          value: Number(value) || 0, currency: "EGP",
+          content_ids: lastIds,
           content_type: "product",
+          num_items: lastItems || undefined,
           order_id: orderNo
         });
       });
