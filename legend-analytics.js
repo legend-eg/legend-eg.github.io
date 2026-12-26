@@ -100,3 +100,18 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", hook);
   else hook();
 })();
+
+/* Microsoft Clarity — installed 2026-12-27, project zzcg9o7ygu under amgdlegend@gmail.com.
+   Session recordings and heatmaps, loaded lazily after page load like GA. */
+(function () {
+  "use strict";
+  function load() {
+    (function (c, l, a, r, i, t, y) {
+      c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+      t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
+      y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+    })(window, document, "clarity", "script", "zzcg9o7ygu");
+  }
+  if (document.readyState === "complete") load();
+  else window.addEventListener("load", load);
+})();
