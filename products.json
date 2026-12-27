@@ -33,7 +33,7 @@
           "hex": "#3D302E",
           "price": 550,
           "old": 750,
-          "oos": false,
+          "oos": true,
           "img": "img/mw1-main.jpg",
           "gallery": [
             "img/mw1-main.jpg",
