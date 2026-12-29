@@ -3,62 +3,6 @@
   "source": "legend-shop-products sheet — manual snapshot, update only on Amgad's word",
   "products": [
     {
-      "id": "MW1",
-      "en": "Thor",
-      "ar": "",
-      "cat": "wallet",
-      "price": 550,
-      "old": 750,
-      "badge": "الأكثر طلبًا",
-      "color": "بني مشحم",
-      "colorHex": "#3D302E",
-      "img": "img/mw1-main.jpg",
-      "gallery": [
-        "img/mw1-main.jpg",
-        "img/mw1-1.jpg",
-        "img/mw1-2.jpg",
-        "img/mw1-3.jpg"
-      ],
-      "galAlt": [],
-      "desc": "محفظة Thor، للي كروته كتير وعايز كل حاجة في مكانها.\n١٢ جيب للكروت، وقلاب شباك، ومكان للكاش، من جلد طبيعي ١٠٠٪.\nالمقاس: ١١×٩ سم.\nLegend… الأسطورة بتتصنّع هنا.",
-      "short": "جلد طبيعي مشحم، ١٢ جيب للكروت وقلاب شباك ومكان للكاش.",
-      "slots": "١٢ جيوب كروت + جيب قلاب + مكان للكاش",
-      "size": "١١*٩ سم",
-      "tags": "محفظة ثنائية بايفولد bifold قلاب شباك بطاقة جلد طبيعي",
-      "filt": "",
-      "oos": false,
-      "variants": [
-        {
-          "color": "بني مشحم",
-          "hex": "#3D302E",
-          "price": 550,
-          "old": 750,
-          "oos": true,
-          "img": "img/mw1-main.jpg",
-          "gallery": [
-            "img/mw1-main.jpg",
-            "img/mw1-1.jpg",
-            "img/mw1-2.jpg",
-            "img/mw1-3.jpg"
-          ]
-        },
-        {
-          "color": "هافان",
-          "hex": "#B08968",
-          "price": 550,
-          "old": 750,
-          "oos": false,
-          "img": "img/mw1-havana-main.jpg",
-          "gallery": [
-            "img/mw1-havana-main.jpg",
-            "img/mw1-havana-1.jpg",
-            "img/mw1-havana-2.jpg",
-            "img/mw1-havana-3.jpg"
-          ]
-        }
-      ]
-    },
-    {
       "id": "MW2",
       "en": "Poseidon",
       "ar": "",
@@ -238,8 +182,8 @@
       "en": "Cyclops",
       "ar": "",
       "cat": "wallet",
-      "price": 600,
-      "old": null,
+      "price": 500,
+      "old": 600,
       "badge": "جديد",
       "color": "أسود",
       "colorHex": "#1C1C1C",

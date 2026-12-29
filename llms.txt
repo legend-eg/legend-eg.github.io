@@ -11,10 +11,9 @@ Slogan: الأسطورة بتتصنّع هنا (The legend is made here).
 
 ## Available models
 
-- [Thor](https://legend-eg.github.io/product.html?id=MW1): 550 EGP. جلد طبيعي مشحم، ١٢ جيب للكروت وقلاب شباك ومكان للكاش.
 - [Poseidon](https://legend-eg.github.io/product.html?id=MW2): 600 EGP. جلد طبيعي، ٧ جيوب للكروت و٢ شباك ومكان للكاش.
 - [Hades](https://legend-eg.github.io/product.html?id=MW4): 350 EGP. جلد طبيعي، ٥ جيوب للكروت وجيب عملات بكبسولة ومكان للكاش.
-- [Cyclops](https://legend-eg.github.io/product.html?id=MW5): 600 EGP. جلد طبيعي، ٨ جيوب للكروت وقلاب شباك ومكانين للكاش.
+- [Cyclops](https://legend-eg.github.io/product.html?id=MW5): 500 EGP. جلد طبيعي، ٨ جيوب للكروت وقلاب شباك ومكانين للكاش.
 
 ## Contact
 
