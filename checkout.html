@@ -48,7 +48,7 @@ h1{font-size:24px;font-weight:900;margin:10px 0 4px}
 .ship-note{color:var(--muted);font-size:12.5px;margin:8px 0 0}
 .promo-row{display:flex;gap:8px;margin-top:12px}
 .promo-row input{flex:1;text-transform:uppercase;min-width:0}
-.promo-row button{background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:0 20px;font-weight:900;color:var(--text)}
+.phone-row{display:flex;gap:8px;align-items:center}.phone-row input{flex:1;min-width:0}.phone-confirm{border:1px solid var(--line);background:var(--surface2);color:var(--text);border-radius:10px;padding:12px 18px;font-weight:900;cursor:pointer}.phone-check{display:none;color:#43d17c;font-size:24px;font-weight:900}.phone-note{font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.6}.promo-row button{background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:0 20px;font-weight:900;color:var(--text)}
 .promo-msg{display:none;font-size:13px;font-weight:800;margin:8px 0 0}
 .promo-msg.ok{display:block;color:#1e7d32}
 .promo-msg.bad{display:block;color:#c0392b}
@@ -112,7 +112,8 @@ input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);borde
       <label for="ofName">الاسم بالكامل *</label>
       <input id="ofName" type="text" autocomplete="name" placeholder="اسمك">
       <label for="ofPhone">رقم الموبايل (واتساب) *</label>
-      <input id="ofPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx">
+      <div class="phone-row"><input id="ofPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx"><button type="button" class="phone-confirm" id="ofPhoneConfirm">تأكيد</button><span class="phone-check" id="ofPhoneCheck">✓</span></div>
+      <div class="phone-note">ممكن نتواصل مع حضرتك على الرقم ده لتأكيد الطلب أو استكماله.</div>
       <label for="ofGov">المحافظة *</label>
       <select id="ofGov"><option value="">اختار المحافظة</option><option>القاهرة</option><option>الجيزة</option><option>الإسكندرية</option><option>الدقهلية</option><option>البحر الأحمر</option><option>البحيرة</option><option>الفيوم</option><option>الغربية</option><option>الإسماعيلية</option><option>المنوفية</option><option>المنيا</option><option>القليوبية</option><option>الوادي الجديد</option><option>السويس</option><option>أسوان</option><option>أسيوط</option><option>بني سويف</option><option>بورسعيد</option><option>دمياط</option><option>الشرقية</option><option>جنوب سيناء</option><option>كفر الشيخ</option><option>مطروح</option><option>الأقصر</option><option>قنا</option><option>شمال سيناء</option><option>سوهاج</option></select>
       <label for="ofAddr">العنوان بالتفصيل *</label>
@@ -290,6 +291,30 @@ function loadProducts(){
 }
 loadProducts();
 
+
+var PHONE_CONFIRMED = false;
+var LEAD_TIMER = null;
+function leadPayload(){
+  var items = cartList().filter(function(i){ return PRODUCTS[i.id]; });
+  var lines = items.map(function(i, idx){ var p = PRODUCTS[i.id], v = varOf(p, i.color); return (idx+1) + ". " + p.id + " " + p.en + " — " + v.color + " × " + i.qty + " = " + (v.price*i.qty) + " جنيه"; });
+  var gov = document.getElementById("ofGov").value;
+  var ship = shippingFor(gov);
+  return JSON.stringify({ type:"lead", name:document.getElementById("ofName").value.trim(), phone:"'"+document.getElementById("ofPhone").value.trim(), gov:gov, address:document.getElementById("ofAddr").value.trim(), notes:document.getElementById("ofNotes").value.trim(), items:lines.join("\n"), total:(cartTotal()+(ship||0))+" جنيه" });
+}
+function saveLead(){
+  if(!PHONE_CONFIRMED) return;
+  fetch(ORDER_ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:leadPayload(),keepalive:true}).catch(function(){});
+}
+function queueLead(){ if(!PHONE_CONFIRMED) return; clearTimeout(LEAD_TIMER); LEAD_TIMER=setTimeout(saveLead,1200); }
+document.getElementById("ofPhoneConfirm").addEventListener("click",function(){
+  var phone=document.getElementById("ofPhone").value.trim();
+  var err=document.getElementById("ofErr");
+  if(!/^01[0-9]{9}$/.test(phone.replace(/\s/g,""))){ PHONE_CONFIRMED=false; document.getElementById("ofPhoneCheck").style.display="none"; err.textContent="اكتب رقم موبايل مصري صحيح (١١ رقم يبدأ بـ 01)."; err.style.display="block"; return; }
+  err.style.display="none"; PHONE_CONFIRMED=true; document.getElementById("ofPhoneCheck").style.display="inline"; saveLead();
+});
+document.getElementById("ofPhone").addEventListener("input",function(){ PHONE_CONFIRMED=false; document.getElementById("ofPhoneCheck").style.display="none"; });
+["ofName","ofGov","ofAddr","ofNotes"].forEach(function(id){ document.getElementById(id).addEventListener("input",queueLead); document.getElementById(id).addEventListener("change",queueLead); });
+
 var ORDER_SUBMITTING = false; /* قفل منع الإرسال المزدوج */
 var PENDING_ORDER = null; /* {fingerprint, orderNo} — نفس الطلب يحتفظ برقمه عبر المحاولات */
 document.getElementById("orderForm").addEventListener("submit", function(ev){
@@ -324,7 +349,7 @@ document.getElementById("orderForm").addEventListener("submit", function(ev){
       orderNo: "LG-" + ymd + "-" + Math.floor(1000 + Math.random()*9000) };
   }
   var orderNo = PENDING_ORDER.orderNo;
-  var payload = JSON.stringify({ name: name, phone: "'" + phone, gov: gov, address: addr, notes: notes, orderNo: orderNo, items: "رقم الطلب: " + orderNo + "\n" + lines.join("\n") + "\nإجمالي المنتجات: " + productsTotal + " جنيه\nالشحن (" + gov + "): " + (shippingNow === 0 ? "مجاني" : shippingNow + " جنيه") + "\nالإجمالي عند الاستلام: " + totalNow + " جنيه" + (APPLIED_PROMO ? "\nبروموكود: " + APPLIED_PROMO + " — شحن مجاني (" + gov + ")" : (shippingNow === 0 ? "\nشحن مجاني تلقائيًا (" + gov + ") — لفترة محدودة حتى نهاية العام" : "")), total: totalNow + " جنيه" });
+  var payload = JSON.stringify({ type: "order", name: name, phone: "'" + phone, gov: gov, address: addr, notes: notes, orderNo: orderNo, items: "رقم الطلب: " + orderNo + "\n" + lines.join("\n") + "\nإجمالي المنتجات: " + productsTotal + " جنيه\nالشحن (" + gov + "): " + (shippingNow === 0 ? "مجاني" : shippingNow + " جنيه") + "\nالإجمالي عند الاستلام: " + totalNow + " جنيه" + (APPLIED_PROMO ? "\nبروموكود: " + APPLIED_PROMO + " — شحن مجاني (" + gov + ")" : (shippingNow === 0 ? "\nشحن مجاني تلقائيًا (" + gov + ") — لفترة محدودة حتى نهاية العام" : "")), total: totalNow + " جنيه" });
   var btn = document.getElementById("ofSubmit");
   ORDER_SUBMITTING = true;
   btn.disabled = true; btn.textContent = "بيتبعت…";
