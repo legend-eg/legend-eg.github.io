@@ -147,6 +147,11 @@ nav.main a:hover{background:var(--surface2)}
 .old{color:var(--muted);text-decoration:line-through;font-size:14px;font-weight:700}
 .order-now{margin-top:10px;background:var(--gold);color:#23261a;border:0;border-radius:12px;padding:15px;font-weight:900;font-size:16px;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;cursor:pointer}
 .order-now:hover{background:#d6c07c}
+.sticky-order{position:fixed;bottom:0;right:0;left:0;z-index:60;background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(0,0,0,.14);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:none;align-items:center;gap:12px}
+.sticky-order.show{display:flex}
+.sticky-order .so-price{font-weight:900;font-size:18px;white-space:nowrap}
+.sticky-order .so-sub{color:var(--muted);font-size:11.5px;font-weight:700}
+.sticky-order button{flex:1;background:var(--gold);color:#23261a;border:0;border-radius:12px;padding:14px;font-weight:900;font-size:16px;min-height:52px;cursor:pointer}
 
 .add-btn{margin-top:8px;background:transparent;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px;font-weight:800;font-size:13.5px;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;cursor:pointer}
 .notify-btn{margin-top:8px;background:#25d366;color:#fff;border-radius:12px;padding:13px;font-weight:900;font-size:14.5px;display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:50px;text-align:center;text-decoration:none;cursor:pointer}
@@ -476,6 +481,7 @@ a.card-img{display:block;text-decoration:none}
     </section>
   </div>
   <div class="empty" id="pEmpty">بنحمّل الموديل…</div>
+<div class="sticky-order" id="stickyOrder"><div><div class="so-price" id="soPrice"></div><div class="so-sub">الدفع عند الاستلام أو أونلاين</div></div><button type="button" id="soBtn">اطلب الآن</button></div>
 </main>
 <footer>
   <div class="footer-in">
@@ -757,11 +763,11 @@ function renderProduct(){
     document.getElementById("buyArea").style.display = "";
     document.getElementById("pSoon").style.display = "none";
     document.getElementById("pOos").style.display = "";
-    document.getElementById("pPrice").textContent = fmt(v.price);
+    document.getElementById("pPrice").textContent = fmt(v.price); document.getElementById("soPrice").textContent = fmt(v.price);
     var oldElO = document.getElementById("pOld");
     if(v.old){ oldElO.textContent = fmt(v.old); oldElO.style.display = ""; } else oldElO.style.display = "none";
     document.getElementById("qtyRow").style.display = "none";
-    document.getElementById("pOrder").style.display = "none";
+    document.getElementById("pOrder").style.display = "none"; document.getElementById("stickyOrder").classList.remove("show");
     document.getElementById("pAdd").style.display = "none";
     document.getElementById("pWa").style.display = "none";
     document.getElementById("pTrust").style.display = "";
@@ -775,10 +781,10 @@ function renderProduct(){
     document.getElementById("pNotify").style.display = "none";
     document.getElementById("pTrust").style.display = "";
     document.getElementById("qtyRow").style.display = "";
-    document.getElementById("pOrder").style.display = "";
+    document.getElementById("pOrder").style.display = ""; document.getElementById("stickyOrder").classList.add("show");
     document.getElementById("pAdd").style.display = "";
     document.getElementById("pWa").style.display = "";
-    document.getElementById("pPrice").textContent = fmt(v.price);
+    document.getElementById("pPrice").textContent = fmt(v.price); document.getElementById("soPrice").textContent = fmt(v.price);
     var oldEl = document.getElementById("pOld");
     if(v.old){ oldEl.textContent = fmt(v.old); oldEl.style.display = ""; } else oldEl.style.display = "none";
     document.getElementById("pWa").href = "https://wa.me/" + WA + "?text=" + encodeURIComponent("أهلاً، عايز أطلب موديل " + p.id + " " + p.en + " — لون " + v.color + " بسعر " + v.price + " جنيه" + "\n" + window.location.href);
@@ -805,7 +811,9 @@ function renderSimilar(p){
 
 document.getElementById("qPlus").addEventListener("click", function(){ qty = Math.min(99, qty + 1); document.getElementById("qVal").textContent = qty; });
 document.getElementById("qMinus").addEventListener("click", function(){ qty = Math.max(1, qty - 1); document.getElementById("qVal").textContent = qty; });
-document.getElementById("pOrder").addEventListener("click", function(){ if(!cur) return; addToCart(cur.id, qty, true, curVar().color); window.location.href = "checkout.html"; });
+function goCheckout(){ if(!cur) return; addToCart(cur.id, qty, true, curVar().color); window.location.href = "checkout.html"; }
+document.getElementById("pOrder").addEventListener("click", goCheckout);
+document.getElementById("soBtn").addEventListener("click", goCheckout);
 document.getElementById("pAdd").addEventListener("click", function(){ if(!cur) return; addToCart(cur.id, qty, false, curVar().color); setTimeout(function(){ window.location.href = "shop.html"; }, 900); });
 document.getElementById("pSave").addEventListener("click", function(){
   if(!cur) return;

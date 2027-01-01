@@ -136,6 +136,7 @@ input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);borde
       <p class="err" id="ofErr"></p>
       <a class="err-wa" id="ofWaFallback" href="#" target="_blank" rel="noopener">ابعت طلبك على واتساب بدل كده</a>
       <button class="btn-order" id="ofSubmit" type="submit">تأكيد الطلب</button>
+      <p class="phone-note" style="text-align:center">الدفع عند الاستلام أو أونلاين · معاينة مع المندوب · استبدال لعيوب الصناعة</p>
       <div class="divider">أو</div>
       <a class="wa-link" id="waOrder" href="https://wa.me/201027194235" target="_blank" rel="noopener">إتمام الطلب على واتساب</a>
     </form>
@@ -159,7 +160,7 @@ input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);borde
 var WA = "201027194235";
 var PAY_DEST = { instapay: { label: "إنستا باي", dest: "amgadabozaid9@instapay" }, vodafone: { label: "فودافون كاش", dest: "01027194235" } };
 function payMethod(){ var r = document.querySelector('input[name="payMethod"]:checked'); return r ? r.value : "cod"; }
-document.querySelectorAll('input[name="payMethod"]').forEach(function(r){ r.addEventListener("change", function(){ document.getElementById("payHint").style.display = payMethod() === "cod" ? "none" : "block"; }); });
+document.querySelectorAll('input[name="payMethod"]').forEach(function(r){ r.addEventListener("change", function(){ document.getElementById("payHint").style.display = payMethod() === "cod" ? "none" : "block"; try{ if(window.clarity) clarity("event", "payment_" + payMethod()); }catch(e){} try{ if(window.gtag) gtag("event", "payment_method_selected", { method: payMethod() }); }catch(e){} }); });
 var SHEET_ID = "1yNg9n0snW4FYZBNtPRzGmB2o9SWc-RO0Jg2fEF4HlDk";
 var ORDER_ENDPOINT = "https://script.google.com/macros/s/AKfycbxa_QNrkcMjLxunqr3dfmwSxd6f29mScMGMpkNblVf30P346vNk9fUzMwsT6FHaKEyyyQ/exec";
 var PRODUCTS = {};
@@ -371,7 +372,7 @@ document.getElementById("orderForm").addEventListener("submit", function(ev){
   var payload = JSON.stringify({ type: "order", name: name, phone: "'" + phone, gov: gov, address: addr, notes: notes, orderNo: orderNo, items: "رقم الطلب: " + orderNo + "\n" + lines.join("\n") + "\nإجمالي المنتجات: " + productsTotal + " جنيه\nالشحن (" + gov + "): " + (shippingNow === 0 ? "مجاني" : shippingNow + " جنيه") + "\nالإجمالي: " + totalNow + " جنيه\nطريقة الدفع: " + payLabel + (APPLIED_PROMO ? "\nبروموكود: " + APPLIED_PROMO + " — شحن مجاني (" + gov + ")" : (shippingNow === 0 ? "\nشحن مجاني تلقائيًا (" + gov + ") — لفترة محدودة حتى نهاية العام" : "")), total: totalNow + " جنيه" });
   var btn = document.getElementById("ofSubmit");
   ORDER_SUBMITTING = true;
-  btn.disabled = true; btn.textContent = "بيتبعت…";
+  btn.disabled = true; btn.textContent = "جاري إرسال الطلب… استنى ثواني";
   function sendAttempt(attempt){
     var opts = { method: "POST", mode: "no-cors", headers: {"Content-Type": "text/plain;charset=utf-8"}, body: payload };
     var timer = null;
@@ -396,7 +397,7 @@ document.getElementById("orderForm").addEventListener("submit", function(ev){
     document.getElementById("osDetail").textContent = name + " — الإجمالي " + totalNow + " جنيه (شامل الشحن" + (shippingNow === 0 ? " المجاني 🎉" : " " + shippingNow + " جنيه") + ") — هنكلمك على " + phone;
     if(payNow !== "cod"){
       var pd = PAY_DEST[payNow];
-      document.getElementById("osNote").innerHTML = "خطوة أخيرة: حوّل المبلغ واكتب كود الأوردر في ملحوظة التحويل، وهنأكد استلام الدفع ونجهز طلبك على طول.";
+      document.getElementById("osNote").innerHTML = "خطوة أخيرة: حوّل المبلغ واكتب كود الأوردر في ملحوظة التحويل، وهنجهز طلبك أول ما يوصلنا التحويل.";
       var box = document.getElementById("osPayBox");
       box.innerHTML = "حوّل <b>" + totalNow + " جنيه</b> " + pd.label + " إلى<br><span class=\"pay-dest\">" + pd.dest + "</span> <button type=\"button\" class=\"copy-btn\" data-copy=\"" + pd.dest + "\">نسخ</button><br>واكتب كود الأوردر في ملحوظة التحويل<br><span class=\"pay-dest\">" + orderNo + "</span> <button type=\"button\" class=\"copy-btn\" data-copy=\"" + orderNo + "\">نسخ</button>";
       box.classList.add("show");
@@ -426,7 +427,7 @@ document.getElementById("orderForm").addEventListener("submit", function(ev){
     waBtn.href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(waText);
     waBtn.style.display = "block";
   })
-  .finally(function(){ ORDER_SUBMITTING = false; btn.disabled = false; btn.textContent = "تأكيد الطلب"; });
+  .finally(function(){ ORDER_SUBMITTING = false; if(document.getElementById("checkoutMain").style.display !== "none"){ btn.disabled = false; btn.textContent = "تأكيد الطلب"; } });
 });
 </script>
 <script data-goatcounter="https://legend-eg.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
