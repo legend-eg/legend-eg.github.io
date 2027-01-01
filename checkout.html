@@ -80,6 +80,14 @@ input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);borde
 .btn-shop{margin-top:14px;background:var(--gold);color:#23261a;border:0;border-radius:12px;padding:14px 26px;font-weight:900;font-size:15.5px;text-decoration:none;display:inline-block}
 
 .loading{color:var(--muted);text-align:center;padding:22px}
+.pay-opt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin-top:10px;cursor:pointer}
+.pay-opt input{width:auto;margin-top:4px}
+.pay-opt b{display:block;font-size:15px}
+.pay-opt small{color:var(--muted);font-size:12.5px}
+.pay-box{display:none;background:var(--surface2);border-radius:12px;padding:14px;margin-top:12px;font-size:14px;line-height:2}
+.pay-box.show{display:block}
+.pay-box .pay-dest{font-weight:900;direction:ltr;display:inline-block}
+.copy-btn{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:2px 12px;font-weight:800;font-size:12.5px;color:var(--gold2);min-height:32px}
 </style>
 <link rel="canonical" href="https://legend-eg.github.io/checkout.html">
 </head>
@@ -120,6 +128,11 @@ input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);borde
       <textarea id="ofAddr" rows="2" placeholder="الشارع، العمارة، علامة مميزة"></textarea>
       <label for="ofNotes">ملاحظات (اختياري)</label>
       <input id="ofNotes" type="text" placeholder="أي حاجة عايز تقولها">
+      <label>طريقة الدفع</label>
+      <label class="pay-opt"><input type="radio" name="payMethod" value="cod" checked><span><b>الدفع عند الاستلام</b><small>ادفع كاش لما الأوردر يوصلك</small></span></label>
+      <label class="pay-opt"><input type="radio" name="payMethod" value="instapay"><span><b>إنستا باي</b><small>تحويل لحظي من تطبيق إنستا باي</small></span></label>
+      <label class="pay-opt"><input type="radio" name="payMethod" value="vodafone"><span><b>فودافون كاش</b><small>تحويل على محفظة Legend</small></span></label>
+      <p class="phone-note" id="payHint" style="display:none">بعد تأكيد الطلب هنوريك بيانات التحويل وكود الأوردر اللي تكتبه في ملحوظة التحويل.</p>
       <p class="err" id="ofErr"></p>
       <a class="err-wa" id="ofWaFallback" href="#" target="_blank" rel="noopener">ابعت طلبك على واتساب بدل كده</a>
       <button class="btn-order" id="ofSubmit" type="submit">تأكيد الطلب</button>
@@ -134,7 +147,8 @@ input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);borde
     <p class="os-sub">شكرًا لثقتك في Legend — طلبك اتسجل وهنكلمك قريب للتأكيد.</p>
     <div class="os-no"><span>رقم الطلب</span><strong id="osNo">LG-000000-0000</strong></div>
     <p class="os-detail" id="osDetail"></p>
-    <p class="os-note">احتفظ برقم الطلب ده — هتحتاجه في أي متابعة.<br>الدفع عند الاستلام، وهنأكد معاك كل التفاصيل في مكالمة التأكيد.</p>
+    <p class="os-note" id="osNote">احتفظ برقم الطلب ده — هتحتاجه في أي متابعة.<br>الدفع عند الاستلام، وهنأكد معاك كل التفاصيل في مكالمة التأكيد.</p>
+    <div class="pay-box" id="osPayBox" style="text-align:right;width:100%"></div>
     <a class="os-wa" id="osWa" href="#" target="_blank" rel="noopener">لتأكيد أسرع: كلمنا واتساب واذكر رقم الطلب</a>
     <a class="btn-shop" href="shop.html">متابعة التسوق</a>
   </div>
@@ -143,6 +157,9 @@ input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);borde
 <script src="legend-data.js"></script>
 <script>
 var WA = "201027194235";
+var PAY_DEST = { instapay: { label: "إنستا باي", dest: "amgadabozaid9@instapay" }, vodafone: { label: "فودافون كاش", dest: "01027194235" } };
+function payMethod(){ var r = document.querySelector('input[name="payMethod"]:checked'); return r ? r.value : "cod"; }
+document.querySelectorAll('input[name="payMethod"]').forEach(function(r){ r.addEventListener("change", function(){ document.getElementById("payHint").style.display = payMethod() === "cod" ? "none" : "block"; }); });
 var SHEET_ID = "1yNg9n0snW4FYZBNtPRzGmB2o9SWc-RO0Jg2fEF4HlDk";
 var ORDER_ENDPOINT = "https://script.google.com/macros/s/AKfycbxa_QNrkcMjLxunqr3dfmwSxd6f29mScMGMpkNblVf30P346vNk9fUzMwsT6FHaKEyyyQ/exec";
 var PRODUCTS = {};
@@ -341,7 +358,9 @@ document.getElementById("orderForm").addEventListener("submit", function(ev){
   var shippingNow = shippingFor(gov);
   var totalNow = productsTotal + (shippingNow || 0);
   /* نفس البيانات = نفس رقم الطلب، فإعادة المحاولة ما تعملش أوردر مكرر برقم جديد */
-  var fingerprint = JSON.stringify([name, phone, gov, addr, notes, lines, totalNow, APPLIED_PROMO]);
+  var payNow = payMethod();
+  var payLabel = payNow === "cod" ? "الدفع عند الاستلام" : PAY_DEST[payNow].label + " (مستني تأكيد التحويل)";
+  var fingerprint = JSON.stringify([name, phone, gov, addr, notes, lines, totalNow, APPLIED_PROMO, payNow]);
   if(!PENDING_ORDER || PENDING_ORDER.fingerprint !== fingerprint){
     var dNow = new Date();
     var ymd = String(dNow.getFullYear()).slice(2) + String(dNow.getMonth()+1).padStart(2, "0") + String(dNow.getDate()).padStart(2, "0");
@@ -349,7 +368,7 @@ document.getElementById("orderForm").addEventListener("submit", function(ev){
       orderNo: "LG-" + ymd + "-" + Math.floor(1000 + Math.random()*9000) };
   }
   var orderNo = PENDING_ORDER.orderNo;
-  var payload = JSON.stringify({ type: "order", name: name, phone: "'" + phone, gov: gov, address: addr, notes: notes, orderNo: orderNo, items: "رقم الطلب: " + orderNo + "\n" + lines.join("\n") + "\nإجمالي المنتجات: " + productsTotal + " جنيه\nالشحن (" + gov + "): " + (shippingNow === 0 ? "مجاني" : shippingNow + " جنيه") + "\nالإجمالي عند الاستلام: " + totalNow + " جنيه" + (APPLIED_PROMO ? "\nبروموكود: " + APPLIED_PROMO + " — شحن مجاني (" + gov + ")" : (shippingNow === 0 ? "\nشحن مجاني تلقائيًا (" + gov + ") — لفترة محدودة حتى نهاية العام" : "")), total: totalNow + " جنيه" });
+  var payload = JSON.stringify({ type: "order", name: name, phone: "'" + phone, gov: gov, address: addr, notes: notes, orderNo: orderNo, items: "رقم الطلب: " + orderNo + "\n" + lines.join("\n") + "\nإجمالي المنتجات: " + productsTotal + " جنيه\nالشحن (" + gov + "): " + (shippingNow === 0 ? "مجاني" : shippingNow + " جنيه") + "\nالإجمالي: " + totalNow + " جنيه\nطريقة الدفع: " + payLabel + (APPLIED_PROMO ? "\nبروموكود: " + APPLIED_PROMO + " — شحن مجاني (" + gov + ")" : (shippingNow === 0 ? "\nشحن مجاني تلقائيًا (" + gov + ") — لفترة محدودة حتى نهاية العام" : "")), total: totalNow + " جنيه" });
   var btn = document.getElementById("ofSubmit");
   ORDER_SUBMITTING = true;
   btn.disabled = true; btn.textContent = "بيتبعت…";
@@ -374,8 +393,19 @@ document.getElementById("orderForm").addEventListener("submit", function(ev){
   sendAttempt(1)
   .then(function(){
     document.getElementById("osNo").textContent = orderNo;
-    document.getElementById("osDetail").textContent = name + " — الإجمالي عند الاستلام " + totalNow + " جنيه (شامل الشحن" + (shippingNow === 0 ? " المجاني 🎉" : " " + shippingNow + " جنيه") + ") — هنكلمك على " + phone;
-    document.getElementById("osWa").href = "https://wa.me/" + WA + "?text=" + encodeURIComponent("أهلاً Legend، أنا " + name + "، لسه عامل طلب من الموقع ورقم الطلب " + orderNo);
+    document.getElementById("osDetail").textContent = name + " — الإجمالي " + totalNow + " جنيه (شامل الشحن" + (shippingNow === 0 ? " المجاني 🎉" : " " + shippingNow + " جنيه") + ") — هنكلمك على " + phone;
+    if(payNow !== "cod"){
+      var pd = PAY_DEST[payNow];
+      document.getElementById("osNote").innerHTML = "خطوة أخيرة: حوّل المبلغ واكتب كود الأوردر في ملحوظة التحويل، وهنأكد استلام الدفع ونجهز طلبك على طول.";
+      var box = document.getElementById("osPayBox");
+      box.innerHTML = "حوّل <b>" + totalNow + " جنيه</b> " + pd.label + " إلى<br><span class=\"pay-dest\">" + pd.dest + "</span> <button type=\"button\" class=\"copy-btn\" data-copy=\"" + pd.dest + "\">نسخ</button><br>واكتب كود الأوردر في ملحوظة التحويل<br><span class=\"pay-dest\">" + orderNo + "</span> <button type=\"button\" class=\"copy-btn\" data-copy=\"" + orderNo + "\">نسخ</button>";
+      box.classList.add("show");
+      box.querySelectorAll("[data-copy]").forEach(function(b){ b.addEventListener("click", function(){ var t=this.getAttribute("data-copy"); if(navigator.clipboard) navigator.clipboard.writeText(t); this.textContent="اتنسخ ✓"; }); });
+      document.getElementById("osWa").textContent = "تم التحويل؟ دوس هنا وبلغنا على واتساب";
+      document.getElementById("osWa").href = "https://wa.me/" + WA + "?text=" + encodeURIComponent("أهلاً Legend، أنا " + name + "، حولت " + totalNow + " جنيه " + pd.label + " لطلب رقم " + orderNo);
+    } else {
+      document.getElementById("osWa").href = "https://wa.me/" + WA + "?text=" + encodeURIComponent("أهلاً Legend، أنا " + name + "، لسه عامل طلب من الموقع ورقم الطلب " + orderNo);
+    }
     try{ localStorage.setItem("legend_last_order", orderNo); }catch(e){}
     cart = {}; saveCart();
     document.getElementById("checkoutMain").style.display = "none";
