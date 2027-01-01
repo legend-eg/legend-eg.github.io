@@ -2,6 +2,8 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://connect.facebook.net https://gc.zgo.at https://www.googletagmanager.com https://www.clarity.ms https://scripts.clarity.ms; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://www.facebook.com https://www.google-analytics.com https://www.googletagmanager.com https://www.clarity.ms https://c.clarity.ms https://c.bing.com; connect-src 'self' https://*.clarity.ms https://c.bing.com https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com https://docs.google.com https://script.google.com https://script.googleusercontent.com https://legend-eg.goatcounter.com https://www.facebook.com https://connect.facebook.net; form-action 'self' https://script.google.com; base-uri 'self'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="img/d0d2095fe7.png">
@@ -42,6 +44,11 @@ a{color:inherit}
 .en{font-family:'Marcellus',serif;letter-spacing:.04em}
 
 /* announcement */
+.free-ship{max-width:1200px;margin:16px auto 0;padding:0 16px}
+.free-ship-in{background:var(--olive);color:#f5efdc;border:1px solid var(--gold);border-radius:14px;padding:14px 18px;text-align:center;font-weight:800;font-size:15px;line-height:1.7}
+.free-ship code{direction:ltr;unicode-bidi:embed;background:none;color:var(--gold);border-radius:0;padding:0;font-family:inherit;font-weight:900;letter-spacing:.04em;white-space:nowrap}
+.free-ship .free-ship-note{display:block;font-size:13px;font-weight:700;color:#d8d2ba}
+@media (max-width:560px){.free-ship-in{font-size:14px;padding:12px 14px}}
 
 
 
@@ -109,12 +116,17 @@ nav.main a:hover{background:var(--surface2)}
 .toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
 .toolbar select{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:10px;padding:0 12px;font-weight:700;font-size:14px}
 .toolbar .count{color:var(--muted);font-size:13px;font-weight:700}
+.avail-toggle{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:999px;padding:0 16px;min-height:44px;font-weight:800;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:background .22s ease,color .22s ease,border-color .22s ease}
+.avail-toggle::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px rgba(200,176,106,.25);flex:none}
+.avail-toggle:hover{background:rgba(46,51,32,.08)}
+.avail-toggle[aria-pressed="true"]{background:var(--olive);color:#f5efdc;border-color:var(--olive)}
+.avail-toggle[aria-pressed="true"]::before{background:var(--gold)}
 
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:transform .18s ease, box-shadow .18s ease}
 .card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
-.card-img{position:relative;background:#efe9d8;aspect-ratio:4/3;overflow:hidden;border:0;padding:0;width:100%;cursor:pointer}
-.card-img img{width:100%;height:100%;object-fit:cover}
+.card-img{position:relative;background:#ffffff;aspect-ratio:4/5;overflow:hidden;border:0;padding:0;width:100%;cursor:pointer}
+.card-img img{width:100%;height:100%;object-fit:contain;background:#ffffff}
 .badge{position:absolute;top:10px;inset-inline-start:10px;background:var(--olive);color:var(--gold);font-size:11px;font-weight:800;padding:4px 10px;border-radius:6px}
 .badge.sale{background:var(--red);color:#fff}
 .card-body{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}
@@ -129,6 +141,10 @@ nav.main a:hover{background:var(--surface2)}
 .tool-btn:active{transform:scale(.93)}
 .tool-btn.saved{color:var(--red);border-color:var(--red)}
 .tool-btn.saved svg{fill:currentColor}
+.color-picker{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.color-opt{display:flex;align-items:center;gap:7px;border:1.5px solid var(--line);background:var(--surface);color:var(--text);border-radius:999px;padding:7px 13px;font-weight:800;font-size:13px;cursor:pointer;min-height:40px}
+.color-opt.sel{border-color:var(--gold2);box-shadow:0 0 0 2px var(--gold)}
+.color-opt.oos{opacity:.55}
 .fixed-color{display:inline-flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-weight:800;font-size:14px}
 .one-color-note{font-size:12px;color:var(--muted);margin:6px 0 0}
 .modal-tools{display:flex;gap:10px}
@@ -141,7 +157,48 @@ nav.main a:hover{background:var(--surface2)}
 .price small{font-size:12px;font-weight:700;color:var(--muted)}
 .old{color:var(--muted);text-decoration:line-through;font-size:14px;font-weight:700}
 .order-now{margin-top:10px;background:var(--gold);color:#23261a;border:0;border-radius:12px;padding:15px;font-weight:900;font-size:16px;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;cursor:pointer}
+.oos-note{margin-top:10px;background:#e9e2d0;color:#71685a;border:1px dashed #b7ab8d;border-radius:12px;padding:15px;font-weight:900;font-size:15px;display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;text-align:center}
+.notify-btn{margin-top:8px;background:#25d366;color:#fff;border-radius:12px;padding:13px;font-weight:900;font-size:14.5px;display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:50px;text-align:center;text-decoration:none;cursor:pointer}
+.b2b-btn{margin-top:6px;background:transparent;color:var(--gold2);border:0;padding:4px 2px;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;width:100%;min-height:28px;text-align:center;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.card-secondary{display:flex;gap:8px;margin-top:8px}
+.card-secondary .add-btn{flex:1 1 0;margin-top:0;min-height:42px;padding:9px 4px;font-size:12.5px;font-weight:800;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--text);text-decoration:none;display:flex;align-items:center;justify-content:center;gap:5px;cursor:pointer;white-space:nowrap}
+.card-secondary .add-btn:active{transform:scale(.98)}
 .order-now:hover{background:#d6c07c}
+.card .order-now{margin-top:12px;background:linear-gradient(180deg,#3a4029,var(--olive));color:var(--gold);border:2px solid var(--gold);border-radius:14px;padding:17px 10px;font-weight:900;font-size:19px;letter-spacing:.01em;width:100%;min-height:62px;box-shadow:0 10px 22px rgba(46,51,32,.38),inset 0 1px 0 rgba(200,176,106,.45);transition:transform .15s,box-shadow .15s,background .15s}
+.card .order-now svg{flex:none}
+.card .order-now:hover{background:linear-gradient(180deg,#454c31,#333a24);box-shadow:0 12px 26px rgba(46,51,32,.45),inset 0 1px 0 rgba(200,176,106,.55)}
+.card .order-now:active{transform:scale(.98);box-shadow:0 6px 14px rgba(46,51,32,.35)}
+.card .card-secondary{margin-top:7px}
+.card .card-secondary .add-btn{min-height:36px;padding:7px 4px;font-size:12px;font-weight:700;border:1px solid var(--line);border-radius:9px;background:transparent;color:var(--muted)}
+.card .b2b-btn{margin-top:2px;padding:2px;font-size:11px;font-weight:600;min-height:24px;color:var(--muted)}
+
+/* out-of-stock cards: much smaller + quieter — available cards stay the heroes */
+.card.oos-card{box-shadow:none;opacity:.82;background:color-mix(in srgb,var(--surface) 88%,var(--bg))}
+.card.oos-card:hover{transform:none;box-shadow:none}
+.card.oos-card .card-img{aspect-ratio:16/10;background:color-mix(in srgb,var(--surface) 82%,#8a8a82)}
+.card.oos-card .card-img img{filter:grayscale(.88) saturate(.22) contrast(.92);opacity:.52;transform:scale(.8)}
+.card.oos-card .card-body{padding:8px;gap:2px}
+.card.oos-card .card-body .code{font-size:10px;color:var(--muted);opacity:.75}
+.card.oos-card .card-body h3{font-size:13px;color:var(--muted);font-weight:700}
+.card.oos-card .card-body h3 .en{font-size:12.5px}
+.card.oos-card .card-body .desc{font-size:11.5px;line-height:1.45;color:var(--muted);opacity:.82;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card.oos-card .colors{font-size:10.5px;opacity:.78}
+.card.oos-card .dot{width:10px;height:10px;filter:grayscale(.65);opacity:.7}
+.card.oos-card .price{font-size:13.5px;color:var(--muted);font-weight:700}
+.card.oos-card .price small{font-size:10.5px}
+.card.oos-card .old{font-size:11px;opacity:.75}
+.card.oos-card .card-tools{top:7px;inset-inline-end:7px;gap:4px;opacity:.72}
+.card.oos-card .tool-btn{width:30px;height:30px;min-height:30px;box-shadow:none}
+.card.oos-card .tool-btn svg{width:15px;height:15px}
+.card.oos-card .oos-note{margin-top:4px;padding:5px 6px;min-height:0;font-size:11.5px;font-weight:700;border-radius:8px;color:var(--muted);background:transparent;border-color:color-mix(in srgb,var(--muted) 45%,transparent);opacity:.88}
+.card.oos-card .notify-btn{margin-top:4px;padding:6px;min-height:34px;font-size:11.5px;font-weight:700;border-radius:8px;background:transparent;color:color-mix(in srgb,#1e7d4f 72%,var(--muted));border:1px solid rgba(37,211,102,.34);opacity:.9}
+.card.oos-card .notify-btn svg{width:13px;height:13px;opacity:.8}
+@media (prefers-color-scheme: dark){.card.oos-card .notify-btn{color:color-mix(in srgb,#5fd68b 68%,var(--muted))}}
+@media (max-width:680px){.card.oos-card .card-body{padding:7px}}
+@media (prefers-color-scheme: dark){
+.card .order-now{background:linear-gradient(180deg,#d6c07c,var(--gold));color:#23261a;border-color:#e2cf96;box-shadow:0 10px 24px rgba(0,0,0,.5),0 0 0 1px rgba(200,176,106,.35),inset 0 1px 0 rgba(255,255,255,.45)}
+.card .order-now:hover{background:linear-gradient(180deg,#e0cb8c,#d0b878)}
+}
 
 .add-btn{margin-top:8px;background:transparent;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px;font-weight:800;font-size:13.5px;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;cursor:pointer}
 .empty{display:none;text-align:center;padding:50px 20px;color:var(--muted);font-weight:700}
@@ -233,7 +290,7 @@ footer a:hover{color:#fff}
 .modal-box{background:var(--bg);width:100%;height:100%;height:100dvh;max-height:100dvh;margin:0;border-radius:0;overflow:hidden;position:relative;z-index:2;display:grid;grid-template-columns:1.05fr 1fr;animation:pageIn .18s ease}
 @keyframes pageIn{from{transform:translateY(10px)}to{transform:translateY(0)}}
 .modal-media{display:flex;flex-direction:column;background:#efe9d8;min-height:0;height:100%;overflow:hidden}
-.modal-media img.main{flex:1;min-height:0;width:100%;height:auto;object-fit:cover}
+.modal-media img.main{flex:1;min-height:0;width:100%;height:auto;object-fit:contain;background:#ffffff}
 .thumbs{display:flex;gap:10px;padding:12px;background:var(--surface);border-top:1px solid var(--line);flex-wrap:wrap;align-items:center}
 .thumbs button{width:68px;height:68px;min-height:48px;padding:0;border:2px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface);flex:none;cursor:pointer}
 .thumbs button:active{transform:scale(.96)}
@@ -248,8 +305,8 @@ footer a:hover{color:#fff}
 button,.chip,.thumbs button{touch-action:manipulation;-webkit-tap-highlight-color:rgba(200,176,106,.35)}
 .opt-label{font-size:13px;font-weight:800}
 .specs{font-size:13px;color:var(--muted);display:grid;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px}
-.toast{position:fixed;bottom:22px;inset-inline-start:50%;transform:translate(50%,80px);background:var(--olive);color:#f5efdc;padding:12px 22px;border-radius:999px;font-weight:800;font-size:14px;z-index:300;transition:transform .3s;box-shadow:var(--shadow)}
-.toast.show{transform:translate(50%,0)}
+.toast{position:fixed;bottom:22px;inset-inline-start:50%;transform:translate(50%,calc(100% + 40px));opacity:0;visibility:hidden;background:var(--olive);color:#f5efdc;padding:12px 22px;border-radius:999px;font-weight:800;font-size:14px;z-index:300;transition:transform .3s,opacity .3s,visibility .3s;box-shadow:var(--shadow)}
+.toast.show{transform:translate(50%,0);opacity:1;visibility:visible}
 .floating-wa{position:fixed;bottom:18px;inset-inline-end:18px;z-index:50;width:56px;height:56px;border-radius:50%;background:var(--olive);display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.25);text-decoration:none}
 
 /* lightbox — fullscreen image viewer */
@@ -267,6 +324,23 @@ button,.chip,.thumbs button{touch-action:manipulation;-webkit-tap-highlight-colo
 .lb-thumbs button.sel{border-color:var(--gold)}
 .lb-thumbs button img{width:100%;height:100%;object-fit:cover}
 #mImg{cursor:zoom-in}
+
+/* image zoom (pinch / double-tap / pan) */
+.lb-stage{overflow:hidden;touch-action:none;position:relative}
+.lb-stage img{transform-origin:center center;will-change:transform;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;touch-action:none;cursor:zoom-in}
+.lb-stage img.zoomed{cursor:grab}
+.lb-stage img.zoomed:active{cursor:grabbing}
+.lb-hint{font-size:11px;font-weight:700;color:rgba(233,227,203,.75)}
+#pImg{cursor:zoom-in}
+.zoom-hint{position:absolute;bottom:10px;inset-inline-end:10px;z-index:3;background:rgba(20,22,14,.72);color:#f5efdc;border:1px solid rgba(200,176,106,.6);border-radius:999px;padding:5px 11px;font-size:11.5px;font-weight:800;pointer-events:none}
+.modal-media{position:relative}
+
+.lightbox{background:#080906}
+.lb-bar{flex-wrap:wrap;background:#080906}
+#lbCount{white-space:nowrap}
+.lb-thumbs{max-width:100%;overflow-x:auto}
+
+
 .fs-hint{font-size:11px;font-weight:800;color:var(--muted);align-self:center}
 
 @media (max-width:960px){
@@ -286,13 +360,17 @@ button,.chip,.thumbs button{touch-action:manipulation;-webkit-tap-highlight-colo
   .modal-media img.main{height:36dvh;max-height:340px;flex:none}
   .modal-body{padding:18px 16px 8px;height:auto}
   .qty button{width:48px;height:48px;min-height:48px;font-size:20px}
-  .search-box{display:none}
+  .search-box{display:flex;flex:1;min-width:0}
   .card-body{padding:10px}
   .card-body h3{font-size:14px}
   .price{font-size:16px}
 }
 @media (prefers-reduced-motion: reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
+.shop-tools{background:var(--surface);border-bottom:1px solid var(--line)}
+.shop-tools .tools-in{max-width:1200px;margin:0 auto;padding:10px 16px}
+.shop-tools .header-actions{display:flex;align-items:center;gap:10px;margin-inline-start:0}
+.shop-tools .search-box{flex:1;min-width:0}
 /* drawer close (prominent) + contact panel + teaser cards */
 .drawer-close{width:48px;height:48px;min-height:48px;font-size:20px;font-weight:900;border:2px solid var(--gold2);background:var(--surface);color:var(--text);flex:none}
 .contact-toggle{background:var(--gold);color:#23261a;border:0;border-radius:10px;padding:11px 22px;font-weight:900;font-size:14.5px;cursor:pointer;min-height:44px}
@@ -314,9 +392,9 @@ footer{margin-top:36px}
 .fab-wrap{position:fixed;bottom:18px;inset-inline-end:18px;z-index:56;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
 .fab-menu{display:none;flex-direction:column;gap:10px;align-items:flex-end}
 .fab-wrap.open .fab-menu{display:flex}
-.fab-item{display:flex;align-items:center;gap:9px;background:var(--surface);border:1px solid var(--line);color:var(--text);border-radius:999px;padding:5px 14px 5px 5px;text-decoration:none;font-weight:800;font-size:13.5px;box-shadow:var(--shadow);animation:fadeUp .18s ease both}
+.fab-item{display:grid;place-items:center;width:48px;height:48px;background:var(--surface);border:1px solid var(--line);color:var(--text);border-radius:50%;padding:0;text-decoration:none;box-shadow:var(--shadow);animation:fadeUp .18s ease both}
 .fab-ic{width:36px;height:36px;border-radius:50%;background:var(--olive);color:#fff;display:grid;place-items:center;font-size:16px;flex:none}
-.fab-ic.fb{font-family:Georgia,serif;font-weight:900;font-size:20px}
+.fab-ic.wa{background:#25d366}.fab-ic.phone{background:#59613c}.fab-ic.mail{background:#c8b06a;color:#2e3320}.fab-ic.ig{background:linear-gradient(45deg,#f9ce34,#ee2a7b,#6228d7)}.fab-ic.fb{background:#1877f2}.fab-ic.tt{background:#111}
 .fab-main{width:56px;height:56px;border-radius:50%;background:var(--olive);border:0;box-shadow:0 8px 24px rgba(0,0,0,.25);display:grid;place-items:center;cursor:pointer;color:#fff;padding:0}
 .fab-main .x{display:none;font-size:19px;font-weight:900}
 .fab-wrap.open .fab-main .bub{display:none}
@@ -341,32 +419,35 @@ a.card-img{display:block;text-decoration:none}
 .copyright{font-size:13px;padding-top:10px;padding-bottom:12px}
 @media(max-width:400px){.filters{gap:2px}.chip{font-size:11.5px;padding:8px 4px}.chip.active{font-size:13px;padding:8px 8px}}
 </style>
+<link rel="canonical" href="https://legend-eg.github.io/shop.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": 1, "item": {"@type": "Product", "name": "Poseidon", "sku": "MW2", "image": "https://legend-eg.github.io/img/mw2-main.jpg", "description": "جلد طبيعي، ٧ جيوب للكروت و٢ شباك ومكان للكاش.", "brand": {"@type": "Brand", "name": "Legend"}, "offers": {"@type": "Offer", "url": "https://legend-eg.github.io/product.html?id=MW2", "priceCurrency": "EGP", "price": 600, "availability": "https://schema.org/InStock"}}}, {"@type": "ListItem", "position": 2, "item": {"@type": "Product", "name": "Osiris", "sku": "MW3", "image": "https://legend-eg.github.io/img/mw3-main.jpg", "description": "جلد طبيعي، ١٣ جيب للكروت وشباك قلاب شفاف وجيبين للكاش.", "brand": {"@type": "Brand", "name": "Legend"}, "offers": {"@type": "Offer", "url": "https://legend-eg.github.io/product.html?id=MW3", "priceCurrency": "EGP", "price": 700, "availability": "https://schema.org/OutOfStock"}}}, {"@type": "ListItem", "position": 3, "item": {"@type": "Product", "name": "Thor", "sku": "MW1", "image": "https://legend-eg.github.io/img/mw1-main.jpg", "description": "جلد طبيعي مشحم، ١٢ جيب للكروت وقلاب شباك ومكان للكاش.", "brand": {"@type": "Brand", "name": "Legend"}, "offers": {"@type": "Offer", "url": "https://legend-eg.github.io/product.html?id=MW1", "priceCurrency": "EGP", "price": 550, "availability": "https://schema.org/OutOfStock"}}}, {"@type": "ListItem", "position": 4, "item": {"@type": "Product", "name": "Hades", "sku": "MW4", "image": "https://legend-eg.github.io/img/mw4-main.jpg", "description": "جلد طبيعي، ٥ جيوب للكروت وجيب عملات بكبسولة ومكان للكاش.", "brand": {"@type": "Brand", "name": "Legend"}, "offers": {"@type": "Offer", "url": "https://legend-eg.github.io/product.html?id=MW4", "priceCurrency": "EGP", "price": 350, "availability": "https://schema.org/InStock"}}}, {"@type": "ListItem", "position": 5, "item": {"@type": "Product", "name": "Nile", "sku": "MCH1", "image": "https://legend-eg.github.io/img/mch1-1.jpg", "description": "جلد طبيعي، ٣ جيوب للكروت وكراتة بوب أب تسع أكتر من ٥ كروت.", "brand": {"@type": "Brand", "name": "Legend"}, "offers": {"@type": "Offer", "url": "https://legend-eg.github.io/product.html?id=MCH1", "priceCurrency": "EGP", "price": 600, "availability": "https://schema.org/OutOfStock"}}}, {"@type": "ListItem", "position": 6, "item": {"@type": "Product", "name": "Cyclops", "sku": "MW5", "image": "https://legend-eg.github.io/img/mw5-main.jpg", "description": "جلد طبيعي، ٨ جيوب للكروت وقلاب شباك ومكانين للكاش.", "brand": {"@type": "Brand", "name": "Legend"}, "offers": {"@type": "Offer", "url": "https://legend-eg.github.io/product.html?id=MW5", "priceCurrency": "EGP", "price": 500, "availability": "https://schema.org/InStock"}}}, {"@type": "ListItem", "position": 7, "item": {"@type": "Product", "name": "Asgard", "sku": "HBM1", "image": "https://legend-eg.github.io/img/hbm1-main.jpg", "description": "جلد طبيعي، جيب موبايل أمامي و١٢ جيب للكروت ومساحة بسوستة داخلية.", "brand": {"@type": "Brand", "name": "Legend"}, "offers": {"@type": "Offer", "url": "https://legend-eg.github.io/product.html?id=HBM1", "priceCurrency": "EGP", "price": 1100, "availability": "https://schema.org/OutOfStock"}}}, {"@type": "ListItem", "position": 8, "item": {"@type": "Product", "name": "Set", "sku": "MCH2", "image": "https://legend-eg.github.io/img/mch2-main.jpg", "description": "جلد طبيعي، ٨ جيوب للكروت في مقاس خفيف.", "brand": {"@type": "Brand", "name": "Legend"}, "offers": {"@type": "Offer", "url": "https://legend-eg.github.io/product.html?id=MCH2", "priceCurrency": "EGP", "price": 300, "availability": "https://schema.org/OutOfStock"}}}, {"@type": "ListItem", "position": 9, "item": {"@type": "Product", "name": "Ammit", "sku": "MCH3", "image": "https://legend-eg.github.io/img/mch3-main.jpg", "description": "جلد طبيعي بنقشة كروكو، ٦ جيوب للكروت وجيب استخدامات مختلفة.", "brand": {"@type": "Brand", "name": "Legend"}, "offers": {"@type": "Offer", "url": "https://legend-eg.github.io/product.html?id=MCH3", "priceCurrency": "EGP", "price": 250, "availability": "https://schema.org/OutOfStock"}}}, {"@type": "ListItem", "position": 10, "item": {"@type": "Product", "name": "Janus", "sku": "MW6", "image": "https://legend-eg.github.io/img/mw6-main.jpg", "description": "جلد طبيعي، محفظة وكراتة في نفس الوقت، ٨ جيوب للكروت ومكان للكاش.", "brand": {"@type": "Brand", "name": "Legend"}, "offers": {"@type": "Offer", "url": "https://legend-eg.github.io/product.html?id=MW6", "priceCurrency": "EGP", "price": 800, "availability": "https://schema.org/OutOfStock"}}}]}</script>
 </head>
-<body><div style="background:#c8b06a;color:#2e3320;text-align:center;padding:10px 14px;font-weight:700;font-size:15px;position:relative;z-index:1">🚧 الموقع تحت الإنشاء — دي نسخة تجريبية للمراجعة، الموديلات والأسعار النهائية قريبًا</div>
+<body>
 
 
 <header>
   <div class="header-in">
-    <a class="logo" href="index.html" aria-label="Legend — الرئيسية"><img class="logo-img on-light" src="img/d1d695a202.png" alt="شعار Legend"><img class="logo-img on-dark" src="img/bb5deb7674.png" alt="شعار Legend"></a>
+    <a class="logo" href="index.html" aria-label="Legend — الرئيسية"><img class="logo-img on-light" src="img/d1d695a202.png" alt="شعار Legend"><img class="logo-img on-dark" src="img/bb5deb7674.png" alt="" aria-hidden="true"></a>
     <nav class="main">
+      <a href="index.html">الرئيسية</a>
       <a href="shop.html">المتجر</a>
-      <a href="#wallets">المحافظ</a>
-      <a href="index.html#custom">تصنيع خاص</a>
       <a href="policies.html">الشحن والاسترجاع</a>
     </nav>
-    <div class="header-actions">
+  </div>
+</header>
+<div class="shop-tools"><div class="tools-in">
+<div class="header-actions">
       <label class="search-box">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         <input id="searchInput" type="search" placeholder="دوّر على موديل… محفظة، كارد هولدر">
       </label>
-      <a class="icon-btn" href="saved.html" aria-label="الموديلات المحفوظة"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg><span class="cart-count" id="savedCount" style="display:none">0</span></a>
+      <a class="icon-btn" href="saved.html" aria-label="الموديلات المحفوظة"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg><span class="cart-count" id="savedCount" role="status" aria-label="عدد الموديلات المحفوظة" style="display:none">0</span></a>
       <button class="icon-btn" id="cartBtn" aria-label="سلة التسوق">
         <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 7h15l-1.5 9h-12z"/><path d="M6 7L5 3H2"/><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/></svg>
-        <span class="cart-count" id="cartCount" style="display:none">0</span>
+        <span class="cart-count" id="cartCount" role="status" aria-label="عدد المنتجات في السلة" style="display:none">0</span>
       </button>
     </div>
-  </div>
-</header>
+</div></div>
 
 
 
@@ -396,8 +477,23 @@ a.card-img{display:block;text-decoration:none}
       <option value="high">السعر: من الأعلى للأقل</option>
       <option value="name">الاسم أبجدياً</option>
     </select>
+    <button type="button" class="avail-toggle" id="availToggle" aria-pressed="false">المتوفر بس</button>
   </div>
 
+  <section class="free-ship" aria-label="عرض الشحن المجاني" style="padding:0;margin:0 0 18px">
+    <div class="free-ship-in">🎄 شحن مجاني للقاهرة والجيزة لفترة محدودة حتى نهاية العام</div>
+  </section>
+
+  <section aria-label="مزايا الشراء" style="display:grid;grid-template-columns:1fr 1fr;gap:14px 10px;margin:0 0 20px;text-align:center">
+    <div><div style="font-size:22px;color:var(--gold2)">💳</div><div style="font-size:12.5px;font-weight:700;color:var(--muted);margin-top:3px">الدفع عند الاستلام</div></div>
+    <div><div style="font-size:22px;color:var(--gold2)">🚚</div><div style="font-size:12.5px;font-weight:700;color:var(--muted);margin-top:3px">شحن لجميع المحافظات</div></div>
+    <div><div style="font-size:22px;color:var(--gold2)">↩️</div><div style="font-size:12.5px;font-weight:700;color:var(--muted);margin-top:3px">ضمان استرجاع واستبدال لعيوب الصناعة</div></div>
+    <div><div style="font-size:22px;color:var(--gold2)">🛡️</div><div style="font-size:12.5px;font-weight:700;color:var(--muted);margin-top:3px">خبرة أكتر من 25 سنة</div></div>
+  </section>
+
+  <div id="secAll" style="display:none">
+    <div class="grid" id="gridAll"></div>
+  </div>
   <div id="secWallet">
     <div class="section-head cat-head">
       <div><h3>المحافظ</h3></div>
@@ -464,7 +560,8 @@ a.card-img{display:block;text-decoration:none}
   <div class="modal-box">
     <button class="modal-close" id="modalClose" aria-label="إغلاق">✕</button>
     <div class="modal-media">
-      <img class="main" id="mImg" src="img/42e9cfac80.jpg" alt="صورة الموديل" title="اضغط لعرض الصورة بملء الشاشة" role="button" tabindex="0" aria-label="عرض الصورة بملء الشاشة">
+      <img class="main" id="mImg" src="img/mw1-main.jpg" alt="صورة الموديل" title="اضغط لعرض الصورة بملء الشاشة" role="button" tabindex="0" aria-label="عرض الصورة بملء الشاشة">
+      <span class="zoom-hint">🔍 دوس للتكبير</span>
       <div class="thumbs" id="mThumbs" style="display:none"></div>
     </div>
     <div class="modal-body">
@@ -473,11 +570,12 @@ a.card-img{display:block;text-decoration:none}
       <div class="price-row"><span class="price" id="mPrice"></span><span class="old" id="mOld"></span></div>
       <p id="mDesc" style="margin:0;color:var(--muted);font-size:14px"></p>
       <div>
-        <div class="opt-label">لون الموديل</div>
+        <div class="opt-label">اللون</div>
+        <div class="color-picker" id="mColors" style="display:none"></div>
         <div style="margin-top:8px"><span class="fixed-color" id="mColor"></span></div>
         
       </div>
-      <div>
+      <div id="mQtyRow">
         <div class="opt-label">الكمية</div>
         <div class="qty" style="margin-top:8px">
           <button id="mMinus" aria-label="تقليل الكمية">−</button><span id="mQty">1</span><button id="mPlus" aria-label="زيادة الكمية">+</button>
@@ -486,6 +584,8 @@ a.card-img{display:block;text-decoration:none}
       <div class="specs" id="mSpecs"></div>
       <p style="margin:0;font-size:12px;color:var(--muted)">الشحن يُحسب حسب المحافظة عند التأكيد، والدفع عند الاستلام — <a href="policies.html" id="mPolicyLink" style="font-weight:800;text-decoration:underline">سياسات الشحن والاسترجاع</a></p>
       <div class="modal-actions">
+        <div class="oos-note" id="mOos" style="display:none;margin-top:0">نفذت الكمية — غير متاح حاليًا</div>
+        <a class="notify-btn" id="mNotify" href="#" target="_blank" rel="noopener" style="display:none;margin-top:8px">بلغني لما يتوفر</a>
         <button class="order-now" id="mOrderNow" style="margin-top:0">اطلب الآن</button>
         <button class="add-btn" id="mAdd" style="padding:12px;font-size:14.5px;min-height:48px">أضف للسلة</button>
         <a class="btn" id="mWa" href="https://wa.me/201027194235?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%88%D8%AF%D9%8A%D9%84%20MW1%20Odysseus%20%E2%80%94%20%D9%84%D9%88%D9%86%20%D9%83%D8%AD%D9%84%D9%8A%20%C3%97%201%20%3D%20250%20%D8%AC%D9%86%D9%8A%D9%87" target="_blank" rel="noopener" style="border:1px solid var(--line);color:var(--text);min-height:44px;font-size:13.5px;font-weight:800"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg> أو اطلبه على واتساب</a>
@@ -509,9 +609,9 @@ a.card-img{display:block;text-decoration:none}
   <button class="lb-btn lb-close" id="lbClose" aria-label="إغلاق العارض">✕</button>
   <button class="lb-btn lb-prev" id="lbPrev" aria-label="الصورة السابقة">‹</button>
   <button class="lb-btn lb-next" id="lbNext" aria-label="الصورة التالية">›</button>
-  <div class="lb-stage"><img id="lbImg" src="img/42e9cfac80.jpg" alt="صورة الموديل بملء الشاشة"></div>
+  <div class="lb-stage"><img id="lbImg" src="img/mw1-main.jpg" alt="صورة الموديل بملء الشاشة"></div>
   <div class="lb-bar">
-    <span id="lbCount"></span>
+    <span id="lbCount"></span><span class="lb-hint">قرّب بإصبعين أو دوس مرتين للتكبير</span>
     <div class="lb-thumbs" id="lbThumbs"></div>
   </div>
 </div>
@@ -519,14 +619,14 @@ a.card-img{display:block;text-decoration:none}
 <div class="toast" id="toast">اتضاف للسلة ✓</div>
 <div class="fab-wrap" id="fabWrap">
   <div class="fab-menu">
-    <a class="fab-item" href="https://wa.me/201027194235?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D9%85%D9%88%D8%AF%D9%8A%D9%84%20%D9%85%D9%86%20Legend" target="_blank" rel="noopener"><span class="fab-ic" aria-hidden="true">💬</span>واتساب</a>
-    <a class="fab-item" href="tel:+201027194235"><span class="fab-ic" aria-hidden="true">📞</span>اتصال هاتفي</a>
-    <a class="fab-item" href="mailto:amgdlegend@gmail.com"><span class="fab-ic" aria-hidden="true">✉️</span>بريد إلكتروني</a>
-    <a class="fab-item" href="https://www.facebook.com/profile.php?id=61597439426279" target="_blank" rel="noopener"><span class="fab-ic fb" aria-hidden="true">f</span>فيسبوك</a>
+    <a class="fab-item" href="https://wa.me/201027194235?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D9%85%D9%88%D8%AF%D9%8A%D9%84%20%D9%85%D9%86%20Legend" target="_blank" rel="noopener" aria-label="واتساب"><span class="fab-ic wa" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg></span></a>
+    <a class="fab-item" href="mailto:amgdlegend@gmail.com" aria-label="بريد إلكتروني"><span class="fab-ic mail" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg></span></a>
+    <a class="fab-item" href="https://www.facebook.com/profile.php?id=61597439426279" target="_blank" rel="noopener" aria-label="فيسبوك"><span class="fab-ic fb" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5z"/></svg></span></a>
   </div>
   <button class="fab-main" id="fabMain" type="button" aria-label="تواصل معنا" aria-expanded="false"><svg class="bub" width="26" height="26" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M5 2h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-8l-6 5.5V4a2 2 0 0 1 2-2z" transform="translate(-1 1)"/></svg><span class="x" aria-hidden="true">✕</span></button>
 </div>
 
+<script src="legend-data.js"></script>
 <script>
 var WA = "201027194235";
 var PRODUCTS = [
@@ -543,55 +643,64 @@ function catName(c){ return CATNAME[c] || c; }
 var SHEET_ID = "1yNg9n0snW4FYZBNtPRzGmB2o9SWc-RO0Jg2fEF4HlDk";
 var sheetLoaded = false; /* counts stay blank until live Sheet data arrives, so they never flicker from fallback values */
 function cellText(c){ return (c && (c.f != null ? c.f : c.v) != null) ? String((c.f != null ? c.f : c.v)) : ""; }
-var PRODUCTS_CACHE_KEY = "legend_products_v1";
-function applySheetProducts(out){ PRODUCTS = out; sheetLoaded = true; render(); updateCartUI(); updateSavedUI(); }
+function applySheetProducts(out){ PRODUCTS = out; sheetLoaded = true; normalizeCart(); render(); updateCartUI(); updateSavedUI(); }
 function loadFromSheet(){
-  try{
-    var rawCache = sessionStorage.getItem(PRODUCTS_CACHE_KEY);
-    if(rawCache){ var cj = JSON.parse(rawCache); if(cj && cj.ts && (Date.now() - cj.ts) < 900000 && cj.items && cj.items.length){ PRODUCTS = cj.items; sheetLoaded = true; render(); updateCartUI(); updateSavedUI(); } }
-  }catch(e){}
-  fetch("https://docs.google.com/spreadsheets/d/" + SHEET_ID + "/gviz/tq?tqx=out:json&sheet=products")
-  .then(function(r){ return r.text(); })
-  .then(function(t){
-    var json = JSON.parse(t.substring(t.indexOf("{"), t.lastIndexOf("}") + 1));
-    var rows = (json.table && json.table.rows) || [];
-    var out = [];
-    for(var i=0;i<rows.length;i++){
-      var c = rows[i].c || [];
-      var id = cellText(c[0]).trim();
-      if(!id || id === "id") continue;
-      var status = cellText(c[12]).trim().toLowerCase();
-      if(status === "hidden") continue;
-      var cat = cellText(c[2]).trim().toLowerCase();
-      if(cat.indexOf("card") !== -1 || cat.indexOf("كارد") !== -1) cat = "card";
-      else if(cat.indexOf("bag") !== -1 || cat.indexOf("هاند") !== -1 || cat.indexOf("شنط") !== -1) cat = "bag";
-      else if(cat.indexOf("wallet") !== -1 || cat.indexOf("محفظ") !== -1) cat = "wallet";
-      var img = cellText(c[8]).trim() || "img/soon.jpg";
-      var gal = cellText(c[13]).trim();
-      var price = parseFloat(cellText(c[3])) || 0;
-      var old = parseFloat(cellText(c[4])) || null;
-      if(status === "soon"){
-        out.push({id:id, en:"Soon", ar:"", cat:cat || "wallet", price:0, old:null, badge:null, color:"", colorHex:"#2e3320", img:"img/soon.jpg", gallery:["img/soon.jpg"], galAlt:["قريبًا"], desc:cellText(c[9]).trim() || "قريبًا — موديل جديد في الطريق.", slots:"", size:"", filt:"", soon:true});
-      } else {
-        out.push({id:id, en:cellText(c[1]).trim() || id, ar:"", cat:cat || "wallet", price:price, old:old, badge:cellText(c[5]).trim() || null, color:cellText(c[6]).trim(), colorHex:cellText(c[7]).trim() || "#333333", img:img, gallery: gal ? gal.split(",").map(function(s){return s.trim();}) : [img], galAlt:[], desc:cellText(c[9]).trim(), slots:cellText(c[10]).trim(), size:cellText(c[11]).trim(), filt:""});
-      }
-    }
-    if(out.length){ try{ sessionStorage.setItem(PRODUCTS_CACHE_KEY, JSON.stringify({ts: Date.now(), items: out})); }catch(e){} applySheetProducts(out); }
-  })
-  .catch(function(){});
+  /* products.json الثابت أولًا، والشيت احتياطي — التفاصيل في legend-data.js */
+  LegendData.load().then(function(d){ applySheetProducts(d.products); }).catch(function(){});
 }
-loadFromSheet();
-
 var cart = {}; try{ cart = JSON.parse(localStorage.getItem("legend_cart")||"{}")||{}; }catch(e){ cart = {}; } // key: id -> {id,qty}
 var saved = {}; try{ saved = JSON.parse(localStorage.getItem("legend_saved")||"{}")||{}; }catch(e){ saved = {}; } // الموديلات المحفوظة في الجلسة دي: id -> true
-var activeFilter = "all", searchTerm = "", sortBy = "featured";
-var modalId = null, modalQty = 1, modalGal = 0;
+loadFromSheet();
+var activeFilter = "all", searchTerm = "", sortBy = "featured", availOnly = false;
+var modalId = null, modalQty = 1, modalGal = 0, modalVar = 0, modalGalList = [];
 var lbList = [], lbIdx = 0, lbAlts = [];
 
 function fmt(n){ return n.toLocaleString("ar-EG") + " ج.م"; }
+function normAr(x){ return (""+x).toLowerCase().replace(/ة/g,"ه").replace(/[إأآ]/g,"ا").replace(/ى/g,"ي").replace(/ؤ/g,"و").replace(/ئ/g,"ي"); }
 function byId(id){ for(var i=0;i<PRODUCTS.length;i++) if(PRODUCTS[i].id===id) return PRODUCTS[i]; return null; }
-function imgOf(p){ return p.img; }
-function galleryOf(p){ return p.gallery && p.gallery.length ? p.gallery : [imgOf(p)]; }
+function parseVariants(t){
+  var json = JSON.parse(t.substring(t.indexOf("{"), t.lastIndexOf("}") + 1));
+  var rows = (json.table && json.table.rows) || [];
+  var map = {};
+  for(var i=0;i<rows.length;i++){
+    var c = rows[i].c || [];
+    var mid = cellText(c[0]).trim();
+    if(!mid || mid === "model_id") continue;
+    var st = cellText(c[5]).trim().toLowerCase();
+    if(st === "hidden") continue;
+    var vimg = cellText(c[6]).trim();
+    if(!vimg) continue;
+    var vgal = cellText(c[7]).trim();
+    (map[mid] = map[mid] || []).push({ color: cellText(c[1]).trim(), hex: cellText(c[2]).trim() || "#333333", price: parseFloat(cellText(c[3])) || 0, old: parseFloat(cellText(c[4])) || null, oos: (st === "oos"), img: vimg, gallery: vgal ? vgal.split(",").map(function(x){return x.trim();}) : [vimg] });
+  }
+  return map;
+}
+function attachVariants(list, map){
+  for(var i=0;i<list.length;i++){
+    var p = list[i], vs = map[p.id];
+    if(!vs || !vs.length) continue;
+    p.variants = vs;
+    var d = null;
+    for(var j=0;j<vs.length;j++) if(!vs[j].oos){ d = vs[j]; break; }
+    if(!d) d = vs[0];
+    p.defColor = d.color;
+    p.color = d.color; p.colorHex = d.hex; p.price = d.price; p.old = d.old; p.img = d.img; p.gallery = d.gallery;
+    p.oos = vs.every(function(v){ return v.oos; });
+  }
+}
+function varsOf(p){ return (p && p.variants && p.variants.length) ? p.variants : null; }
+function varOf(p, color){
+  var vs = varsOf(p);
+  if(!vs) return { color:p.color, hex:p.colorHex, price:p.price, old:p.old, img:p.img, gallery:p.gallery, oos:!!p.oos };
+  for(var i=0;i<vs.length;i++) if(vs[i].color === color) return vs[i];
+  for(var j=0;j<vs.length;j++) if(!vs[j].oos) return vs[j];
+  return vs[0];
+}
+function imgOfV(v){ return v.img ? v.img + "?v=" + IMG_V : v.img; }
+function galleryOfV(v){ var g = v.gallery && v.gallery.length ? v.gallery : [v.img]; return g.map(function(u){ return u ? u + "?v=" + IMG_V : u; }); }
+var IMG_V = "13";
+function imgOf(p){ return p.img ? p.img + "?v=" + IMG_V : p.img; }
+function galleryOf(p){ var g = p.gallery && p.gallery.length ? p.gallery : [p.img]; return g.map(function(u){ return u ? u + "?v=" + IMG_V : u; }); }
 function galleryAlt(p, i){ return (p.galAlt && p.galAlt[i]) ? p.galAlt[i] : (p.en + " — " + catName(p.cat) + " من الجلد الطبيعي"); }
 function filtOf(p){ return ""; }
 
@@ -602,41 +711,69 @@ var WA_ICON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColo
 function isCard(p){ return p.cat === "card"; }
 function cardHTML(p){
     var isSaved = !!saved[p.id];
+    var buyHtml = p.oos
+      ? '<div class="oos-note">نفذت الكمية — غير متاح حاليًا</div>' + '<a class="notify-btn" href="https://wa.me/'+WA+'?text=' + encodeURIComponent("أهلاً Legend، عايز أعرف لما موديل " + p.en + " يتوفر تاني، بلغوني من فضلكم") + '" target="_blank" rel="noopener">' + WA_ICON + 'بلغني لما يتوفر</a>'
+      : '<button class="order-now" data-ordernow="'+p.id+'"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h15l-1.5 9h-12z"/><path d="M6 7 5 3H2"/><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/></svg>اطلب الآن</button>'
+      + '<div class="card-secondary"><button class="add-btn" data-add="'+p.id+'">أضف للسلة</button>'
+      + '</div>'
+     ;
     if(p.soon){ return '<article class="card"><div class="card-img" style="cursor:default"><img src="img/soon.jpg" alt="Soon — قريبًا" loading="lazy"></div>' + '<div class="card-body"><span class="code">' + catName(p.cat) + '</span><h3><span class="en">Soon</span></h3><p class="desc">قريبًا — موديل جديد في الطريق.</p></div></article>'; }
-    return '<article class="card">'
+    return '<article class="card'+(p.oos?' oos-card':'')+'">'
       + '<div style="position:relative">'
       + '<a class="card-img" href="product.html?id='+p.id+'" aria-label="عرض '+p.en+'"><img src="'+imgOf(p)+'" alt="'+p.en+' — '+catName(p.cat)+' من الجلد الطبيعي" loading="lazy">'
-      + (p.badge ? '<span class="badge'+(p.old?' sale':'')+'">'+p.badge+'</span>' : '') + '</a>'
+      + ((p.badge && !p.oos) ? '<span class="badge'+(p.old?' sale':'')+'">'+badgeText(p)+'</span>' : '') + '</a>'
       + '<div class="card-tools">'
       + '<button class="tool-btn'+(isSaved?' saved':'')+'" data-save="'+p.id+'" aria-label="'+(isSaved?'إلغاء حفظ':'حفظ')+' '+p.en+'" title="'+(isSaved?'محفوظ — دوس لإلغاء الحفظ':'حفظ الموديل')+'">'+HEART+'</button>'
       + '<button class="tool-btn" data-share="'+p.id+'" aria-label="مشاركة '+p.en+'" title="ابعته لحد">'+SHARE_ICON+'</button>'
       + '</div></div>'
-      + '<div class="card-body"><span class="code">'+p.id+' • '+catName(p.cat)+'</span>'
+      + '<div class="card-body"><span class="code">'+catName(p.cat)+'</span>'
       + '<h3><a href="product.html?id='+p.id+'"><span class="en">'+p.en+'</span></a></h3>'
-      + '<p class="desc">'+p.desc+'</p>'
-      + '<div class="colors"><span class="dot" style="background:'+p.colorHex+'"></span><span>لون '+p.color+'</span></div>'
+      + '<p class="desc">'+(p.short || p.desc)+'</p>'
+      + '<div class="colors">' + colorDotsHTML(p) + '</div>'
       + '<div class="price-row"><span class="price">'+fmt(p.price)+'</span>'+(p.old?'<span class="old">'+fmt(p.old)+'</span>':'')+'</div>'
-      + '<button class="order-now" data-ordernow="'+p.id+'">اطلب الآن</button>'
-      + '<button class="add-btn" data-add="'+p.id+'">أضف للسلة</button>'
-      + '<a class="wa-order" href="https://wa.me/'+WA+'?text=' + encodeURIComponent("أهلاً، عايز أطلب موديل " + p.id + " " + p.en + " — لون " + p.color + " بسعر " + p.price + " جنيه") + '" target="_blank" rel="noopener">' + WA_ICON + 'أو اطلبه على واتساب</a>'
+      + buyHtml
       + '</div></article>';
 }
+function colorDotsHTML(p){
+  var vs = varsOf(p);
+  if(vs && vs.length > 1){
+    return vs.map(function(v){ return '<span class="dot" style="background:'+v.hex+'"></span>'; }).join("") + '<span>متاح بـ' + vs.length.toLocaleString("ar-EG") + ' ألوان</span>';
+  }
+  return '<span class="dot" style="background:'+p.colorHex+'"></span><span>لون '+p.color+'</span>';
+}
 function badgeHas(p, words){ if(!p.badge) return false; var b = (""+p.badge).toLowerCase(); for(var i=0;i<words.length;i++) if(b.indexOf(words[i])!==-1) return true; return false; }
+function badgeText(p){ if(p.old && p.price && p.old>p.price){ var pct = Math.round((p.old-p.price)/p.old*100); if(pct>0) return "خصم " + pct.toLocaleString("ar-EG") + "٪"; } return p.badge; }
+function availRank(p){ return p.oos ? 2 : (p.soon ? 1 : 0); }
 function render(){
   var list = PRODUCTS.filter(function(p){
+    if(availOnly && (p.oos || p.soon)) return false;
     if(activeFilter==="sale" && !p.old) return false;
     if(activeFilter==="saved" && !saved[p.id]) return false;
     if(activeFilter==="new" && !badgeHas(p, ["جديد","new"])) return false;
     if(activeFilter!=="all" && activeFilter!=="sale" && activeFilter!=="saved" && activeFilter!=="new" && p.cat!==activeFilter) return false;
     if(searchTerm){
-      var t = searchTerm.toLowerCase();
-      if((p.id+" "+p.en+" "+p.ar+" "+p.color+" "+catName(p.cat)).toLowerCase().indexOf(t)===-1) return false;
+      var t = normAr(searchTerm);
+      if(normAr(p.id+" "+p.en+" "+p.ar+" "+p.color+" "+catName(p.cat)+" "+(p.tags||"")).indexOf(t)===-1) return false;
     }
     return true;
   });
-  if(sortBy==="low") list.sort(function(a,b){return a.price-b.price});
-  if(sortBy==="high") list.sort(function(a,b){return b.price-a.price});
-  if(sortBy==="name") list.sort(function(a,b){return a.en.localeCompare(b.en)});
+  /* المتوفر فوق دايمًا، بعده قريبًا، ونفذت الكمية تحت — وترتيب السعر/الاسم جوه كل مجموعة */
+  list = list.map(function(p, i){ return { p: p, i: i }; }).sort(function(a, b){
+    var r = availRank(a.p) - availRank(b.p);
+    if(r) return r;
+    if(sortBy==="low") return (a.p.price - b.p.price) || (a.i - b.i);
+    if(sortBy==="high") return (b.p.price - a.p.price) || (a.i - b.i);
+    if(sortBy==="name") return a.p.en.localeCompare(b.p.en) || (a.i - b.i);
+    return a.i - b.i;
+  }).map(function(x){ return x.p; });
+  var mixed = (activeFilter==="all" || activeFilter==="new" || activeFilter==="sale");
+  document.getElementById("secAll").style.display = mixed && list.length ? "" : "none";
+  if(mixed){
+    document.getElementById("gridAll").innerHTML = list.map(cardHTML).join("");
+    document.getElementById("secWallet").style.display = "none";
+    document.getElementById("secCard").style.display = "none";
+    document.getElementById("secBag").style.display = "none";
+  } else {
   var bags = list.filter(function(p){ return p.cat==="bag"; });
   var wallets = list.filter(function(p){ return !isCard(p) && p.cat!=="bag"; });
   var cards = list.filter(function(p){ return isCard(p); });
@@ -650,6 +787,7 @@ function render(){
     document.getElementById("countWallet").textContent = wallets.length + " موديل";
     document.getElementById("countCard").textContent = cards.length + " موديل";
     document.getElementById("countBag").textContent = bags.length + " موديل";
+  }
   }
   var empty = document.getElementById("emptyState");
   empty.style.display = list.length ? "none" : "block";
@@ -686,29 +824,45 @@ function toggleSave(id){
   render();
   if(modalId===id) renderModalSave();
   t.classList.add("show");
-  setTimeout(function(){ t.classList.remove("show"); }, 2200);
+  clearTimeout(window.__tt); window.__tt = setTimeout(function(){ t.classList.remove("show"); }, 2200);
 }
+function prodUrl(id){ return new URL("product.html?id=" + encodeURIComponent(id), window.location.href).href; }
 function shareProduct(id){
   var p = byId(id); if(!p) return;
-  var text = "شوف موديل " + p.id + " " + p.en + " من Legend — " + catName(p.cat) + " جلد طبيعي ١٠٠٪، لون " + p.color + "، بسعر " + p.price + " جنيه. " + p.desc;
+  var url = new URL("product.html?id=" + encodeURIComponent(id), window.location.href).href;
+  var text = "شوف موديل " + p.id + " " + p.en + " من Legend — " + catName(p.cat) + " جلد طبيعي ١٠٠٪، لون " + p.color + "، بسعر " + p.price + " جنيه. " + (p.short || "");
   if(navigator.share){
-    navigator.share({title:"Legend — " + p.id + " " + p.en, text:text}).catch(function(){});
+    navigator.share({title:"Legend — " + p.id + " " + p.en, text:text, url:url}).catch(function(){});
   } else {
-    window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank", "noopener");
+    window.open("https://wa.me/?text=" + encodeURIComponent(text + "\n" + url), "_blank", "noopener");
   }
 }
 
-function cartList(){ var out=[]; for(var k in cart) out.push(cart[k]); return out; }
+function cartList(){ var out=[]; for(var k in cart){ cart[k]._key = k; out.push(cart[k]); } return out; }
+function normalizeCart(){
+  var nc = {};
+  for(var k in cart){
+    var e = cart[k]; if(!e || !e.id) continue;
+    var p = byId(e.id);
+    if(p && varsOf(p) && !e.color) e.color = p.color;
+    var nk = (p && varsOf(p)) ? e.id + "|" + (e.color || p.color) : e.id;
+    if(nc[nk]) nc[nk].qty += e.qty; else nc[nk] = e;
+  }
+  cart = nc;
+}
 function cartQty(){ return cartList().reduce(function(s,i){return s+i.qty},0); }
-function cartTotal(){ return cartList().reduce(function(s,i){ var p = byId(i.id); return s + (p ? p.price*i.qty : 0); },0); }
+function cartTotal(){ return cartList().reduce(function(s,i){ var p = byId(i.id); return s + (p ? varOf(p, i.color).price*i.qty : 0); },0); }
 
-function addToCart(id, qty){
-  if(cart[id]) cart[id].qty += qty; else cart[id] = {id:id, qty:qty};
+function addToCart(id, qty, color){
+  var p0 = byId(id);
+  if(p0 && varsOf(p0) && !color) color = p0.color;
+  var key = (p0 && varsOf(p0)) ? id + "|" + color : id;
+  if(cart[key]) cart[key].qty += qty; else cart[key] = {id:id, color: color || (p0 ? p0.color : ""), qty:qty};
   updateCartUI();
   var t = document.getElementById("toast");
   t.textContent = "اتضاف للسلة: " + byId(id).en + " ✓";
   t.classList.add("show");
-  setTimeout(function(){ t.classList.remove("show"); }, 2200);
+  clearTimeout(window.__tt); window.__tt = setTimeout(function(){ t.classList.remove("show"); }, 2200);
 }
 
 function updateCartUI(){ try{ localStorage.setItem("legend_cart", JSON.stringify(cart)); }catch(e){}
@@ -723,9 +877,9 @@ function updateCartUI(){ try{ localStorage.setItem("legend_cart", JSON.stringify
     box.innerHTML = '<div class="cart-empty">سلتك فاضية لسه.<br>شوف الموديلات واختار اللي يعجبك.</div>';
   } else {
     box.innerHTML = items.map(function(i){
-      var p = byId(i.id), key = i.id;
-      return '<div class="cart-item"><img src="'+imgOf(p)+'" alt="'+p.en+'">'
-        + '<div><h4><span class="en">'+p.en+'</span> — '+p.id+'</h4><div class="meta">اللون: '+p.color+' • '+fmt(p.price)+'</div>'
+      var p = byId(i.id), key = i._key, v = varOf(p, i.color);
+      return '<div class="cart-item"><img src="'+imgOfV(v)+'" alt="'+p.en+'">'
+        + '<div><h4><span class="en">'+p.en+'</span> — '+p.id+'</h4><div class="meta">اللون: '+v.color+' • '+fmt(v.price)+'</div>'
         + '<div class="qty"><button data-dec="'+key+'" aria-label="تقليل">−</button><span>'+i.qty+'</span><button data-inc="'+key+'" aria-label="زيادة">+</button></div></div>'
         + '<button class="remove" data-rem="'+key+'">حذف</button></div>';
     }).join("");
@@ -740,8 +894,8 @@ function updateCartUI(){ try{ localStorage.setItem("legend_cart", JSON.stringify
   if(items.length){
     var lines = ["أهلاً Legend، عايز أطلب من الشوب:", ""];
     items.forEach(function(i, idx){
-      var p = byId(i.id);
-      lines.push((idx+1) + ". " + p.id + " " + p.en + " — لون " + p.color + " × " + i.qty + " = " + (p.price*i.qty) + " جنيه");
+      var p = byId(i.id), v = varOf(p, i.color);
+      lines.push((idx+1) + ". " + p.id + " " + p.en + " — لون " + v.color + " × " + i.qty + " = " + (v.price*i.qty) + " جنيه");
     });
     lines.push("", "الإجمالي: " + cartTotal() + " جنيه (من غير الشحن)", "الاسم: ", "المحافظة والعنوان: ");
     co.href = "https://wa.me/"+WA+"?text=" + encodeURIComponent(lines.join("\n"));
@@ -756,28 +910,51 @@ function closeDrawer(){ document.getElementById("drawer").classList.remove("open
 
 function openModal(id){
   var p = byId(id); if(!p) return;
-  modalId = id; modalQty = 1;
-  renderGallery(p, 0);
-  document.getElementById("mCode").textContent = p.id + " • " + catName(p.cat) + " • جلد طبيعي ١٠٠٪";
+  modalId = id; modalQty = 1; modalVar = 0;
+  var vs = varsOf(p);
+  if(vs) for(var i=0;i<vs.length;i++) if(vs[i].color === p.color){ modalVar = i; break; }
+  document.getElementById("mCode").textContent = catName(p.cat) + " • جلد طبيعي ١٠٠٪";
   document.getElementById("mName").innerHTML = '<span class="en">'+p.en+'</span>';
-  document.getElementById("mPrice").textContent = fmt(p.price);
-  document.getElementById("mOld").textContent = p.old ? fmt(p.old) : "";
-  document.getElementById("mDesc").textContent = p.desc;
+  document.getElementById("mDesc").textContent = p.short || p.desc;
   document.getElementById("mQty").textContent = modalQty;
-  document.getElementById("mColor").innerHTML = '<span class="dot" style="background:'+p.colorHex+'"></span>' + p.color;
-  document.getElementById("mSpecs").innerHTML = "<span>اللون: "+p.color+" (لون الموديل الوحيد)</span><span>التقسيمة: "+p.slots+"</span><span>المقاس: "+p.size+"</span><span>الخامة: جلد طبيعي ١٠٠٪ — تغليف هدايا من المصنع</span>";
   renderModalSave();
-  syncWaLink();
+  renderModalVariant(p);
   document.getElementById("modal").classList.add("show");
   document.body.style.overflow = "hidden";
+}
+function curModalVar(p){ var vs = varsOf(p); return vs ? (vs[modalVar] || vs[0]) : varOf(p); }
+function renderModalVariant(p){
+  var vs = varsOf(p), v = curModalVar(p);
+  var box = document.getElementById("mColors");
+  if(vs && vs.length > 1){
+    box.style.display = "flex";
+    box.innerHTML = vs.map(function(x, i){ return '<button type="button" class="color-opt' + (i===modalVar ? " sel" : "") + (x.oos ? " oos" : "") + '" data-mvar="' + i + '"><span class="dot" style="background:' + x.hex + '"></span>' + x.color + (x.oos ? " (نفذت)" : "") + '</button>'; }).join("");
+    var btns = box.querySelectorAll("[data-mvar]");
+    for(var i=0;i<btns.length;i++) btns[i].addEventListener("click", function(){ modalVar = parseInt(this.getAttribute("data-mvar"), 10); renderModalVariant(p); });
+  } else box.style.display = "none";
+  renderGallery(p, 0, v.gallery);
+  document.getElementById("mPrice").textContent = fmt(v.price);
+  document.getElementById("mOld").textContent = v.old ? fmt(v.old) : "";
+  document.getElementById("mColor").innerHTML = '<span class="dot" style="background:' + v.hex + '"></span>' + v.color;
+  document.getElementById("mColor").parentElement.style.display = (vs && vs.length > 1) ? "none" : "";
+  document.getElementById("mSpecs").innerHTML = "<span>اللون: " + v.color + "</span>" + (p.slots ? "<span>التقسيمة: " + p.slots + "</span>" : "") + (p.size ? "<span>المقاس: " + p.size + "</span>" : "") + "<span>الخامة: جلد طبيعي ١٠٠٪</span>";
+  var oos = !!v.oos;
+  document.getElementById("mOrderNow").style.display = oos ? "none" : "";
+  document.getElementById("mAdd").style.display = oos ? "none" : "";
+  document.getElementById("mWa").style.display = oos ? "none" : "";
+  document.getElementById("mQtyRow").style.display = oos ? "none" : "";
+  document.getElementById("mOos").style.display = oos ? "" : "none";
+  var mNotify = document.getElementById("mNotify"); mNotify.style.display = oos ? "" : "none"; mNotify.href = "https://wa.me/"+WA+"?text=" + encodeURIComponent("أهلاً Legend، عايز أعرف لما موديل " + p.en + " يتوفر تاني، بلغوني من فضلكم");
+  syncWaLink();
 }
 function renderModalSave(){
   var on = !!(modalId && saved[modalId]);
   document.getElementById("mSave").classList.toggle("saved", on);
   document.getElementById("mSaveLabel").textContent = on ? "محفوظ ✓" : "حفظ الموديل";
 }
-function renderGallery(p, active){
-  var gal = galleryOf(p);
+function renderGallery(p, active, galRaw){
+  var gal = galRaw ? galRaw.map(function(u){ return u ? u + "?v=" + IMG_V : u; }) : galleryOf(p);
+  modalGalList = gal;
   modalGal = active;
   var img = document.getElementById("mImg");
   img.src = gal[active];
@@ -795,7 +972,8 @@ function renderGallery(p, active){
 function closeModal(){ document.getElementById("modal").classList.remove("show"); document.body.style.overflow = ""; }
 function syncWaLink(){
   var p = byId(modalId); if(!p) return;
-  var msg = "أهلاً، عايز أطلب موديل " + p.id + " " + p.en + " — لون " + p.color + " × " + modalQty + " = " + (p.price*modalQty) + " جنيه";
+  var v = curModalVar(p);
+  var msg = "أهلاً، عايز أطلب موديل " + p.id + " " + p.en + " — لون " + v.color + " × " + modalQty + " = " + (v.price*modalQty) + " جنيه" + "\n" + prodUrl(p.id);
   document.getElementById("mWa").href = "https://wa.me/"+WA+"?text=" + encodeURIComponent(msg);
 }
 
@@ -806,6 +984,7 @@ function openLightbox(list, idx, alts){
   document.getElementById("lightbox").classList.add("show");
 }
 function showLb(){
+  if(window.lbResetZoom) lbResetZoom();
   var img = document.getElementById("lbImg");
   img.src = lbList[lbIdx];
   img.alt = lbAlts[lbIdx] || "صورة الموديل بملء الشاشة";
@@ -824,6 +1003,79 @@ function lbStep(d){ if(!lbList.length) return; lbIdx = (lbIdx + d + lbList.lengt
 function closeLightbox(){ document.getElementById("lightbox").classList.remove("show"); }
 function lbOpen(){ return document.getElementById("lightbox").classList.contains("show"); }
 
+/* lightbox zoom: pinch / double-tap / pan — image change via prev/next buttons & thumbnails only (no swipe, so pinch doesn't flip) */
+var lbScale=1, lbTx=0, lbTy=0;
+function lbApply(){
+  var img=document.getElementById("lbImg");
+  img.style.transform="translate("+lbTx+"px,"+lbTy+"px) scale("+lbScale+")";
+  img.classList.toggle("zoomed", lbScale>1.01);
+}
+function lbResetZoom(){ lbScale=1; lbTx=0; lbTy=0; lbApply(); }
+function lbClampPan(){
+  var stage=document.querySelector(".lb-stage"); if(!stage) return;
+  var mx=Math.max(0,(lbScale-1)*stage.clientWidth/2), my=Math.max(0,(lbScale-1)*stage.clientHeight/2);
+  lbTx=Math.max(-mx,Math.min(mx,lbTx)); lbTy=Math.max(-my,Math.min(my,lbTy));
+}
+function lbToggleZoom(){
+  if(lbScale>1.01){ lbResetZoom(); }
+  else { lbScale=2.5; lbTx=0; lbTy=0; lbApply(); }
+}
+(function(){
+  var stage=document.querySelector(".lb-stage"); if(!stage) return;
+  var pointers={}, pCount=0, startDist=0, startScale=1, lastMid=null, downX=0, downY=0, downT=0, moved=0, lastTapT=0, lastX=0, lastY=0;
+  function dist(a,b){ var dx=a.x-b.x, dy=a.y-b.y; return Math.sqrt(dx*dx+dy*dy); }
+  function mid(a,b){ return {x:(a.x+b.x)/2, y:(a.y+b.y)/2}; }
+  function pts(){ var r=[]; for(var k in pointers) r.push(pointers[k]); return r; }
+  stage.addEventListener("pointerdown", function(e){
+    try{ if(stage.setPointerCapture && e.pointerId!==undefined) stage.setPointerCapture(e.pointerId); }catch(err){}
+    pointers[e.pointerId]={x:e.clientX,y:e.clientY}; pCount=Object.keys(pointers).length;
+    downX=lastX=e.clientX; downY=lastY=e.clientY; downT=Date.now(); moved=0;
+    if(pCount===2){ var p=pts(); startDist=dist(p[0],p[1])||1; startScale=lbScale; lastMid=mid(p[0],p[1]); }
+  });
+  stage.addEventListener("pointermove", function(e){
+    if(!pointers[e.pointerId]) return;
+    pointers[e.pointerId]={x:e.clientX,y:e.clientY};
+    var p=pts();
+    if(p.length===2){
+      var d=dist(p[0],p[1]), m=mid(p[0],p[1]);
+      lbScale=Math.max(1,Math.min(4,startScale*d/startDist));
+      if(lastMid){ lbTx+=m.x-lastMid.x; lbTy+=m.y-lastMid.y; }
+      lastMid=m; moved=99;
+      if(lbScale<=1.01){ lbTx=0; lbTy=0; }
+      lbClampPan(); lbApply();
+    } else if(p.length===1){
+      var dx=e.clientX-lastX, dy=e.clientY-lastY;
+      moved+=Math.abs(dx)+Math.abs(dy);
+      if(lbScale>1.01){ lbTx+=dx; lbTy+=dy; lbClampPan(); lbApply(); }
+      lastX=e.clientX; lastY=e.clientY;
+    }
+    e.preventDefault();
+  }, {passive:false});
+  function endPointer(e){
+    var wasCount=Object.keys(pointers).length;
+    delete pointers[e.pointerId];
+    if(wasCount===1){
+      var dt=Date.now()-downT;
+      if(moved<12 && dt<350){
+        var now=Date.now();
+        if(now-lastTapT<320){ lbToggleZoom(); lastTapT=0; }
+        else lastTapT=now;
+      }
+    }
+    if(Object.keys(pointers).length<2){ startDist=0; lastMid=null; }
+    if(lbScale<1.05 && lbScale>1){ lbResetZoom(); }
+  }
+  stage.addEventListener("pointerup", endPointer);
+  stage.addEventListener("pointercancel", endPointer);
+  stage.addEventListener("wheel", function(e){
+    e.preventDefault();
+    lbScale=Math.max(1,Math.min(4,lbScale*(e.deltaY<0?1.15:0.87)));
+    if(lbScale<=1.01){ lbTx=0; lbTy=0; }
+    lbClampPan(); lbApply();
+  }, {passive:false});
+})();
+
+
 /* events */
 document.getElementById("filters").addEventListener("click", function(e){
   if(e.target.tagName!=="BUTTON") return;
@@ -835,16 +1087,26 @@ document.getElementById("filters").addEventListener("click", function(e){
   activeFilter = f;
   render();
 });
-document.getElementById("searchInput").addEventListener("input", function(){ searchTerm = this.value.trim(); render(); });
+var __searchT = null;
+document.getElementById("searchInput").addEventListener("input", function(){
+  var v = this.value;
+  clearTimeout(__searchT);
+  __searchT = setTimeout(function(){ searchTerm = v.trim(); render(); }, 350);
+});
 document.getElementById("sortSel").addEventListener("change", function(){ sortBy = this.value; render(); });
+document.getElementById("availToggle").addEventListener("click", function(){
+  availOnly = !availOnly;
+  this.setAttribute("aria-pressed", String(availOnly));
+  render();
+});
 document.getElementById("cartBtn").addEventListener("click", openDrawer);
 document.getElementById("closeDrawer").addEventListener("click", closeDrawer);
 document.getElementById("overlay").addEventListener("click", closeDrawer);
 document.getElementById("modalClose").addEventListener("click", closeModal);
 document.getElementById("mPlus").addEventListener("click", function(){ modalQty++; document.getElementById("mQty").textContent = modalQty; syncWaLink(); });
 document.getElementById("mMinus").addEventListener("click", function(){ if(modalQty>1) modalQty--; document.getElementById("mQty").textContent = modalQty; syncWaLink(); });
-document.getElementById("mAdd").addEventListener("click", function(){ addToCart(modalId, modalQty); closeModal(); openDrawer(); });
-document.getElementById("mOrderNow").addEventListener("click", function(){ addToCart(modalId, modalQty); closeModal(); orderNowDrawer(); });
+document.getElementById("mAdd").addEventListener("click", function(){ var p = byId(modalId); addToCart(modalId, modalQty, p ? curModalVar(p).color : null); closeModal(); openDrawer(); });
+document.getElementById("mOrderNow").addEventListener("click", function(){ var p = byId(modalId); addToCart(modalId, modalQty, p ? curModalVar(p).color : null); closeModal(); orderNowDrawer(); });
 function orderNowDrawer(){ window.location.href = "checkout.html"; }
 document.getElementById("mSave").addEventListener("click", function(){ if(modalId) toggleSave(modalId); });
 document.getElementById("mShare").addEventListener("click", function(){ if(modalId) shareProduct(modalId); });
@@ -852,7 +1114,7 @@ document.getElementById("mPolicyLink").addEventListener("click", function(){ clo
 document.getElementById("drawerPolicyLink").addEventListener("click", function(){ closeDrawer(); });
 function openFromModal(){
   var p = byId(modalId); if(!p) return;
-  var gal = galleryOf(p), alts = [];
+  var gal = modalGalList.length ? modalGalList : galleryOf(p), alts = [];
   for(var i=0;i<gal.length;i++) alts.push(galleryAlt(p, i));
   openLightbox(gal, modalGal, alts);
 }
@@ -862,15 +1124,6 @@ document.getElementById("lbClose").addEventListener("click", closeLightbox);
 document.getElementById("lbPrev").addEventListener("click", function(){ lbStep(1); });
 document.getElementById("lbNext").addEventListener("click", function(){ lbStep(-1); });
 document.getElementById("lightbox").addEventListener("click", function(e){ if(e.target===this) closeLightbox(); });
-(function(){
-  var sx = 0;
-  var stage = document.querySelector(".lb-stage");
-  stage.addEventListener("touchstart", function(e){ sx = e.changedTouches[0].clientX; }, {passive:true});
-  stage.addEventListener("touchend", function(e){
-    var dx = e.changedTouches[0].clientX - sx;
-    if(Math.abs(dx) > 45) lbStep(dx < 0 ? 1 : -1);
-  }, {passive:true});
-})();
 document.addEventListener("keydown", function(e){
   if(lbOpen()){
     if(e.key==="Escape") closeLightbox();
@@ -888,7 +1141,7 @@ updateSavedUI();
 var ctBtn = document.getElementById("contactToggle"), ctPanel = document.getElementById("contactPanel");
 if(ctBtn && ctPanel){ ctBtn.addEventListener("click", function(){ var open = ctPanel.hidden; ctPanel.hidden = !open; ctBtn.setAttribute("aria-expanded", String(open)); }); }
 </script>
-<script data-goatcounter="https://legend-eg.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script data-goatcounter="https://legend-eg.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script>
 document.addEventListener("click", function(e){
   var a = e.target.closest ? e.target.closest('a[href*="wa.me"]') : null;
@@ -905,5 +1158,8 @@ if(fabMainEl && fabWrapEl){
   document.addEventListener("click", function(e){ if(!fabWrapEl.contains(e.target)) fabWrapEl.classList.remove("open"); });
 }
 </script>
+<script src="legend-pixel.js" defer></script>
+<script src="legend-analytics.js" defer></script>
+<script>if(Date.now() >= Date.UTC(2026,11,31,22,0,0)){document.querySelectorAll(".free-ship-in").forEach(function(e){e.innerHTML="🎉 خصومات بمناسبة بداية العام"})}</script>
 </body>
 </html>

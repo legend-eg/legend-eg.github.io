@@ -11,6 +11,56 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://legend-eg.github.io/product.html?id=MW1</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://legend-eg.github.io/product.html?id=MW2</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://legend-eg.github.io/product.html?id=MW3</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://legend-eg.github.io/product.html?id=MW4</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://legend-eg.github.io/product.html?id=MCH1</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://legend-eg.github.io/product.html?id=MW5</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://legend-eg.github.io/product.html?id=HBM1</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://legend-eg.github.io/product.html?id=MCH2</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://legend-eg.github.io/product.html?id=MCH3</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://legend-eg.github.io/product.html?id=MW6</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://legend-eg.github.io/policies.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
